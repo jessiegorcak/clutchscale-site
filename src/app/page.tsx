@@ -1,0 +1,622 @@
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Box,
+  Check,
+  Cpu,
+  Database,
+  Globe,
+  Layers,
+  MapPin,
+  PhoneCall,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+  Zap,
+} from "lucide-react";
+import { HeroLightCanvas } from "@/components/3d/HeroLightCanvas";
+import { LiveWorkflowPanel } from "@/components/sections/LiveWorkflowPanel";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { BookingForm } from "@/components/sections/BookingForm";
+
+const SERVICES = [
+  {
+    icon: Box,
+    tag: "01 / WEBGL + THREE.JS",
+    title: "3D Flagship Websites",
+    desc: "Cinema-grade interactive 3D landing pages and brand flagships engineered to command instant authority and convert cold traffic—with adaptive mobile tiers and sub-second LCP.",
+    bullets: ["Custom GLSL shaders & 3D scenes", "Adaptive mobile & reduced-motion fallbacks", "Conversion-first copy & UX architecture"],
+  },
+  {
+    icon: Database,
+    tag: "02 / FULL-STACK ENGINEERING",
+    title: "Web Apps & Backends",
+    desc: "Production Next.js applications with PostgreSQL or Convex backends, role-based portals, real-time dashboards, billing, and custom API integrations built to scale cleanly.",
+    bullets: ["Next.js + Postgres / Convex", "Client portals & internal ops dashboards", "Zero-downtime CI/CD & observability"],
+  },
+  {
+    icon: Workflow,
+    tag: "03 / AUTONOMOUS OPS",
+    title: "AI Automation",
+    desc: "Multi-step agentic workflows that eliminate manual handoffs across lead intake, quoting, onboarding, billing, and reporting so your team focuses on closing.",
+    bullets: ["Event-driven webhooks & agent chains", "Instant lead enrichment & routing", "Audit trails & error-proof retries"],
+  },
+  {
+    icon: PhoneCall,
+    tag: "04 / REALTIME VOICE",
+    title: "AI Voice Agents",
+    desc: "24/7 natural-voice inbound and outbound AI agents over Twilio that answer in under 2 seconds, qualify prospects, handle objections, and book directly onto your calendar.",
+    bullets: ["Sub-300ms conversational latency", "Missed-call recovery & speed-to-lead", "Full call recordings & CRM transcripts"],
+  },
+  {
+    icon: Layers,
+    tag: "05 / REVENUE CRM",
+    title: "HighLevel CRM Systems",
+    desc: "End-to-end HighLevel architecture—custom pipelines, A2P-compliant SMS/email follow-up, reputation engines, and multi-channel attribution wired directly to your site.",
+    bullets: ["Custom GHL snapshots & pipelines", "Compliant SMS + email nurture sequences", "Live ROI & attribution dashboards"],
+  },
+];
+
+const STEPS = [
+  {
+    num: "01",
+    title: "Architecture & 3D Direction",
+    desc: "We map your revenue bottlenecks, design the visual and 3D direction, and lock in a clear technical blueprint before a single line of code is shipped.",
+  },
+  {
+    num: "02",
+    title: "Full-Stack & 3D Engineering",
+    desc: "We build your 3D flagship frontend, backend database, and custom app flows on modern Next.js infrastructure with staged previews every week.",
+  },
+  {
+    num: "03",
+    title: "Voice, AI & HighLevel Wiring",
+    desc: "We connect Twilio AI voice agents, HighLevel CRM pipelines, and autonomous handoffs so every web lead and phone call routes cleanly with zero drop-off.",
+  },
+  {
+    num: "04",
+    title: "Launch, Telemetry & Scale",
+    desc: "We run real-device QA, Lighthouse optimization, and live stress tests—then hand over full ownership with 30-day hypercare and optional ongoing scale support.",
+  },
+];
+
+const PACKAGES = [
+  {
+    name: "Flagship 3D Web",
+    price: "$4,500",
+    cadence: "Starting at · 2–3 week delivery",
+    desc: "For companies ready to replace a forgettable template with a category-defining 3D flagship website.",
+    featured: false,
+    features: [
+      "Custom interactive 3D WebGL hero & motion system",
+      "Conversion-engineered copy, layout & mobile optimization",
+      "Postgres lead capture + SEO, sitemap & OG brand assets",
+      "Reduced-motion fallback & 90+ performance tuning",
+      "30-day post-launch hypercare",
+    ],
+  },
+  {
+    name: "Growth Engine",
+    price: "$7,500",
+    cadence: "Starting at · 3–4 week delivery",
+    desc: "Our most popular build: flagship 3D web paired with HighLevel CRM and autonomous lead-to-calendar workflows.",
+    featured: true,
+    features: [
+      "Everything in Flagship 3D Web",
+      "Full HighLevel CRM pipeline, attribution & nurture setup",
+      "Autonomous AI lead routing & instant follow-up workflows",
+      "A2P-compliant SMS/email sequences & missed-call text-back",
+      "Live KPI dashboard + team handoff training",
+    ],
+  },
+  {
+    name: "Full Autonomous Stack",
+    price: "$12,500",
+    cadence: "Starting at · 4–6 week delivery",
+    desc: "Enterprise-grade 3D flagship, custom web app/portal backend, 24/7 AI voice agents, and HighLevel CRM.",
+    featured: false,
+    features: [
+      "Everything in Growth Engine",
+      "Custom full-stack web app, client portal, or ops dashboard",
+      "24/7 Twilio AI Voice Agent (inbound + speed-to-lead)",
+      "Multi-agent backend automation & custom API integrations",
+      "Priority SLA, full repo ownership & architecture handover",
+    ],
+  },
+];
+
+export default function HomePage() {
+  return (
+    <div className="relative">
+      {/* HERO SECTION */}
+      <section className="relative isolate overflow-hidden border-b border-white/[0.07] pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-24">
+        <HeroLightCanvas />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            {/* Left Copy */}
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-limeSignal/30 bg-[#0B1012]/85 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-limeSignal backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-limeSignal shadow-[0_0_10px_#C8FF2E]" />
+                North American 3D Web + AI Studio
+              </div>
+
+              <h1 className="mt-6 font-display text-4xl font-bold leading-[1.03] tracking-tight text-chalk sm:text-6xl lg:text-[4.15rem]">
+                Engineered to lock in{" "}
+                <span className="font-serif font-normal italic text-limeSignal">scale.</span>
+              </h1>
+
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-mist sm:text-lg">
+                We build cinema-grade 3D websites, full-stack web apps, autonomous AI voice agents, and HighLevel CRM engines—wired together so your brand commands the market and the handoffs run themselves.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-limeSignal px-6 py-3.5 text-sm font-semibold text-[#050708] shadow-[0_0_32px_rgba(200,255,46,0.28)] transition hover:brightness-110"
+                >
+                  Start a Project
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="#work"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B1012]/80 px-6 py-3.5 text-sm font-semibold text-chalk backdrop-blur-md transition hover:border-limeSignal/50 hover:text-limeSignal"
+                >
+                  Explore Live Work
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-steel">
+                <span className="text-mist">3D WebGL</span>
+                <span>·</span>
+                <span className="text-mist">Full-Stack Apps</span>
+                <span>·</span>
+                <span className="text-mist">AI Voice Agents</span>
+                <span>·</span>
+                <span className="text-mist">HighLevel CRM</span>
+              </div>
+            </div>
+
+            {/* Right Live Workflow-Node Panel */}
+            <div className="lg:col-span-6">
+              <LiveWorkflowPanel />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* METRICS / AUTHORITY STRIP */}
+      <section className="border-b border-white/[0.07] bg-[#070A0C]">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4 lg:px-8">
+          {[
+            { val: "< 300ms", label: "AI Voice Response Target" },
+            { val: "60 FPS", label: "Adaptive 3D WebGL Engine" },
+            { val: "24 / 7", label: "Autonomous Lead & CRM Sync" },
+            { val: "100%", label: "Client Code & Data Ownership" },
+          ].map((m) => (
+            <div key={m.label} className="border-l border-limeSignal/30 pl-4">
+              <div className="font-display text-2xl font-bold text-chalk sm:text-3xl">{m.val}</div>
+              <div className="mt-1 font-mono text-[11px] text-mist">{m.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SERVICES SECTION */}
+      <section id="services" className="scroll-mt-20 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+              01 / Capabilities
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+              Built to outperform{" "}
+              <span className="font-serif font-normal italic text-limeSignal">enterprise firms.</span>
+            </h2>
+            <p className="mt-4 text-base text-mist">
+              Every discipline under one roof—so your 3D website, backend application, AI voice agent, and HighLevel CRM operate as a single revenue machine.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((svc, idx) => {
+              const Icon = svc.icon;
+              return (
+                <div
+                  key={svc.title}
+                  className={
+                    "group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-limeSignal/45 hover:shadow-[0_18px_50px_rgba(200,255,46,0.08)] " +
+                    (idx === 0 ? "lg:col-span-2" : "")
+                  }
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10.5px] uppercase tracking-wider text-tealKinetic">
+                        {svc.tag}
+                      </span>
+                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#050708] text-limeSignal transition group-hover:border-limeSignal/50">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-bold text-chalk sm:text-2xl">
+                      {svc.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-mist">{svc.desc}</p>
+                  </div>
+
+                  <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4">
+                    {svc.bullets.map((b) => (
+                      <li key={b} className="flex items-center gap-2 text-xs text-chalk/90">
+                        <Check className="h-3.5 w-3.5 shrink-0 text-limeSignal" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS SECTION */}
+      <section
+        id="how-it-works"
+        className="scroll-mt-20 border-y border-white/[0.07] bg-[#070A0C] py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+                02 / How It Works
+              </div>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+                The handoffs run{" "}
+                <span className="font-serif font-normal italic text-limeSignal">themselves.</span>
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-mist">
+                Most agencies hand you a pretty static site and wish you luck. ClutchScale engineers the entire conversion loop—from first 3D scroll to AI voice qualification to booked calendar event inside HighLevel.
+              </p>
+
+              <div className="mt-8 rounded-2xl border border-limeSignal/20 bg-[#0B1012] p-5">
+                <div className="flex items-center gap-2 font-mono text-xs text-limeSignal">
+                  <Zap className="h-4 w-4" />
+                  ZERO-DROP PIPELINE GUARANTEE
+                </div>
+                <p className="mt-2 text-sm text-mist">
+                  Every lead submission, inbound call, and SMS reply is logged to your database and CRM with live latency monitoring and fallback routing.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              {STEPS.map((step) => (
+                <div
+                  key={step.num}
+                  className="rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6"
+                >
+                  <div className="font-mono text-xs font-medium text-limeSignal">STEP {step.num}</div>
+                  <h3 className="mt-3 font-display text-lg font-bold text-chalk">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-mist">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WORK / PORTFOLIO SECTION */}
+      <section id="work" className="scroll-mt-20 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+                03 / Featured Work
+              </div>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+                Proof in{" "}
+                <span className="font-serif font-normal italic text-limeSignal">production.</span>
+              </h2>
+            </div>
+            <Link
+              href="#contact"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-limeSignal hover:underline"
+            >
+              Request a private walkthrough <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          {/* Flagship Pacific Peak Feature Card */}
+          <div className="mt-10 overflow-hidden rounded-3xl border border-[#1F3036] bg-gradient-to-br from-[#0D161A] via-[#0B1012] to-[#06090B]">
+            <div className="grid lg:grid-cols-12">
+              <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
+                <div>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-tealKinetic/30 bg-tealKinetic/10 px-3 py-1 font-mono text-[11px] text-tealKinetic">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    FLAGSHIP 3D PRODUCTION BUILD
+                  </div>
+                  <h3 className="mt-5 font-display text-3xl font-bold text-chalk sm:text-4xl">
+                    Pacific Peak — Interactive 3D Flagship Experience
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-mist sm:text-base">
+                    A full-scale 3D web flagship demonstrating ClutchScale&apos;s interactive WebGL terrain &amp; atmospheric rendering, smooth scroll storytelling, conversion-engineered service architecture, and instant booking flows—built to outperform legacy trade and commercial websites across North America.
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px]">
+                    {["Three.js / WebGL", "Interactive 3D Scene", "Next.js App Router", "Mobile Adaptive", "Lead Pipeline"].map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-chalk"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://pacific-peak-web-production.up.railway.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-limeSignal px-6 py-3 text-sm font-semibold text-[#050708] transition hover:brightness-110"
+                  >
+                    Launch Live Site
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                  <Link
+                    href="#contact"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-chalk transition hover:border-limeSignal/50 hover:text-limeSignal"
+                  >
+                    Build Something Like This
+                  </Link>
+                </div>
+              </div>
+
+              {/* Stylized interactive architectural preview panel */}
+              <div className="relative flex flex-col justify-between border-t border-white/[0.08] bg-[#05080A] p-7 lg:col-span-5 lg:border-l lg:border-t-0">
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-60"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 75% 25%, rgba(20, 241, 201, 0.2), transparent 55%), radial-gradient(circle at 25% 80%, rgba(200, 255, 46, 0.14), transparent 55%)",
+                  }}
+                />
+                <div className="relative z-10 flex items-center justify-between font-mono text-[11px] text-mist">
+                  <span>pacific-peak-web-production.up.railway.app</span>
+                  <span className="inline-flex items-center gap-1.5 text-limeSignal">
+                    <span className="h-1.5 w-1.5 rounded-full bg-limeSignal" /> LIVE
+                  </span>
+                </div>
+
+                <div className="relative z-10 my-8 space-y-3 rounded-2xl border border-white/10 bg-[#0B1012]/90 p-5 backdrop-blur-md">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-tealKinetic">
+                    Verified Architecture Highlights
+                  </div>
+                  {[
+                    ["3D Canvas Engine", "Clamped shaders · zero white-out"],
+                    ["Scroll Experience", "Interactive chapters & hover depth"],
+                    ["Conversion UX", "High-contrast CTAs & instant capture"],
+                    ["Deployment", "Containerized cloud · HTTPS edge"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex items-center justify-between border-b border-white/[0.06] pb-2 text-xs last:border-b-0 last:pb-0">
+                      <span className="text-mist">{k}</span>
+                      <span className="font-mono text-[11px] text-chalk">{v}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="relative z-10 font-mono text-[11px] text-steel">
+                  Engineered on the ClutchScale Signature 3D Kit
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PACKAGES SECTION */}
+      <section
+        id="packages"
+        className="scroll-mt-20 border-y border-white/[0.07] bg-[#070A0C] py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+              04 / Packages
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+              Transparent tiers,{" "}
+              <span className="font-serif font-normal italic text-limeSignal">built to scale.</span>
+            </h2>
+            <p className="mt-4 text-base text-mist">
+              Every project is scoped cleanly with milestone pricing, full source-code ownership, and zero agency bloat.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {PACKAGES.map((pkg) => (
+              <div
+                key={pkg.name}
+                className={
+                  "relative flex flex-col justify-between rounded-2xl border p-7 transition " +
+                  (pkg.featured
+                    ? "border-limeSignal/70 bg-gradient-to-b from-[#101A17] to-[#0B1012] shadow-[0_0_60px_rgba(200,255,46,0.10)]"
+                    : "border-white/[0.08] bg-[#0B1012]")
+                }
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-display text-xl font-bold text-chalk">{pkg.name}</h3>
+                    {pkg.featured && (
+                      <span className="rounded-full bg-limeSignal px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#050708]">
+                        Most Popular
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-5 flex items-baseline gap-2">
+                    <span className="font-mono text-xs text-mist">Starting at</span>
+                    <span className="font-display text-4xl font-bold text-chalk">{pkg.price}</span>
+                  </div>
+                  <div className="mt-1 font-mono text-[11px] text-tealKinetic">{pkg.cadence}</div>
+                  <p className="mt-4 text-sm leading-relaxed text-mist">{pkg.desc}</p>
+
+                  <ul className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
+                    {pkg.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-sm text-chalk/90">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href="#contact"
+                  className={
+                    "mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition " +
+                    (pkg.featured
+                      ? "bg-limeSignal text-[#050708] hover:brightness-110"
+                      : "border border-white/15 bg-white/[0.03] text-chalk hover:border-limeSignal/60 hover:text-limeSignal")
+                  }
+                >
+                  Scope This Build
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tealKinetic/15 text-tealKinetic">
+                <Bot className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="font-display text-base font-bold text-chalk">
+                  Ongoing Scale Retainer — Starting at $1,500/mo
+                </div>
+                <div className="text-xs text-mist">
+                  Continuous 3D landing pages, AI voice tuning, HighLevel campaign iterations, and priority engineering SLA.
+                </div>
+              </div>
+            </div>
+            <Link
+              href="#contact"
+              className="shrink-0 font-mono text-xs text-limeSignal hover:underline"
+            >
+              Add to scope →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section id="about" className="scroll-mt-20 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+                05 / About ClutchScale
+              </div>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+                Operator-led engineering from{" "}
+                <span className="font-serif font-normal italic text-limeSignal">Metro Vancouver.</span>
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-mist">
+                ClutchScale was founded by Jessie Gorcak under <strong className="text-chalk">1532516 B.C. LTD.</strong> in Burnaby, British Columbia, with one clear mandate: give ambitious North American businesses access to the same cinema-grade 3D web craft and autonomous AI infrastructure usually reserved for multi-million-dollar enterprise budgets.
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-mist">
+                We don&apos;t outsource your flagship brand to generic templates or leave you with disconnected tools. Every site, backend app, AI voice agent, and HighLevel pipeline is engineered to work as one cohesive growth engine.
+              </p>
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              {[
+                { icon: MapPin, title: "Burnaby, BC · North America", desc: "Headquartered in Metro Vancouver, deploying systems for Canadian and U.S. businesses." },
+                { icon: Cpu, title: "AI-Native Stack", desc: "Next.js, Three.js WebGL, PostgreSQL/Convex, Twilio Realtime Voice, and HighLevel CRM." },
+                { icon: ShieldCheck, title: "Verified Corporate Entity", desc: "Operated by 1532516 B.C. LTD. (BC1532516 · D-U-N-S 243381047) with full compliance pages." },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="flex gap-4 rounded-2xl border border-white/[0.08] bg-[#0B1012] p-5">
+                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-limeSignal/10 text-limeSignal">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-base font-bold text-chalk">{item.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-mist">{item.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section
+        id="faq"
+        className="scroll-mt-20 border-t border-white/[0.07] bg-[#070A0C] py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+              06 / FAQ
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+              Straight{" "}
+              <span className="font-serif font-normal italic text-limeSignal">answers.</span>
+            </h2>
+          </div>
+          <div className="mt-10">
+            <FaqSection />
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT / BOOKING SECTION */}
+      <section id="contact" className="scroll-mt-20 border-t border-white/[0.07] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+                07 / Book a Build
+              </div>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+                Ready to lock in{" "}
+                <span className="font-serif font-normal italic text-limeSignal">scale?</span>
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-mist">
+                Share your goals and target timeline. Your brief goes straight into our engineering database—we&apos;ll reply within one business day with a concrete technical plan and fixed milestone quote.
+              </p>
+
+              <div className="mt-8 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0B1012] p-5 font-mono text-xs">
+                <div className="flex items-center gap-2 text-limeSignal">
+                  <Globe className="h-4 w-4" />
+                  <span>CLUTCHSCALE · 1532516 B.C. LTD.</span>
+                </div>
+                <div className="text-mist">Location: Burnaby, British Columbia, Canada</div>
+                <div className="text-mist">Coverage: Canada &amp; United States (Remote &amp; Metro Vancouver)</div>
+                <div className="text-mist">
+                  Corporate Verification:{" "}
+                  <Link href="/company" className="text-tealKinetic underline underline-offset-2">
+                    /company
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <BookingForm />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

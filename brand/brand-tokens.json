@@ -1,0 +1,73 @@
+{
+  "brand": "ClutchScale",
+  "legalEntity": "1532516 B.C. LTD.",
+  "tradeNameNotice": "ClutchScale is a trade name of 1532516 B.C. LTD.",
+  "location": "Burnaby, British Columbia, Canada",
+  "chosenTagline": "Engineered to lock in scale.",
+  "taglineOptions": [
+    "Engineered to lock in scale.",
+    "The handoffs run themselves.",
+    "High-velocity 3D web, voice, and AI systems.",
+    "Systems that close while you sleep.",
+    "Where 3D craft meets autonomous revenue.",
+    "Built for the clutch moments that grow your business."
+  ],
+  "colors": {
+    "obsidianVoid": "#050708",
+    "carbonSurface": "#0B1012",
+    "graphiteGlass": "#162024",
+    "signalLime": "#C8FF2E",
+    "kineticTeal": "#14F1C9",
+    "emeraldGlow": "#10B981",
+    "chalkWhite": "#F4F7F6",
+    "mistSlate": "#94A3A8",
+    "mutedSteel": "#5E6F76",
+    "lightSurface": "#F6F8F7",
+    "inkDark": "#070B0D"
+  },
+  "typography": {
+    "display": {
+      "family": "Space Grotesk",
+      "weights": [
+        600,
+        700
+      ],
+      "usage": "Hero headlines, section titles, navigation"
+    },
+    "editorialAccent": {
+      "family": "Instrument Serif",
+      "weights": [
+        400
+      ],
+      "style": "italic",
+      "usage": "High-contrast italic emphasis words in hero & section titles"
+    },
+    "body": {
+      "family": "Plus Jakarta Sans",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "usage": "Body copy, descriptions, cards, forms"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": [
+        400,
+        500
+      ],
+      "usage": "Status pills, workflow nodes, latency telemetry, badges"
+    }
+  },
+  "typeScale": {
+    "hero": "clamp(2.75rem, 6vw, 5rem)",
+    "h1": "clamp(2.25rem, 4.2vw, 3.75rem)",
+    "h2": "clamp(1.75rem, 3vw, 2.75rem)",
+    "h3": "1.375rem",
+    "bodyLg": "1.125rem",
+    "body": "1rem",
+    "small": "0.875rem",
+    "monoXs": "0.75rem"
+  }
+}

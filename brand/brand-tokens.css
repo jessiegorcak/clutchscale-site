@@ -1,0 +1,17 @@
+:root {
+  --cs-bg: #050708;
+  --cs-surface: #0B1012;
+  --cs-border: #162024;
+  --cs-lime: #C8FF2E;
+  --cs-teal: #14F1C9;
+  --cs-emerald: #10B981;
+  --cs-text: #F4F7F6;
+  --cs-text-muted: #94A3A8;
+  --cs-text-subtle: #5E6F76;
+  --cs-light-bg: #F6F8F7;
+  --cs-ink: #070B0D;
+  --cs-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --cs-font-serif: 'Instrument Serif', Georgia, serif;
+  --cs-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --cs-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}

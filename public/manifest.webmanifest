@@ -1,0 +1,13 @@
+{
+  "name": "ClutchScale — 3D Web & AI Automation Agency",
+  "short_name": "ClutchScale",
+  "description": "Engineered to lock in scale. 3D websites, full-stack web apps, AI voice agents, and HighLevel CRM systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050708",
+  "theme_color": "#050708",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
