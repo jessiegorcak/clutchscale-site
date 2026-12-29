@@ -141,37 +141,37 @@ const ADDONS = [
   {
     group: "AI Receptionist",
     items: [
-      { name: "Answer", price: "CAD $349/mo", usd: "USD $240/mo", detail: "Setup CAD $890 · 300 min/mo · 24/7 answering, FAQs, summaries." },
-      { name: "Book + Speed-to-Lead", price: "CAD $590/mo", usd: "USD $410/mo", detail: "Setup CAD $1,290 · 750 min/mo · booking, CRM sync, 60-second lead callback." },
-      { name: "Front Desk Pro", price: "CAD $1,090/mo", usd: "USD $760/mo", detail: "Setup CAD $1,990 · 1,500 min/mo · outbound follow-up, multi-location, bilingual." },
+      { name: "Answer", price: "CAD $249/mo", usd: "USD $170/mo", detail: "Setup CAD $590 · 300 min/mo · 24/7 answering, FAQs, summaries." },
+      { name: "Book + Speed-to-Lead", price: "CAD $449/mo", usd: "USD $310/mo", detail: "Setup CAD $990 · 750 min/mo · booking, CRM sync, 60-second lead callback." },
+      { name: "Front Desk Pro", price: "CAD $790/mo", usd: "USD $550/mo", detail: "Setup CAD $1,490 · 1,500 min/mo · outbound follow-up, multi-location, bilingual." },
     ],
   },
   {
     group: "AI Automation",
     items: [
-      { name: "Automation Starter", price: "CAD $1,990", usd: "USD $1,390", detail: "+ CAD $490/mo · 1–2 workflows, monitoring and tuning." },
-      { name: "Automation Pro", price: "CAD $4,190", usd: "USD $2,920", detail: "+ CAD $990/mo · up to 5 workflows, multi-agent backend, integrations." },
+      { name: "Automation Core", price: "CAD $1,490", usd: "USD $1,040", detail: "+ CAD $349/mo · 1–2 workflows, monitoring and tuning. Includes 2,000 AI runs/mo; extra runs billed at cost + 30%." },
+      { name: "Automation Advanced", price: "CAD $2,990", usd: "USD $2,090", detail: "+ CAD $749/mo · up to 5 workflows, multi-agent backend, integrations. Includes 10,000 AI runs/mo; extra runs billed at cost + 30%." },
     ],
   },
   {
     group: "HighLevel CRM",
     items: [
-      { name: "CRM Setup", price: "CAD $1,890", usd: "USD $1,320", detail: "Pipelines, calendars, workflows, attribution, A2P support, training." },
-      { name: "CRM Management", price: "CAD $390/mo", usd: "USD $270/mo", detail: "On your own HighLevel account. Hosted on ours: CAD $890/mo." },
+      { name: "CRM Setup", price: "CAD $1,290", usd: "USD $900", detail: "Pipelines, calendars, workflows, attribution, A2P support, training." },
+      { name: "CRM Management", price: "CAD $297/mo", usd: "USD $210/mo", detail: "On your own HighLevel account. Hosted on ours: CAD $649/mo." },
     ],
   },
 ];
 
 const PLANS = [
-  { name: "Care", price: "CAD $249/mo", usd: "USD $170/mo", detail: "Hosting, backups, security, updates, monitoring, 1 hr of edits." },
-  { name: "Growth", price: "CAD $749/mo", usd: "USD $520/mo", detail: "Care + new pages, conversion tests, automation tuning, monthly report." },
-  { name: "Scale Retainer", price: "CAD $1,290/mo", usd: "USD $900/mo", detail: "Growth + AI voice tuning, HighLevel campaigns, priority SLA." },
+  { name: "Care", price: "CAD $199/mo", usd: "USD $139/mo", detail: "Hosting, backups, security, updates, monitoring, 1 hr of edits." },
+  { name: "Growth", price: "CAD $549/mo", usd: "USD $380/mo", detail: "Care + new pages, conversion tests, automation tuning, monthly report." },
+  { name: "Scale Retainer", price: "CAD $990/mo", usd: "USD $690/mo", detail: "Growth + AI voice tuning, HighLevel campaigns, priority SLA." },
 ];
 
 const BUNDLES = [
-  { name: "Launch Bundle", price: "CAD $4,390", usd: "USD $3,060", detail: "Flagship 3D Web + Receptionist Answer setup, then CAD $349/mo. Save CAD $490." },
-  { name: "Growth Bundle", price: "CAD $6,990", usd: "USD $4,870", detail: "Growth Engine + Receptionist Book setup, then CAD $590/mo. Save CAD $790." },
-  { name: "Autonomous Bundle", price: "CAD $15,990", usd: "USD $11,150", detail: "Full Autonomous Stack + 3 months of Scale Retainer. Save CAD $1,870." },
+  { name: "Launch Bundle", price: "CAD $2,990", usd: "USD $2,090", detail: "Flagship 3D Web + Receptionist Answer setup, then CAD $249/mo. Save CAD $600." },
+  { name: "Growth Bundle", price: "CAD $4,490", usd: "USD $3,130", detail: "Growth Engine + Receptionist Book setup, then CAD $449/mo. Save CAD $2,000." },
+  { name: "Autonomous Bundle", price: "CAD $11,990", usd: "USD $8,360", detail: "Full Autonomous Stack + 3 months of Scale Retainer. Save CAD $2,980." },
   { name: "Simple Site + Care Bundle", price: "CAD $1,190", usd: "USD $830", detail: "3–5 page Small Business Site + Handled Plus care, with your first 3 months of care included (CAD $297 value). Then CAD $99/mo." },
 ];
 
