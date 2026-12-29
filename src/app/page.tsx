@@ -12,14 +12,14 @@ import {
   MapPin,
   PhoneCall,
   ShieldCheck,
-  Sparkles,
   Workflow,
   Zap,
 } from "lucide-react";
-import { HeroLightCanvas } from "@/components/3d/HeroLightCanvas";
+import { HeroLightCanvasLazy as HeroLightCanvas } from "@/components/3d/HeroLightCanvasLazy";
 import { LiveWorkflowPanel } from "@/components/sections/LiveWorkflowPanel";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { BookingForm } from "@/components/sections/BookingForm";
+import { PortfolioGallery } from "@/components/sections/PortfolioGallery";
 
 const SERVICES = [
   {
@@ -464,99 +464,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Flagship Pacific Peak Feature Card */}
-          <div className="mt-10 overflow-hidden rounded-3xl border border-[#1F3036] bg-gradient-to-br from-[#0D161A] via-[#0B1012] to-[#06090B]">
-            <div className="grid lg:grid-cols-12">
-              <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-tealKinetic/30 bg-tealKinetic/10 px-3 py-1 font-mono text-[11px] text-tealKinetic">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    FLAGSHIP v4 PRODUCTION BUILD
-                  </div>
-                  <h3 className="mt-5 font-display text-3xl font-bold text-chalk sm:text-4xl">
-                    Pacific Peak — Photoreal Flagship &amp; Scroll Cutaway
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-mist sm:text-base">
-                    A 7-page luxury HVAC &amp; plumbing flagship featuring a full-bleed twilight architectural hero, a 97-frame Apple-style scroll-scrubbed inverter heat pump cutaway, an interactive 5-zone Home Comfort Explorer, a dark topographic Metro Vancouver dispatch map, and live Stripe-backed online booking.
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px]">
-                    {["97-Frame Scroll Cutaway", "Home Comfort Explorer", "Topographic Dispatch", "95/100 Mobile Lighthouse", "Live Booking & CRM"].map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-chalk"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <a
-                    href="https://pacific-peak-web-production.up.railway.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-limeSignal px-6 py-3 text-sm font-semibold text-[#050708] transition hover:brightness-110"
-                  >
-                    Launch Live Site
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <Link
-                    href="#contact"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-chalk transition hover:border-limeSignal/50 hover:text-limeSignal"
-                  >
-                    Build Something Like This
-                  </Link>
-                </div>
-              </div>
-
-              {/* Live v4 Flagship Preview Panel */}
-              <div className="relative flex flex-col justify-between border-t border-white/[0.08] bg-[#05080A] p-7 lg:col-span-5 lg:border-l lg:border-t-0">
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-60"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 75% 25%, rgba(20, 241, 201, 0.16), transparent 55%), radial-gradient(circle at 25% 80%, rgba(200, 255, 46, 0.12), transparent 55%)",
-                  }}
-                />
-                <div className="relative z-10 flex items-center justify-between font-mono text-[11px] text-mist">
-                  <span>pacific-peak-web-production.up.railway.app</span>
-                  <span className="inline-flex items-center gap-1.5 text-limeSignal">
-                    <span className="h-1.5 w-1.5 rounded-full bg-limeSignal" /> LIVE v4
-                  </span>
-                </div>
-
-                <a
-                  href="https://pacific-peak-web-production.up.railway.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative z-10 my-5 block overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl"
-                >
-                  <img
-                    src="/work/pacific-peak-v4.webp"
-                    alt="Pacific Peak HVAC & Plumbing v4 Flagship — full-bleed twilight architectural hero"
-                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <div className="relative z-10 space-y-2 rounded-2xl border border-white/10 bg-[#0B1012]/90 p-4 backdrop-blur-md">
-                  {[
-                    ["Hardware Stage", "97-frame WebP scroll cutaway"],
-                    ["Lighthouse Score", "95 Mobile · 100 Desktop"],
-                    ["Conversion UX", "Live booking, rebates & 24/7 CRM"],
-                  ].map(([k, v]) => (
-                    <div key={k} className="flex items-center justify-between border-b border-white/[0.06] pb-1.5 text-xs last:border-b-0 last:pb-0">
-                      <span className="text-mist">{k}</span>
-                      <span className="font-mono text-[11px] text-chalk">{v}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <PortfolioGallery />
         </div>
       </section>
 

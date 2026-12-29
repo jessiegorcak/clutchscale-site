@@ -1,0 +1,192 @@
+/**
+ * Portfolio gallery data for the "Featured Work" section on clutchscale.com.
+ *
+ * To add a new demo (e.g. trucking/logistics, luxury real estate, fitness studio):
+ *   1. Drop a 1280px-wide WebP thumbnail in /public/work/portfolio/<id>.webp
+ *   2. Optionally add muted hover loops at /public/work/portfolio/preview/<id>.mp4 and .webm
+ *   3. Append one entry to PORTFOLIO_DEMOS below. Order = display order.
+ * Set `flagship: true` on exactly one entry to make it the large hero card.
+ */
+
+export const PORTFOLIO_CATEGORIES = [
+  "3D Commerce",
+  "Scroll Cinematics",
+  "Booking & Backend",
+  "Agency/Brand",
+] as const;
+
+export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number];
+
+export interface PortfolioDemo {
+  id: string;
+  name: string;
+  industry: string;
+  url: string;
+  thumbnail: string;
+  thumbnailAlt: string;
+  preview?: { mp4: string; webm: string };
+  summary: string;
+  tags: string[];
+  categories: PortfolioCategory[];
+  flagship?: boolean;
+  badge?: string;
+  specs?: [string, string][];
+}
+
+const preview = (id: string) => ({
+  mp4: `/work/portfolio/preview/${id}.mp4`,
+  webm: `/work/portfolio/preview/${id}.webm`,
+});
+
+export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
+  {
+    id: "pacific-peak",
+    name: "Pacific Peak — Photoreal Flagship & Scroll Cutaway",
+    industry: "HVAC & Plumbing · Metro Vancouver",
+    url: "https://pacific-peak-web-production.up.railway.app",
+    thumbnail: "/work/pacific-peak-v4.webp",
+    thumbnailAlt: "Pacific Peak HVAC & Plumbing flagship — full-bleed twilight architectural hero",
+    preview: preview("pacific-peak"),
+    summary:
+      "A 7-page luxury HVAC & plumbing flagship featuring a full-bleed twilight architectural hero, a 97-frame Apple-style scroll-scrubbed inverter heat pump cutaway, an interactive 5-zone Home Comfort Explorer, a dark topographic Metro Vancouver dispatch map, and live Stripe-backed online booking.",
+    tags: ["97-Frame Scroll Cutaway", "Home Comfort Explorer", "Topographic Dispatch", "95/100 Mobile Lighthouse", "Live Booking & CRM"],
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+    flagship: true,
+    badge: "FLAGSHIP v4 PRODUCTION BUILD",
+    specs: [
+      ["Hardware Stage", "97-frame WebP scroll cutaway"],
+      ["Lighthouse Score", "95 Mobile · 100 Desktop"],
+      ["Conversion UX", "Live booking, rebates & 24/7 CRM"],
+    ],
+  },
+  {
+    id: "atelier-veron-showroom",
+    name: "Atelier Véron — Spatial Showroom",
+    industry: "Luxury Retail · 3D Store",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/showroom",
+    thumbnail: "/work/portfolio/atelier-veron-showroom.webp",
+    thumbnailAlt: "Atelier Véron spatial showroom with a sneaker, steel watch and headphones on lit glass shelves",
+    preview: preview("atelier-veron-showroom"),
+    summary:
+      "A real-time 3D retail store with photo-scanned products on lit glass shelves, hover spotlights, click-to-inspect camera moves, finish and colourway swatches, five layout presets and a shopping bag with Stripe checkout.",
+    tags: ["Photo-Scanned 3D Products", "Click-to-Inspect", "Colourway Swatches", "5 Layout Presets", "Bag & Stripe Checkout"],
+    categories: ["3D Commerce"],
+  },
+  {
+    id: "maison-velour",
+    name: "Maison Vélour — Luxury Commerce",
+    industry: "Fashion House · Montreal & Paris",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/luxury-commerce",
+    thumbnail: "/work/portfolio/maison-velour.webp",
+    thumbnailAlt: "Maison Vélour luxury commerce hero with a model in a colonnade and the headline Nocturne Silhouette",
+    preview: preview("maison-velour"),
+    summary:
+      "A cinematic fashion flagship with a campaign-film hero, a drag-to-rotate 360° product viewer with angle rail and loupe zoom, size selection and bag, plus an editorial lookbook with full-screen lightbox.",
+    tags: ["Campaign Film Hero", "360° Product Viewer", "Loupe Zoom", "Size & Bag", "Lookbook Lightbox"],
+    categories: ["3D Commerce", "Scroll Cinematics"],
+  },
+  {
+    id: "nebula-studio",
+    name: "Nebula Studio — Creative Agency",
+    industry: "Agency · Brand Flagship",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/agency",
+    thumbnail: "/work/portfolio/nebula-studio.webp",
+    thumbnailAlt: "Nebula Studio agency hero with a glowing gold infinity ribbon dissolving into particles",
+    preview: preview("nebula-studio"),
+    summary:
+      "A scroll-driven agency site where a gold wireframe loop explodes into tens of thousands of GPU particles, morphs into 3D forms, passes behind a frosted glass featured-work carousel and flies through a glowing core and tunnel.",
+    tags: ["GPU Particle Morph", "Glass Card Carousel", "Camera Fly-Through", "Liquid Distortion"],
+    categories: ["Agency/Brand", "Scroll Cinematics"],
+  },
+  {
+    id: "kuro-fuoco-restaurant",
+    name: "Kuro & Fuoco — Omakase & Wood-Fired Kitchen",
+    industry: "Restaurant · Dining",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/restaurant",
+    thumbnail: "/work/portfolio/kuro-fuoco-restaurant.webp",
+    thumbnailAlt: "Kuro & Fuoco restaurant hero with sushi and sashimi and the headline Fire, Blade & Umami",
+    preview: preview("kuro-fuoco-restaurant"),
+    summary:
+      "A restaurant site with scroll-rotated signature dishes, cursor-reactive 2.5D ingredient parallax, a signature-plate selector, a dough-to-oven exploded assembly slider and an overhead floor map for picking a table.",
+    tags: ["Dish Rotation Scrub", "2.5D Parallax", "Exploded Assembly", "Overhead Table Map"],
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+  },
+  {
+    id: "apex-exotic-motors",
+    name: "Apex Exotic Motors — Rental & Dealership",
+    industry: "Automotive · Exotic Cars",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/car-rental",
+    thumbnail: "/work/portfolio/apex-exotic-motors.webp",
+    thumbnailAlt: "Apex Exotic Motors showroom with supercars on a wet reflective floor",
+    preview: preview("apex-exotic-motors"),
+    summary:
+      "An exotic car rental and dealership site with a scroll-scrubbed showroom flyover, a supercar carousel, a pick-two head-to-head spec comparison, a finance calculator and 60-second pre-approval.",
+    tags: ["Showroom Flyover", "Exotic Carousel", "Pick-Two Compare", "Finance Calculator"],
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+  },
+  {
+    id: "obsidian-ceramic",
+    name: "Obsidian Ceramic Studio — Paint Correction",
+    industry: "Auto Detailing",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/detailing",
+    thumbnail: "/work/portfolio/obsidian-ceramic.webp",
+    thumbnailAlt: "Obsidian Ceramic Studio hero with a close-up of a glossy black sports car",
+    preview: preview("obsidian-ceramic"),
+    summary:
+      "A detailing studio site with a scroll-driven orbit of the ceramic finish, a before-and-after decontamination wipe, a 30-second booking panel and a studio lead dashboard showing automated SMS confirmations.",
+    tags: ["Orbital Gloss Scrub", "Before/After Wipe", "30s Booking Panel", "SMS Lead Dashboard"],
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+  },
+  {
+    id: "crestline-estates",
+    name: "Crestline Estates — Architectural Build",
+    industry: "Luxury Real Estate",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/real-estate",
+    thumbnail: "/work/portfolio/crestline-estates.webp",
+    thumbnailAlt: "Crestline Estates completed modern residence with pool at dusk",
+    preview: preview("crestline-estates"),
+    summary:
+      "A luxury residence site that scrubs from hillside excavation through structure and glazing to the completed golden-hour home, then offers a floor picker with numbered room hotspots and a VIP first-look enquiry.",
+    tags: ["Construction Timelapse", "Floor Picker", "Room Hotspots", "VIP Lead Enquiry"],
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+  },
+  {
+    id: "aurelia-tower",
+    name: "Aurelia Tower — Supertall Residences",
+    industry: "Luxury Tower · Dubai",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/tower",
+    thumbnail: "/work/portfolio/aurelia-tower.webp",
+    thumbnailAlt: "Aurelia Tower rising through golden clouds above Dubai",
+    preview: preview("aurelia-tower"),
+    summary:
+      "A supertall residence site that glides through golden clouds toward the tower, slices open an architectural dollhouse cross-section, and lets buyers pick any floor to inspect its layout and book a private viewing.",
+    tags: ["Cloud Fly-In", "Dollhouse Cutaway", "Floor Selector", "Private Viewing Booking"],
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+  },
+  {
+    id: "aether-rooftop-spa",
+    name: "Aether Rooftop Bathhouse — Spa & Wellness",
+    industry: "Spa & Wellness",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/spa",
+    thumbnail: "/work/portfolio/aether-rooftop-spa.webp",
+    thumbnailAlt: "Aether Rooftop Spa infinity pool at twilight with the headline Still Water, Elevated Ritual",
+    preview: preview("aether-rooftop-spa"),
+    summary:
+      "A rooftop bathhouse site that rises above a steaming infinity pool and tilts into a top-down deck map, where guests tap a room, book it and receive a digital key card.",
+    tags: ["Rise-and-Tilt Sequence", "Top-Down Room Map", "Side-Panel Booking", "Digital Key Card"],
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+  },
+  {
+    id: "aegis-shell-x1",
+    name: "Aegis Shell X1 — Exploded Product",
+    industry: "Technical Apparel · Product Launch",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/product",
+    thumbnail: "/work/portfolio/aegis-shell-x1.webp",
+    thumbnailAlt: "Aegis Shell X1 technical jacket in an exploded view on a black studio background",
+    preview: preview("aegis-shell-x1"),
+    summary:
+      "A product launch page with a scroll-scrubbed orbit of an alpine hardshell, an interactive four-layer exploded membrane breakdown with material telemetry, and a real-time WebGL particle accent.",
+    tags: ["Scroll Product Orbit", "4-Layer Exploded View", "WebGL Particle Accent", "Batch Pre-Order"],
+    categories: ["3D Commerce", "Scroll Cinematics"],
+  },
+];
