@@ -85,8 +85,8 @@ const STEPS = [
 const PACKAGES = [
   {
     name: "Flagship 3D Web",
-    price: "CAD $4,500",
-    usd: "USD $3,140",
+    price: "CAD $3,990",
+    usd: "USD $2,780",
     cadence: "2–3 week delivery",
     desc: "For companies ready to replace a forgettable template with a category-defining 3D flagship website.",
     featured: false,
@@ -100,8 +100,8 @@ const PACKAGES = [
   },
   {
     name: "Growth Engine",
-    price: "CAD $7,500",
-    usd: "USD $5,230",
+    price: "CAD $6,490",
+    usd: "USD $4,530",
     cadence: "3–4 week delivery",
     desc: "Our most popular build: flagship 3D web paired with HighLevel CRM and autonomous lead-to-calendar workflows.",
     featured: true,
@@ -115,8 +115,8 @@ const PACKAGES = [
   },
   {
     name: "Full Autonomous Stack",
-    price: "CAD $16,500",
-    usd: "USD $11,510",
+    price: "CAD $13,990",
+    usd: "USD $9,760",
     cadence: "4–6 week delivery",
     desc: "Enterprise-grade 3D flagship, custom web app/portal backend, 24/7 AI voice agents, and HighLevel CRM.",
     featured: false,
@@ -134,44 +134,132 @@ const ADDONS = [
   {
     group: "Websites & Apps",
     items: [
-      { name: "3D Brand Flagship", price: "CAD $7,900", usd: "USD $5,510", detail: "Multi-page, scroll-choreographed 3D site with CMS and custom motion." },
-      { name: "Web App & Backend", price: "CAD $12,500", usd: "USD $8,720", detail: "Next.js + Postgres/Convex, auth, client portal or ops dashboard, billing, APIs." },
+      { name: "3D Brand Flagship", price: "CAD $6,290", usd: "USD $4,390", detail: "Multi-page, scroll-choreographed 3D site with CMS and custom motion." },
+      { name: "Web App & Backend", price: "CAD $10,490", usd: "USD $7,320", detail: "Next.js + Postgres/Convex, auth, client portal or ops dashboard, billing, APIs." },
     ],
   },
   {
     group: "AI Receptionist",
     items: [
-      { name: "Answer", price: "CAD $390/mo", usd: "USD $270/mo", detail: "Setup CAD $990 · 300 min/mo · 24/7 answering, FAQs, summaries." },
-      { name: "Book + Speed-to-Lead", price: "CAD $690/mo", usd: "USD $480/mo", detail: "Setup CAD $1,490 · 750 min/mo · booking, CRM sync, 60-second lead callback." },
-      { name: "Front Desk Pro", price: "CAD $1,290/mo", usd: "USD $900/mo", detail: "Setup CAD $2,290 · 1,500 min/mo · outbound follow-up, multi-location, bilingual." },
+      { name: "Answer", price: "CAD $349/mo", usd: "USD $240/mo", detail: "Setup CAD $890 · 300 min/mo · 24/7 answering, FAQs, summaries." },
+      { name: "Book + Speed-to-Lead", price: "CAD $590/mo", usd: "USD $410/mo", detail: "Setup CAD $1,290 · 750 min/mo · booking, CRM sync, 60-second lead callback." },
+      { name: "Front Desk Pro", price: "CAD $1,090/mo", usd: "USD $760/mo", detail: "Setup CAD $1,990 · 1,500 min/mo · outbound follow-up, multi-location, bilingual." },
     ],
   },
   {
     group: "AI Automation",
     items: [
-      { name: "Automation Starter", price: "CAD $2,400", usd: "USD $1,670", detail: "+ CAD $590/mo · 1–2 workflows, monitoring and tuning." },
-      { name: "Automation Pro", price: "CAD $4,900", usd: "USD $3,420", detail: "+ CAD $1,190/mo · up to 5 workflows, multi-agent backend, integrations." },
+      { name: "Automation Starter", price: "CAD $1,990", usd: "USD $1,390", detail: "+ CAD $490/mo · 1–2 workflows, monitoring and tuning." },
+      { name: "Automation Pro", price: "CAD $4,190", usd: "USD $2,920", detail: "+ CAD $990/mo · up to 5 workflows, multi-agent backend, integrations." },
     ],
   },
   {
     group: "HighLevel CRM",
     items: [
-      { name: "CRM Setup", price: "CAD $2,200", usd: "USD $1,530", detail: "Pipelines, calendars, workflows, attribution, A2P support, training." },
-      { name: "CRM Management", price: "CAD $450/mo", usd: "USD $310/mo", detail: "On your own HighLevel account. Hosted on ours: CAD $990/mo." },
+      { name: "CRM Setup", price: "CAD $1,890", usd: "USD $1,320", detail: "Pipelines, calendars, workflows, attribution, A2P support, training." },
+      { name: "CRM Management", price: "CAD $390/mo", usd: "USD $270/mo", detail: "On your own HighLevel account. Hosted on ours: CAD $890/mo." },
     ],
   },
 ];
 
 const PLANS = [
-  { name: "Care", price: "CAD $290/mo", usd: "USD $200/mo", detail: "Hosting, backups, security, updates, monitoring, 1 hr of edits." },
-  { name: "Growth", price: "CAD $890/mo", usd: "USD $620/mo", detail: "Care + new pages, conversion tests, automation tuning, monthly report." },
-  { name: "Scale Retainer", price: "CAD $1,490/mo", usd: "USD $1,040/mo", detail: "Growth + AI voice tuning, HighLevel campaigns, priority SLA." },
+  { name: "Care", price: "CAD $249/mo", usd: "USD $170/mo", detail: "Hosting, backups, security, updates, monitoring, 1 hr of edits." },
+  { name: "Growth", price: "CAD $749/mo", usd: "USD $520/mo", detail: "Care + new pages, conversion tests, automation tuning, monthly report." },
+  { name: "Scale Retainer", price: "CAD $1,290/mo", usd: "USD $900/mo", detail: "Growth + AI voice tuning, HighLevel campaigns, priority SLA." },
 ];
 
 const BUNDLES = [
-  { name: "Launch Bundle", price: "CAD $4,990", usd: "USD $3,480", detail: "3D Launch Site + Receptionist Answer setup, then CAD $390/mo. Save CAD $500." },
-  { name: "Growth Bundle", price: "CAD $8,290", usd: "USD $5,780", detail: "Growth Engine + Receptionist Book setup, then CAD $690/mo. Save CAD $700." },
-  { name: "Autonomous Bundle", price: "CAD $18,900", usd: "USD $13,180", detail: "Full Autonomous Stack + 3 months of Scale Retainer. Save CAD $2,070." },
+  { name: "Launch Bundle", price: "CAD $4,390", usd: "USD $3,060", detail: "Flagship 3D Web + Receptionist Answer setup, then CAD $349/mo. Save CAD $490." },
+  { name: "Growth Bundle", price: "CAD $6,990", usd: "USD $4,870", detail: "Growth Engine + Receptionist Book setup, then CAD $590/mo. Save CAD $790." },
+  { name: "Autonomous Bundle", price: "CAD $15,990", usd: "USD $11,150", detail: "Full Autonomous Stack + 3 months of Scale Retainer. Save CAD $1,870." },
+  { name: "Simple Site + Care Bundle", price: "CAD $1,190", usd: "USD $830", detail: "3–5 page Small Business Site + Handled Plus care, with your first 3 months of care included (CAD $297 value). Then CAD $99/mo." },
+];
+
+const SIMPLE_SITES = [
+  {
+    name: "One-Page Starter",
+    price: "CAD $590",
+    usd: "USD $410",
+    scope: "1 page",
+    cadence: "About 1 week",
+    desc: "A clean, professional one-page website so customers can find you, call you and trust you.",
+    features: [
+      "Custom-designed single page, mobile friendly",
+      "Click-to-call, contact form & Google Map",
+      "Your logo, photos and wording set up for you",
+      "Connected to your domain",
+    ],
+  },
+  {
+    name: "Small Business Site",
+    price: "CAD $1,190",
+    usd: "USD $830",
+    scope: "3–5 pages",
+    cadence: "1–2 weeks",
+    desc: "A proper small business website with room for your services, your story and your reviews.",
+    features: [
+      "3–5 pages: Home, Services, About, Contact and more",
+      "Contact and quote request forms",
+      "Google-friendly setup & fast loading",
+      "Social links, map and business hours",
+    ],
+  },
+  {
+    name: "Business Plus",
+    price: "CAD $1,990",
+    usd: "USD $1,390",
+    scope: "5–10 pages",
+    cadence: "2–3 weeks",
+    desc: "Our most complete simple site, with online booking and the basics to help you show up on Google.",
+    features: [
+      "5–10 pages, including a page for each main service",
+      "Online booking, contact & quote forms",
+      "Basic SEO: page titles, local keywords, Google Business Profile link",
+      "Visitor stats set up so you can see who's visiting",
+    ],
+  },
+];
+
+const HANDLED_PLANS = [
+  {
+    name: "Handled Essentials",
+    price: "CAD $49/mo",
+    usd: "USD $34/mo",
+    desc: "We keep your website online, safe and up to date.",
+    featured: false,
+    features: [
+      "Fast, secure hosting with SSL certificate",
+      "Automatic updates & daily backups",
+      "Security monitoring & uptime checks",
+      "Email support when something looks wrong",
+    ],
+  },
+  {
+    name: "Handled Plus",
+    price: "CAD $99/mo",
+    usd: "USD $69/mo",
+    desc: "Everything in Essentials, plus we make your changes for you.",
+    featured: true,
+    features: [
+      "Everything in Handled Essentials",
+      "Up to 30 minutes of content edits each month (text, photos, prices, hours)",
+      "Help with your domain name and business email",
+      "Phone support from a real person",
+    ],
+  },
+  {
+    name: "Handled Concierge",
+    price: "CAD $199/mo",
+    usd: "USD $139/mo",
+    desc: "Your own web team on call, with a simple monthly report.",
+    featured: false,
+    features: [
+      "Everything in Handled Plus",
+      "Up to 2 hours of edits and small improvements each month",
+      "Priority phone support",
+      "Plain-language monthly report on visitors and site health",
+    ],
+  },
 ];
 
 export default function HomePage() {
@@ -484,7 +572,72 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {/* Simple websites */}
+          <div id="simple-websites" className="mt-12 scroll-mt-24 rounded-3xl border border-limeSignal/25 bg-gradient-to-b from-[#101A17] to-[#0B1012] p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">Simple Websites · CAD $500 – $2,000</div>
+                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-chalk sm:text-4xl">
+                  Need a simple website?{" "}
+                  <span className="font-serif font-normal italic text-limeSignal">We&apos;ve got you.</span>
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-mist">
+                  Not every business needs 3D. If you just want a clean, professional website that brings in calls, our simple builds run from CAD $500 to $2,000 depending on how many pages and features you need. Fixed prices, no surprises.
+                </p>
+              </div>
+              <Link
+                href="#contact"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-limeSignal px-6 py-3 text-sm font-semibold text-[#050708] transition hover:brightness-110"
+              >
+                Get a Simple Site Quote
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {SIMPLE_SITES.map((t) => (
+                <div key={t.name} className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <h4 className="font-display text-lg font-bold text-chalk">{t.name}</h4>
+                      <span className="rounded-full border border-limeSignal/30 px-2.5 py-0.5 font-mono text-[10px] uppercase text-limeSignal">{t.scope}</span>
+                    </div>
+                    <div className="mt-4 flex items-baseline gap-2">
+                      <span className="font-mono text-xs text-mist">From</span>
+                      <span className="font-display text-3xl font-bold text-chalk">{t.price}</span>
+                    </div>
+                    <div className="mt-1 font-mono text-[11px] text-mist">≈ {t.usd} · {t.cadence}</div>
+                    <p className="mt-3 text-sm leading-relaxed text-mist">{t.desc}</p>
+                    <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4">
+                      {t.features.map((ft) => (
+                        <li key={ft} className="flex items-start gap-2.5 text-sm text-chalk/90">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
+                          <span>{ft}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <Link href="#contact" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-chalk transition hover:border-limeSignal/60 hover:text-limeSignal">
+                    Start My Simple Site
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-mist">
+              Pair any simple site with a <a href="#handled-for-you" className="text-limeSignal underline underline-offset-2">Handled For You care plan</a> from CAD $49/mo, and we&apos;ll look after everything behind the scenes.
+            </p>
+          </div>
+
+          {/* Premium 3D & full-stack tiers */}
+          <div className="mt-16 max-w-2xl">
+            <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">Premium 3D &amp; Full-Stack Builds</div>
+            <h3 className="mt-3 font-display text-2xl font-bold text-chalk sm:text-3xl">
+              Flagship builds, <span className="font-serif font-normal italic text-limeSignal">now more accessible.</span>
+            </h3>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {PACKAGES.map((pkg) => (
               <div
                 key={pkg.name}
@@ -568,10 +721,67 @@ export default function HomePage() {
             </div>
           </div>
 
+          {/* Handled for you care plans */}
+          <div id="handled-for-you" className="mt-16 scroll-mt-24">
+            <div className="max-w-2xl">
+              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">Handled For You · From CAD $49/mo</div>
+              <h3 className="mt-3 font-display text-2xl font-bold text-chalk sm:text-3xl">
+                You run your business,{" "}
+                <span className="font-serif font-normal italic text-limeSignal">we handle the tech.</span>
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-mist">
+                Not comfortable with computers? You don&apos;t have to be. We take care of your hosting, updates, backups, security, email and domain, and we make changes for you whenever you need them. Just call or email us, and it&apos;s done. Month to month, cancel anytime, and no jargon.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {HANDLED_PLANS.map((pl) => (
+                <div
+                  key={pl.name}
+                  className={
+                    "flex flex-col justify-between rounded-2xl border p-6 " +
+                    (pl.featured
+                      ? "border-limeSignal/70 bg-gradient-to-b from-[#101A17] to-[#0B1012] shadow-[0_0_60px_rgba(200,255,46,0.10)]"
+                      : "border-white/[0.08] bg-[#0B1012]")
+                  }
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tealKinetic/15 text-tealKinetic">
+                          <ShieldCheck className="h-5 w-5" />
+                        </div>
+                        <div className="font-display text-base font-bold text-chalk">{pl.name}</div>
+                      </div>
+                      {pl.featured && (
+                        <span className="rounded-full bg-limeSignal px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#050708]">Popular</span>
+                      )}
+                    </div>
+                    <div className="mt-4 flex flex-wrap items-baseline gap-2">
+                      <span className="font-display text-3xl font-bold text-chalk">{pl.price}</span>
+                      <span className="font-mono text-[11px] text-mist">≈ {pl.usd}</span>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-mist">{pl.desc}</p>
+                    <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4">
+                      {pl.features.map((ft) => (
+                        <li key={ft} className="flex items-start gap-2.5 text-sm text-chalk/90">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
+                          <span>{ft}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <Link href="#contact" className="mt-6 font-mono text-xs text-limeSignal hover:underline">
+                    Let us handle it →
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Monthly plans */}
           <div className="mt-12">
             <h3 className="font-display text-2xl font-bold text-chalk sm:text-3xl">
-              Care, growth &amp; <span className="font-serif font-normal italic text-limeSignal">scale plans.</span>
+              Growth care &amp; <span className="font-serif font-normal italic text-limeSignal">scale plans.</span>
             </h3>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {PLANS.map((pl) => (
@@ -597,7 +807,7 @@ export default function HomePage() {
             <h3 className="font-display text-2xl font-bold text-chalk sm:text-3xl">
               Bundles that <span className="font-serif font-normal italic text-limeSignal">save more.</span>
             </h3>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {BUNDLES.map((b) => (
                 <div key={b.name} className="flex flex-col justify-between rounded-2xl border border-limeSignal/25 bg-gradient-to-b from-[#101A17] to-[#0B1012] p-6">
                   <div>

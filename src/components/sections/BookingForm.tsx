@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 
 const SERVICES = [
+  "Simple Website ($500 – $2,000)",
+  "Website Care Plan (Handled For You)",
   "3D Flagship Website",
   "Web App & Backend",
   "AI Automation",
@@ -14,10 +16,12 @@ const SERVICES = [
 ];
 
 const BUDGETS = [
+  "CAD $500 – $2,000 (Simple Website)",
+  "Monthly Care Plan ($49 – $199/mo)",
+  "CAD $2,000 – $4,500",
   "CAD $4,500 – $7,500",
-  "CAD $7,500 – $12,500",
-  "CAD $12,500 – $25,000",
-  "CAD $25,000+",
+  "CAD $7,500 – $15,000",
+  "CAD $15,000+",
 ];
 
 export function BookingForm() {
@@ -26,7 +30,7 @@ export function BookingForm() {
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState("Full Autonomous Stack");
-  const [budget, setBudget] = useState("CAD $7,500 – $12,500");
+  const [budget, setBudget] = useState("CAD $4,500 – $7,500");
   const [message, setMessage] = useState("");
   const [smsConsent, setSmsConsent] = useState(false);
 

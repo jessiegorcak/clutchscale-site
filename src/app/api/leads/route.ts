@@ -5,6 +5,8 @@ import { ensureLeadsTable } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 const ALLOWED_SERVICES = new Set([
+  "Simple Website ($500 – $2,000)",
+  "Website Care Plan (Handled For You)",
   "3D Flagship Website",
   "Web App & Backend",
   "AI Automation",
@@ -14,6 +16,9 @@ const ALLOWED_SERVICES = new Set([
 ]);
 
 const ALLOWED_BUDGETS = new Set([
+  "CAD $500 – $2,000 (Simple Website)",
+  "Monthly Care Plan ($49 – $199/mo)",
+  "CAD $2,000 – $4,500",
   "CAD $4,500 – $7,500",
   "CAD $7,500 – $12,500",
   "CAD $12,500 – $25,000",

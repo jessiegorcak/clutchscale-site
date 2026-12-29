@@ -25,6 +25,14 @@ const FAQS = [
     a: "Yes. ClutchScale operates from Burnaby, British Columbia (Metro Vancouver) under 1532516 B.C. LTD. and serves high-growth service, logistics, SaaS, and commercial brands across all of North America.",
   },
   {
+    q: "Do you build simple websites, or only 3D flagship sites?",
+    a: "Both. Our simple website builds run from CAD $500 to $2,000 depending on scope: a one-page site from CAD $590, a 3–5 page small business site from CAD $1,190, and a 5–10 page site with online booking, forms and basic SEO from CAD $1,990. Every price is confirmed in writing before we start.",
+  },
+  {
+    q: "I'm not comfortable with computers. Can you look after my website for me?",
+    a: "Yes. Our Handled For You care plans start at CAD $49/mo and cover hosting, updates, backups and security. Handled Plus (CAD $99/mo) adds content edits, domain and email help, and phone support, and Handled Concierge (CAD $199/mo) adds more edit time, priority phone support and a plain-language monthly report. You run your business, we handle the tech.",
+  },
+  {
     q: "What happens after launch?",
     a: "Every build includes a 30-day hypercare window, full documentation, and clean deployment pipelines. Teams that want continuous 3D campaigns, AI workflow tuning, and conversion optimization can add our optional Scale Retainer.",
   },
