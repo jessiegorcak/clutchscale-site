@@ -13,22 +13,55 @@ import {
 type Filter = "All" | PortfolioIndustry;
 const FILTERS: Filter[] = ["All", ...PORTFOLIO_INDUSTRIES];
 
-/** Poster image with a muted preview loop that loads only on hover / keyboard focus. */
+/** Poster image with muted preview loop: plays on hover (desktop) AND autoplays in view / on tap (mobile). */
 function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(false);
   const [ready, setReady] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
+  const [manualPaused, setManualPaused] = useState(false);
 
-  const canPreview = () =>
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const coarse = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    setIsTouch(coarse);
+    if (!coarse || !demo.preview) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting && !manualPaused) {
+          setActive(true);
+        } else {
+          const v = videoRef.current;
+          if (v) v.pause();
+          setActive(false);
+          setReady(false);
+        }
+      },
+      { threshold: 0.65, rootMargin: "-8% 0px -8% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [demo.preview, manualPaused]);
+
+  const canHoverPreview = () =>
     !!demo.preview &&
     typeof window !== "undefined" &&
     window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const start = () => {
-    if (canPreview()) setActive(true);
+  const startHover = () => {
+    if (canHoverPreview()) setActive(true);
   };
-  const stop = () => {
+  const stopHover = () => {
+    if (isTouch) return;
     const v = videoRef.current;
     if (v) {
       v.pause();
@@ -36,6 +69,20 @@ function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) 
     }
     setReady(false);
     setActive(false);
+  };
+
+  const toggleTouchPreview = () => {
+    if (!demo.preview) return;
+    if (active) {
+      setManualPaused(true);
+      const v = videoRef.current;
+      if (v) v.pause();
+      setActive(false);
+      setReady(false);
+    } else {
+      setManualPaused(false);
+      setActive(true);
+    }
   };
 
   useEffect(() => {
@@ -47,9 +94,10 @@ function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) 
 
   return (
     <div
+      ref={wrapRef}
       className="relative aspect-[16/10] w-full overflow-hidden bg-black"
-      onPointerEnter={start}
-      onPointerLeave={stop}
+      onPointerEnter={startHover}
+      onPointerLeave={stopHover}
     >
       <img
         src={demo.thumbnail}
@@ -67,7 +115,7 @@ function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) 
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
           tabIndex={-1}
           onPlaying={() => setReady(true)}
@@ -77,12 +125,23 @@ function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) 
           <source src={demo.preview.mp4} type="video/mp4" />
         </video>
       )}
+      {isTouch && demo.preview && (
+        <button
+          type="button"
+          onClick={toggleTouchPreview}
+          aria-label={active ? `Pause preview for ${demo.name}` : `Play preview for ${demo.name}`}
+          className="absolute bottom-2.5 right-2.5 z-10 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-md active:scale-95"
+        >
+          <span className={`h-2 w-2 rounded-full ${active && ready ? "bg-limeSignal animate-pulse" : "bg-white/60"}`} />
+          {active && ready ? "Live Preview" : "Tap Preview"}
+        </button>
+      )}
     </div>
   );
 }
 
 function CardActions({ demo, compact }: { demo: PortfolioDemo; compact?: boolean }) {
-  const pad = compact ? "px-4 py-2.5 text-[13px]" : "px-6 py-3 text-sm";
+  const pad = compact ? "min-h-[44px] px-4 py-2.5 text-[13px]" : "min-h-[44px] px-6 py-3 text-sm";
   return (
     <div className="flex flex-wrap items-center gap-3">
       <a
@@ -98,7 +157,7 @@ function CardActions({ demo, compact }: { demo: PortfolioDemo; compact?: boolean
       <Link
         href="#contact"
         aria-label={`Build Something Like This: ${demo.name}`}
-        className={`inline-flex items-center gap-2 rounded-full border border-white/15 font-semibold text-chalk transition hover:border-limeSignal/50 hover:text-limeSignal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-limeSignal ${compact ? "px-4 py-2.5 text-[13px]" : "px-5 py-3 text-sm"}`}
+        className={`inline-flex items-center gap-2 rounded-full border border-white/15 font-semibold text-chalk transition hover:border-limeSignal/50 hover:text-limeSignal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-limeSignal ${compact ? "min-h-[44px] px-4 py-2.5 text-[13px]" : "min-h-[44px] px-5 py-3 text-sm"}`}
       >
         Build Something Like This
       </Link>
