@@ -53,7 +53,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     industry: "HVAC & Plumbing · Metro Vancouver",
     url: "https://pacific-peak-web-production.up.railway.app",
     thumbnail: "/work/pacific-peak-v4.webp",
-    thumbnailAlt: "Pacific Peak HVAC & Plumbing flagship — full-bleed twilight architectural hero",
+    thumbnailAlt: "Pacific Peak HVAC & Plumbing flagship — warm golden-hour West Coast cedar residence with 4-way time-of-day lighting",
     preview: preview("pacific-peak"),
     summary:
       "A 7-page luxury HVAC & plumbing flagship featuring a full-bleed twilight architectural hero, a 97-frame Apple-style scroll-scrubbed inverter heat pump cutaway, an interactive 5-zone Home Comfort Explorer, a dark topographic Metro Vancouver dispatch map, and live Stripe-backed online booking.",
@@ -74,7 +74,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     industry: "Trucking & Logistics · Vancouver",
     url: "https://northline-web-production.up.railway.app",
     thumbnail: "/work/portfolio/northline-freight.webp",
-    thumbnailAlt: "Northline Freight hero with a matte black semi on a mountain highway at dusk",
+    thumbnailAlt: "Northline Freight hero with a matte black semi on a sunlit snow-capped alpine highway with 4-way time-of-day lighting",
     preview: preview("northline-freight"),
     summary:
       "A cross-border trucking flagship whose hero scrubs a matte black semi from dusk into night on a mountain highway, with a live corridor telemetry map of clickable shipments, a scroll-through 53-foot reefer cutaway, an instant quote calculator that captures leads, a compliance wall and a driver application form.",
@@ -88,7 +88,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     industry: "Luxury Real Estate · Vancouver",
     url: "https://halden-vale-web-production.up.railway.app",
     thumbnail: "/work/portfolio/halden-vale.webp",
-    thumbnailAlt: "Halden & Vale Residences golden-hour drone view of a glass tower on the Coal Harbour waterfront",
+    thumbnailAlt: "Halden & Vale Residences bright sunlit coastal morning view of a curved glass tower on Coal Harbour with 4-way time-of-day lighting",
     preview: preview("halden-vale"),
     summary:
       "A luxury tower site with a golden-hour drone fly-in that plays as you scroll, switchable morning and night scenes, a clickable tower whose floor tiers reveal prices and availability, a drag-to-look 360° penthouse tour, clickable floor plans, a BC mortgage and property transfer tax calculator and showing bookings with email confirmation.",
@@ -116,7 +116,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     industry: "Luxury Retail · 3D Store",
     url: "https://signature-3d-web-production.up.railway.app/cinematic/showroom",
     thumbnail: "/work/portfolio/atelier-veron-showroom.webp",
-    thumbnailAlt: "Atelier Véron spatial showroom with a sneaker, steel watch and headphones on lit glass shelves",
+    thumbnailAlt: "Atelier Véron white Venetian plaster architectural showroom with sneaker, steel watch and headphones on lit shelves",
     preview: preview("atelier-veron-showroom"),
     summary:
       "A real-time 3D retail store with photo-scanned products on lit glass shelves, hover spotlights, click-to-inspect camera moves, finish and colourway swatches, five layout presets and a shopping bag with Stripe checkout.",
@@ -186,7 +186,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     industry: "Luxury Real Estate",
     url: "https://signature-3d-web-production.up.railway.app/cinematic/real-estate",
     thumbnail: "/work/portfolio/crestline-estates.webp",
-    thumbnailAlt: "Crestline Estates completed modern residence with pool at dusk",
+    thumbnailAlt: "Crestline Estates sunlit morning cantilevered glass hillside residence and infinity pool with 4-way time-of-day lighting",
     preview: preview("crestline-estates"),
     summary:
       "A luxury residence site that scrubs from hillside excavation through structure and glazing to the completed golden-hour home, then offers a floor picker with numbered room hotspots and a VIP first-look enquiry.",
@@ -214,7 +214,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     industry: "Spa & Wellness",
     url: "https://signature-3d-web-production.up.railway.app/cinematic/spa",
     thumbnail: "/work/portfolio/aether-rooftop-spa.webp",
-    thumbnailAlt: "Aether Rooftop Spa infinity pool at twilight with the headline Still Water, Elevated Ritual",
+    thumbnailAlt: "Aether Rooftop Spa bright sunlit morning steaming infinity pool with 4-way time-of-day lighting",
     preview: preview("aether-rooftop-spa"),
     summary:
       "A rooftop bathhouse site that rises above a steaming infinity pool and tilts into a top-down deck map, where guests tap a room, book it and receive a digital key card.",
@@ -228,7 +228,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     industry: "Technical Apparel · Product Launch",
     url: "https://signature-3d-web-production.up.railway.app/cinematic/product",
     thumbnail: "/work/portfolio/aegis-shell-x1.webp",
-    thumbnailAlt: "Aegis Shell X1 technical jacket in an exploded view on a black studio background",
+    thumbnailAlt: "Aegis Shell X1 matte alpine hardshell jacket in a clean white cyclorama technical studio",
     preview: preview("aegis-shell-x1"),
     summary:
       "A product launch page with a scroll-scrubbed orbit of an alpine hardshell, an interactive four-layer exploded membrane breakdown with material telemetry, and a real-time WebGL particle accent.",
