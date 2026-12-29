@@ -16,7 +16,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
-import { HeroLightCanvasLazy as HeroLightCanvas } from "@/components/3d/HeroLightCanvasLazy";
+import { HeroWarpSection } from "@/components/3d/HeroWarpSection";
 import { LiveWorkflowPanel } from "@/components/sections/LiveWorkflowPanel";
 const PortfolioGallery = dynamic(
   () => import("@/components/sections/PortfolioGallery").then((m) => m.PortfolioGallery),
@@ -276,10 +276,7 @@ export default function HomePage() {
   return (
     <div className="relative">
       {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden border-b border-white/[0.07] pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-24">
-        <HeroLightCanvas />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <HeroWarpSection>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy */}
             <div className="min-w-0 lg:col-span-6">
@@ -330,8 +327,7 @@ export default function HomePage() {
               <LiveWorkflowPanel />
             </div>
           </div>
-        </div>
-      </section>
+      </HeroWarpSection>
 
       {/* METRICS / AUTHORITY STRIP */}
       <section className="border-b border-white/[0.07] bg-[#070A0C]">
