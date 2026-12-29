@@ -193,26 +193,12 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
         className="pointer-events-none absolute inset-0 -z-10"
       >
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#050708]">
-          {/* Rich SSR-matching volumetric aurora poster frame (instant LCP, 0 CLS, seamless transition into live WebGL) */}
+          {/* Zero-filter volumetric aurora poster frame (instant LCP, 0 CLS, 0ms blur raster cost) */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 68% 58% at 62% 46%, rgba(20,241,201,0.28) 0%, rgba(16,185,129,0.14) 36%, rgba(5,7,8,0) 74%), radial-gradient(ellipse 52% 38% at 54% 52%, rgba(200,255,46,0.22) 0%, rgba(5,7,8,0) 65%), radial-gradient(ellipse 78% 42% at 24% 72%, rgba(16,185,129,0.16) 0%, rgba(5,7,8,0) 68%)",
-            }}
-          />
-          <div
-            className="absolute -inset-x-12 top-1/2 h-44 -translate-y-1/2 -rotate-6 opacity-70 blur-3xl"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(16,185,129,0) 0%, rgba(20,241,201,0.40) 38%, rgba(200,255,46,0.44) 62%, rgba(16,185,129,0) 100%)",
-            }}
-          />
-          <div
-            className="absolute -inset-x-16 top-[38%] h-24 rotate-3 opacity-55 blur-2xl"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(20,241,201,0) 10%, rgba(200,255,46,0.34) 48%, rgba(20,241,201,0.42) 76%, rgba(16,185,129,0) 100%)",
+                "radial-gradient(ellipse 72% 48% at 62% 46%, rgba(20,241,201,0.30) 0%, rgba(16,185,129,0.15) 36%, rgba(5,7,8,0) 74%), radial-gradient(ellipse 56% 32% at 54% 52%, rgba(200,255,46,0.24) 0%, rgba(16,185,129,0.08) 42%, rgba(5,7,8,0) 68%), radial-gradient(ellipse 84% 38% at 24% 72%, rgba(16,185,129,0.18) 0%, rgba(5,7,8,0) 68%), radial-gradient(ellipse 46% 20% at 68% 36%, rgba(200,255,46,0.20) 0%, rgba(5,7,8,0) 65%)",
             }}
           />
 
@@ -253,7 +239,7 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
       >
         <div
           ref={contentRef}
-          className="mx-auto w-full max-w-7xl px-4 will-change-transform sm:px-6 lg:px-8"
+          className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
         >
           {children}
         </div>
