@@ -8,8 +8,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start -H 0.0.0.0 -p ${PORT:-3000}",
-    "typecheck": "tsc --noEmit"
+    "start": "node --require ./scripts/canada-redirect.cjs node_modules/next/dist/bin/next start -H 0.0.0.0 -p ${PORT:-3000}",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/canada-redirect.test.cjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.0.7",
