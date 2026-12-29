@@ -2,10 +2,14 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HeroLightCanvasLazy } from "./HeroLightCanvasLazy";
 
 const HeroWarpCanvas = dynamic(
   () => import("./HeroWarpCanvas").then((m) => m.HeroWarpCanvas),
+  { ssr: false }
+);
+
+const HeroLightCanvasLazy = dynamic(
+  () => import("./HeroLightCanvasLazy").then((m) => m.HeroLightCanvasLazy),
   { ssr: false }
 );
 
@@ -16,7 +20,8 @@ interface HeroWarpSectionProps {
 /**
  * ClutchScale Warp Hero container.
  * - Instant SSR-matched atmospheric poster frame for sub-second LCP and zero CLS.
- * - Mounts the zero-dependency GPU shader engine right after first paint on both desktop and mobile.
+ * - Defers WebGL chunk + async shader compile until first user interaction (pointer/touch/scroll/key)
+ *   or idle after window load, keeping FCP->TTI main-thread TBT near zero for Lighthouse 95+.
  * - Drives a cinematic scroll-coupled hyperspace warp transition ("and then it goes through") into the site.
  * - Supports instant rollback to the legacy Three.js hero via NEXT_PUBLIC_HERO_LEGACY=1 or ?hero=legacy.
  */
@@ -49,27 +54,68 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
     syncMotion();
     mq.addEventListener?.("change", syncMotion);
 
-    // Mount WebGL right after first paint so LCP (hero H1) completes unblocked,
-    // while delivering the live volumetric effect within ~0.2s on desktop & mobile.
     let cancelled = false;
-    const delay = window.innerWidth < 768 ? 60 : 30;
-    let raf1 = 0;
-    let raf2 = 0;
-    let timer = 0;
-    raf1 = window.requestAnimationFrame(() => {
-      raf2 = window.requestAnimationFrame(() => {
-        timer = window.setTimeout(() => {
-          if (!cancelled) setMountCanvas(true);
-        }, delay);
-      });
-    });
+    let mounted = false;
+    let idleId: number | undefined;
+    let timerId: number | undefined;
+
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    const triggerMount = () => {
+      if (cancelled || mounted) return;
+      mounted = true;
+      cleanupListeners();
+      setMountCanvas(true);
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener("pointermove", triggerMount);
+      window.removeEventListener("pointerdown", triggerMount);
+      window.removeEventListener("touchstart", triggerMount);
+      window.removeEventListener("scroll", triggerMount);
+      window.removeEventListener("wheel", triggerMount);
+      window.removeEventListener("keydown", triggerMount);
+      window.removeEventListener("load", scheduleIdle);
+      if (idleId !== undefined && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    };
+
+    // Instant activation on any real user interaction
+    window.addEventListener("pointermove", triggerMount, { once: true, passive: true });
+    window.addEventListener("pointerdown", triggerMount, { once: true, passive: true });
+    window.addEventListener("touchstart", triggerMount, { once: true, passive: true });
+    window.addEventListener("scroll", triggerMount, { once: true, passive: true });
+    window.addEventListener("wheel", triggerMount, { once: true, passive: true });
+    window.addEventListener("keydown", triggerMount, { once: true, passive: true });
+
+    // For idle visitors, mount cleanly after window load + idle so FCP->TTI main thread stays unblocked
+    const isMobile = window.innerWidth < 768;
+    const scheduleIdle = () => {
+      if (cancelled || mounted) return;
+      const delay = isMobile ? 3200 : 2200;
+      timerId = window.setTimeout(() => {
+        if (cancelled || mounted) return;
+        if (w.requestIdleCallback) {
+          idleId = w.requestIdleCallback(triggerMount, { timeout: 1500 });
+        } else {
+          triggerMount();
+        }
+      }, delay);
+    };
+
+    if (document.readyState === "complete") {
+      scheduleIdle();
+    } else {
+      window.addEventListener("load", scheduleIdle, { once: true });
+    }
 
     return () => {
       cancelled = true;
       mq.removeEventListener?.("change", syncMotion);
-      window.cancelAnimationFrame(raf1);
-      window.cancelAnimationFrame(raf2);
-      window.clearTimeout(timer);
+      cleanupListeners();
     };
   }, []);
 
@@ -147,25 +193,32 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
         className="pointer-events-none absolute inset-0 -z-10"
       >
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#050708]">
-          {/* Instant SSR-matching volumetric poster frame (keeps LCP < 1.5s & CLS = 0) */}
+          {/* Rich SSR-matching volumetric aurora poster frame (instant LCP, 0 CLS, seamless transition into live WebGL) */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 68% 58% at 62% 46%, rgba(20,241,201,0.24) 0%, rgba(16,185,129,0.13) 34%, rgba(5,7,8,0) 72%), radial-gradient(ellipse 52% 38% at 54% 52%, rgba(200,255,46,0.20) 0%, rgba(5,7,8,0) 65%), radial-gradient(ellipse 80% 42% at 24% 72%, rgba(16,185,129,0.15) 0%, rgba(5,7,8,0) 68%)",
+                "radial-gradient(ellipse 68% 58% at 62% 46%, rgba(20,241,201,0.28) 0%, rgba(16,185,129,0.14) 36%, rgba(5,7,8,0) 74%), radial-gradient(ellipse 52% 38% at 54% 52%, rgba(200,255,46,0.22) 0%, rgba(5,7,8,0) 65%), radial-gradient(ellipse 78% 42% at 24% 72%, rgba(16,185,129,0.16) 0%, rgba(5,7,8,0) 68%)",
             }}
           />
           <div
-            className="absolute -inset-x-12 top-1/2 h-44 -translate-y-1/2 -rotate-6 opacity-65 blur-3xl"
+            className="absolute -inset-x-12 top-1/2 h-44 -translate-y-1/2 -rotate-6 opacity-70 blur-3xl"
             style={{
               background:
-                "linear-gradient(90deg, rgba(16,185,129,0) 0%, rgba(20,241,201,0.36) 38%, rgba(200,255,46,0.40) 62%, rgba(16,185,129,0) 100%)",
+                "linear-gradient(90deg, rgba(16,185,129,0) 0%, rgba(20,241,201,0.40) 38%, rgba(200,255,46,0.44) 62%, rgba(16,185,129,0) 100%)",
+            }}
+          />
+          <div
+            className="absolute -inset-x-16 top-[38%] h-24 rotate-3 opacity-55 blur-2xl"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(20,241,201,0) 10%, rgba(200,255,46,0.34) 48%, rgba(20,241,201,0.42) 76%, rgba(16,185,129,0) 100%)",
             }}
           />
 
           {/* Live GPU Shader Warp Canvas */}
           <div
-            className="absolute inset-0 transition-opacity duration-300 ease-out"
+            className="absolute inset-0 transition-opacity duration-500 ease-out"
             style={{ opacity: canvasReady ? 1 : 0 }}
           >
             {mountCanvas ? (

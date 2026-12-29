@@ -17,34 +17,27 @@ export interface HeroWarpCanvasProps {
   onReady?: () => void;
 }
 
-function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
-  const sh = gl.createShader(type);
-  if (!sh) return null;
-  gl.shaderSource(sh, src);
-  gl.compileShader(sh);
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-    gl.deleteShader(sh);
-    return null;
-  }
-  return sh;
+interface ParallelCompileExt {
+  COMPLETION_STATUS_KHR: number;
 }
 
-function createProgram(gl: WebGLRenderingContext, vert: string, frag: string): WebGLProgram | null {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, vert);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, frag);
-  if (!vs || !fs) return null;
-  const prog = gl.createProgram();
-  if (!prog) return null;
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    gl.deleteProgram(prog);
-    return null;
-  }
-  return prog;
+function createProgramAsync(
+  gl: WebGLRenderingContext,
+  vert: string,
+  frag: string
+): { program: WebGLProgram; vs: WebGLShader; fs: WebGLShader } | null {
+  const vs = gl.createShader(gl.VERTEX_SHADER);
+  const fs = gl.createShader(gl.FRAGMENT_SHADER);
+  const program = gl.createProgram();
+  if (!vs || !fs || !program) return null;
+  gl.shaderSource(vs, vert);
+  gl.compileShader(vs);
+  gl.shaderSource(fs, frag);
+  gl.compileShader(fs);
+  gl.attachShader(program, vs);
+  gl.attachShader(program, fs);
+  gl.linkProgram(program);
+  return { program, vs, fs };
 }
 
 export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanvasProps) {
@@ -70,36 +63,46 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
       return;
     }
 
+    const parallelExt = gl.getExtension("KHR_parallel_shader_compile") as ParallelCompileExt | null;
     const isMobile = window.innerWidth < 768;
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75);
-    // Half-res FBO on mobile for guaranteed 60fps post-processing; crisp 0.88x on desktop
+    // Cap DPR cleanly: 1.0 on phones (silky 60fps for volumetric shaders), up to 1.75 on desktop
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.75);
     const fboScale = isMobile ? 0.58 : 0.88;
 
-    const nebulaProg = createProgram(gl, QUAD_VERT, NEBULA_FRAG);
-    const particleProg = createProgram(gl, PARTICLE_VERT, PARTICLE_FRAG);
-    const streakProg = createProgram(gl, STREAK_VERT, STREAK_FRAG);
-    const postProg = createProgram(gl, QUAD_VERT, POST_FRAG);
+    let disposed = false;
+    let rafId = 0;
 
-    if (!nebulaProg || !particleProg || !streakProg || !postProg) {
+    // Kick off all 4 shader compilations + links upfront so KHR_parallel_shader_compile runs them off-thread
+    const nebEntry = createProgramAsync(gl, QUAD_VERT, NEBULA_FRAG);
+    const partEntry = createProgramAsync(gl, PARTICLE_VERT, PARTICLE_FRAG);
+    const strkEntry = createProgramAsync(gl, STREAK_VERT, STREAK_FRAG);
+    const postEntry = createProgramAsync(gl, QUAD_VERT, POST_FRAG);
+
+    if (!nebEntry || !partEntry || !strkEntry || !postEntry) {
       onReady?.();
       return;
     }
+
+    const entries = [nebEntry, partEntry, strkEntry, postEntry];
+    const nebulaProg = nebEntry.program;
+    const particleProg = partEntry.program;
+    const streakProg = strkEntry.program;
+    const postProg = postEntry.program;
 
     // Fullscreen quad buffer
     const quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
 
-    // Deterministic seeded RNG so visuals are balanced & repeatable
+    // Deterministic seeded RNG
     let rng = 133742;
     const rand = () => {
       rng = (rng * 16807) % 2147483647;
       return (rng - 1) / 2147483646;
     };
 
-    // === GPU PARTICLES (3,600 desktop / 1,400 mobile) ===
+    // === GPU PARTICLES (3,800 desktop / 1,500 mobile) ===
     const particleCount = isMobile ? 1500 : 3800;
-    // Interleaved: seed.x, seed.y, seed.z, size, hue (5 floats per particle)
     const particleData = new Float32Array(particleCount * 5);
     for (let i = 0; i < particleCount; i++) {
       const o = i * 5;
@@ -113,9 +116,8 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
     gl.bindBuffer(gl.ARRAY_BUFFER, particleBuf);
     gl.bufferData(gl.ARRAY_BUFFER, particleData, gl.STATIC_DRAW);
 
-    // === HYPERSPACE LIGHT-STREAK QUADS (260 desktop / 100 mobile) ===
+    // === HYPERSPACE LIGHT-STREAK QUADS (420 desktop / 160 mobile) ===
     const streakCount = isMobile ? 160 : 420;
-    // 6 vertices per quad, 6 floats per vertex: seed.x, seed.y, seed.z, corner.x, corner.y, hue
     const streakData = new Float32Array(streakCount * 6 * 6);
     const corners = [
       [0, -1],
@@ -179,54 +181,6 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
 
     resize();
 
-    // Uniform locations
-    const uNeb = {
-      aPos: gl.getAttribLocation(nebulaProg, "aPos"),
-      uTime: gl.getUniformLocation(nebulaProg, "uTime"),
-      uResolution: gl.getUniformLocation(nebulaProg, "uResolution"),
-      uMouse: gl.getUniformLocation(nebulaProg, "uMouse"),
-      uMouseVel: gl.getUniformLocation(nebulaProg, "uMouseVel"),
-      uWarp: gl.getUniformLocation(nebulaProg, "uWarp"),
-      uWarpFlow: gl.getUniformLocation(nebulaProg, "uWarpFlow"),
-      uIntro: gl.getUniformLocation(nebulaProg, "uIntro"),
-      uIsMobile: gl.getUniformLocation(nebulaProg, "uIsMobile"),
-    };
-
-    const uPart = {
-      aSeed: gl.getAttribLocation(particleProg, "aSeed"),
-      aSize: gl.getAttribLocation(particleProg, "aSize"),
-      aHue: gl.getAttribLocation(particleProg, "aHue"),
-      uTime: gl.getUniformLocation(particleProg, "uTime"),
-      uResolution: gl.getUniformLocation(particleProg, "uResolution"),
-      uMouse: gl.getUniformLocation(particleProg, "uMouse"),
-      uWarp: gl.getUniformLocation(particleProg, "uWarp"),
-      uWarpFlow: gl.getUniformLocation(particleProg, "uWarpFlow"),
-      uIntro: gl.getUniformLocation(particleProg, "uIntro"),
-      uDpr: gl.getUniformLocation(particleProg, "uDpr"),
-    };
-
-    const uStrk = {
-      aSeed: gl.getAttribLocation(streakProg, "aSeed"),
-      aCorner: gl.getAttribLocation(streakProg, "aCorner"),
-      aHue: gl.getAttribLocation(streakProg, "aHue"),
-      uTime: gl.getUniformLocation(streakProg, "uTime"),
-      uResolution: gl.getUniformLocation(streakProg, "uResolution"),
-      uMouse: gl.getUniformLocation(streakProg, "uMouse"),
-      uWarp: gl.getUniformLocation(streakProg, "uWarp"),
-      uWarpFlow: gl.getUniformLocation(streakProg, "uWarpFlow"),
-      uIntro: gl.getUniformLocation(streakProg, "uIntro"),
-    };
-
-    const uPost = {
-      aPos: gl.getAttribLocation(postProg, "aPos"),
-      uScene: gl.getUniformLocation(postProg, "uScene"),
-      uTime: gl.getUniformLocation(postProg, "uTime"),
-      uResolution: gl.getUniformLocation(postProg, "uResolution"),
-      uWarp: gl.getUniformLocation(postProg, "uWarp"),
-      uMouseVel: gl.getUniformLocation(postProg, "uMouseVel"),
-      uIsMobile: gl.getUniformLocation(postProg, "uIsMobile"),
-    };
-
     // Smooth pointer state
     const pointer = { tx: 0, ty: 0, x: 0, y: 0, vx: 0, vy: 0 };
     const onPointerMove = (e: PointerEvent) => {
@@ -239,168 +193,19 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
     window.addEventListener("resize", resize, { passive: true });
 
     let isVisible = true;
+    let isTabVisible = !document.hidden;
+    const onVisibility = () => {
+      isTabVisible = !document.hidden;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
+      (entriesList) => {
+        isVisible = entriesList[0]?.isIntersecting ?? true;
       },
       { threshold: 0.01 }
     );
     io.observe(canvas);
-
-    let rafId = 0;
-    let disposed = false;
-    let startTime = performance.now();
-    let prevTime = startTime;
-    let smoothWarp = 0;
-    let warpFlow = 0;
-    let firstFrameFired = false;
-
-    const renderFrame = (now: number) => {
-      if (disposed) return;
-
-      const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
-      prevTime = now;
-      const elapsed = reducedMotion ? 4.2 : (now - startTime) / 1000;
-      const intro = reducedMotion ? 1.0 : Math.min(1.0, elapsed / 1.65);
-
-      // Smooth pointer + velocity
-      const prevX = pointer.x;
-      const prevY = pointer.y;
-      pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 5.5);
-      pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5.5);
-      pointer.vx = (pointer.x - prevX) / dt;
-      pointer.vy = (pointer.y - prevY) / dt;
-
-      // Smooth scroll warp
-      const targetWarp = reducedMotion ? 0 : Math.max(0, Math.min(1, warpRef.current));
-      smoothWarp += (targetWarp - smoothWarp) * Math.min(1, dt * 8.5);
-      warpFlow += dt * (0.04 + Math.pow(smoothWarp, 1.35) * 4.2);
-
-      // === PASS 1: NEBULA + WARP TUNNEL INTO FBO ===
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-      gl.viewport(0, 0, fboW, fboH);
-      gl.disable(gl.BLEND);
-
-      gl.useProgram(nebulaProg);
-      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.enableVertexAttribArray(uNeb.aPos);
-      gl.vertexAttribPointer(uNeb.aPos, 2, gl.FLOAT, false, 0, 0);
-
-      gl.uniform1f(uNeb.uTime, elapsed);
-      gl.uniform2f(uNeb.uResolution, fboW, fboH);
-      gl.uniform2f(uNeb.uMouse, pointer.x, pointer.y);
-      gl.uniform2f(uNeb.uMouseVel, pointer.vx * 0.2, pointer.vy * 0.2);
-      gl.uniform1f(uNeb.uWarp, smoothWarp);
-      gl.uniform1f(uNeb.uWarpFlow, warpFlow);
-      gl.uniform1f(uNeb.uIntro, intro);
-      gl.uniform1f(uNeb.uIsMobile, isMobile ? 1.0 : 0.0);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-
-      // === PASS 2A: ADDITIVE 3D STREAMING PARTICLES ===
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-
-      gl.useProgram(particleProg);
-      gl.bindBuffer(gl.ARRAY_BUFFER, particleBuf);
-      const pStride = 5 * 4;
-      if (uPart.aSeed >= 0) {
-        gl.enableVertexAttribArray(uPart.aSeed);
-        gl.vertexAttribPointer(uPart.aSeed, 3, gl.FLOAT, false, pStride, 0);
-      }
-      if (uPart.aSize >= 0) {
-        gl.enableVertexAttribArray(uPart.aSize);
-        gl.vertexAttribPointer(uPart.aSize, 1, gl.FLOAT, false, pStride, 3 * 4);
-      }
-      if (uPart.aHue >= 0) {
-        gl.enableVertexAttribArray(uPart.aHue);
-        gl.vertexAttribPointer(uPart.aHue, 1, gl.FLOAT, false, pStride, 4 * 4);
-      }
-
-      gl.uniform1f(uPart.uTime, elapsed);
-      gl.uniform2f(uPart.uResolution, fboW, fboH);
-      gl.uniform2f(uPart.uMouse, pointer.x, pointer.y);
-      gl.uniform1f(uPart.uWarp, smoothWarp);
-      gl.uniform1f(uPart.uWarpFlow, warpFlow);
-      gl.uniform1f(uPart.uIntro, intro);
-      gl.uniform1f(uPart.uDpr, dpr * fboScale);
-      gl.drawArrays(gl.POINTS, 0, particleCount);
-
-      if (uPart.aSeed >= 0) gl.disableVertexAttribArray(uPart.aSeed);
-      if (uPart.aSize >= 0) gl.disableVertexAttribArray(uPart.aSize);
-      if (uPart.aHue >= 0) gl.disableVertexAttribArray(uPart.aHue);
-
-      // === PASS 2B: ADDITIVE HYPERSPACE LIGHT STREAKS ===
-      gl.useProgram(streakProg);
-      gl.bindBuffer(gl.ARRAY_BUFFER, streakBuf);
-      const sStride = 6 * 4;
-      if (uStrk.aSeed >= 0) {
-        gl.enableVertexAttribArray(uStrk.aSeed);
-        gl.vertexAttribPointer(uStrk.aSeed, 3, gl.FLOAT, false, sStride, 0);
-      }
-      if (uStrk.aCorner >= 0) {
-        gl.enableVertexAttribArray(uStrk.aCorner);
-        gl.vertexAttribPointer(uStrk.aCorner, 2, gl.FLOAT, false, sStride, 3 * 4);
-      }
-      if (uStrk.aHue >= 0) {
-        gl.enableVertexAttribArray(uStrk.aHue);
-        gl.vertexAttribPointer(uStrk.aHue, 1, gl.FLOAT, false, sStride, 5 * 4);
-      }
-
-      gl.uniform1f(uStrk.uTime, elapsed);
-      gl.uniform2f(uStrk.uResolution, fboW, fboH);
-      gl.uniform2f(uStrk.uMouse, pointer.x, pointer.y);
-      gl.uniform1f(uStrk.uWarp, smoothWarp);
-      gl.uniform1f(uStrk.uWarpFlow, warpFlow);
-      gl.uniform1f(uStrk.uIntro, intro);
-      gl.drawArrays(gl.TRIANGLES, 0, streakCount * 6);
-
-      if (uStrk.aSeed >= 0) gl.disableVertexAttribArray(uStrk.aSeed);
-      if (uStrk.aCorner >= 0) gl.disableVertexAttribArray(uStrk.aCorner);
-      if (uStrk.aHue >= 0) gl.disableVertexAttribArray(uStrk.aHue);
-
-      // === PASS 3: FULLSCREEN CINEMATIC COMPOSITE ===
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, width, height);
-      gl.disable(gl.BLEND);
-
-      gl.useProgram(postProg);
-      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.enableVertexAttribArray(uPost.aPos);
-      gl.vertexAttribPointer(uPost.aPos, 2, gl.FLOAT, false, 0, 0);
-
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
-      gl.uniform1i(uPost.uScene, 0);
-      gl.uniform1f(uPost.uTime, elapsed);
-      gl.uniform2f(uPost.uResolution, fboW, fboH);
-      gl.uniform1f(uPost.uWarp, smoothWarp);
-      gl.uniform2f(uPost.uMouseVel, pointer.vx * 0.25, pointer.vy * 0.25);
-      gl.uniform1f(uPost.uIsMobile, isMobile ? 1.0 : 0.0);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-
-      if (!firstFrameFired) {
-        firstFrameFired = true;
-        onReady?.();
-      }
-    };
-
-    const loop = (now: number) => {
-      if (disposed) return;
-      if (isVisible) {
-        renderFrame(now);
-      } else {
-        prevTime = now;
-      }
-      if (!reducedMotion) {
-        rafId = window.requestAnimationFrame(loop);
-      }
-    };
-
-    // Draw initial frame immediately
-    renderFrame(performance.now());
-    if (!reducedMotion) {
-      rafId = window.requestAnimationFrame(loop);
-    }
 
     const onContextLost = (e: Event) => {
       e.preventDefault();
@@ -408,10 +213,241 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
     };
     canvas.addEventListener("webglcontextlost", onContextLost);
 
+    const startRenderLoop = () => {
+      if (disposed) return;
+
+      // Verify link status once compilation has completed, and free shader objects
+      for (const entry of entries) {
+        const ok = gl.getProgramParameter(entry.program, gl.LINK_STATUS);
+        gl.deleteShader(entry.vs);
+        gl.deleteShader(entry.fs);
+        if (!ok) {
+          onReady?.();
+          return;
+        }
+      }
+
+      const uNeb = {
+        aPos: gl.getAttribLocation(nebulaProg, "aPos"),
+        uTime: gl.getUniformLocation(nebulaProg, "uTime"),
+        uResolution: gl.getUniformLocation(nebulaProg, "uResolution"),
+        uMouse: gl.getUniformLocation(nebulaProg, "uMouse"),
+        uMouseVel: gl.getUniformLocation(nebulaProg, "uMouseVel"),
+        uWarp: gl.getUniformLocation(nebulaProg, "uWarp"),
+        uWarpFlow: gl.getUniformLocation(nebulaProg, "uWarpFlow"),
+        uIntro: gl.getUniformLocation(nebulaProg, "uIntro"),
+        uIsMobile: gl.getUniformLocation(nebulaProg, "uIsMobile"),
+      };
+
+      const uPart = {
+        aSeed: gl.getAttribLocation(particleProg, "aSeed"),
+        aSize: gl.getAttribLocation(particleProg, "aSize"),
+        aHue: gl.getAttribLocation(particleProg, "aHue"),
+        uTime: gl.getUniformLocation(particleProg, "uTime"),
+        uResolution: gl.getUniformLocation(particleProg, "uResolution"),
+        uMouse: gl.getUniformLocation(particleProg, "uMouse"),
+        uWarp: gl.getUniformLocation(particleProg, "uWarp"),
+        uWarpFlow: gl.getUniformLocation(particleProg, "uWarpFlow"),
+        uIntro: gl.getUniformLocation(particleProg, "uIntro"),
+        uDpr: gl.getUniformLocation(particleProg, "uDpr"),
+      };
+
+      const uStrk = {
+        aSeed: gl.getAttribLocation(streakProg, "aSeed"),
+        aCorner: gl.getAttribLocation(streakProg, "aCorner"),
+        aHue: gl.getAttribLocation(streakProg, "aHue"),
+        uTime: gl.getUniformLocation(streakProg, "uTime"),
+        uResolution: gl.getUniformLocation(streakProg, "uResolution"),
+        uMouse: gl.getUniformLocation(streakProg, "uMouse"),
+        uWarp: gl.getUniformLocation(streakProg, "uWarp"),
+        uWarpFlow: gl.getUniformLocation(streakProg, "uWarpFlow"),
+        uIntro: gl.getUniformLocation(streakProg, "uIntro"),
+      };
+
+      const uPost = {
+        aPos: gl.getAttribLocation(postProg, "aPos"),
+        uScene: gl.getUniformLocation(postProg, "uScene"),
+        uTime: gl.getUniformLocation(postProg, "uTime"),
+        uResolution: gl.getUniformLocation(postProg, "uResolution"),
+        uWarp: gl.getUniformLocation(postProg, "uWarp"),
+        uMouseVel: gl.getUniformLocation(postProg, "uMouseVel"),
+        uIsMobile: gl.getUniformLocation(postProg, "uIsMobile"),
+      };
+
+      const startTime = performance.now();
+      let prevTime = startTime;
+      let smoothWarp = warpRef.current || 0;
+      let warpFlow = 0;
+      let firstFrameFired = false;
+
+      const renderFrame = (now: number) => {
+        if (disposed) return;
+
+        const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
+        prevTime = now;
+        const elapsed = reducedMotion ? 4.2 : (now - startTime) / 1000;
+        const intro = reducedMotion ? 1.0 : Math.min(1.0, elapsed / 1.65);
+
+        const prevX = pointer.x;
+        const prevY = pointer.y;
+        pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 5.5);
+        pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 5.5);
+        pointer.vx = (pointer.x - prevX) / dt;
+        pointer.vy = (pointer.y - prevY) / dt;
+
+        const targetWarp = reducedMotion ? 0 : Math.max(0, Math.min(1, warpRef.current));
+        smoothWarp += (targetWarp - smoothWarp) * Math.min(1, dt * 8.5);
+        warpFlow += dt * (0.04 + Math.pow(smoothWarp, 1.35) * 4.2);
+
+        // === PASS 1: NEBULA + WARP TUNNEL ===
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.viewport(0, 0, fboW, fboH);
+        gl.disable(gl.BLEND);
+
+        gl.useProgram(nebulaProg);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.enableVertexAttribArray(uNeb.aPos);
+        gl.vertexAttribPointer(uNeb.aPos, 2, gl.FLOAT, false, 0, 0);
+
+        gl.uniform1f(uNeb.uTime, elapsed);
+        gl.uniform2f(uNeb.uResolution, fboW, fboH);
+        gl.uniform2f(uNeb.uMouse, pointer.x, pointer.y);
+        gl.uniform2f(uNeb.uMouseVel, pointer.vx * 0.2, pointer.vy * 0.2);
+        gl.uniform1f(uNeb.uWarp, smoothWarp);
+        gl.uniform1f(uNeb.uWarpFlow, warpFlow);
+        gl.uniform1f(uNeb.uIntro, intro);
+        gl.uniform1f(uNeb.uIsMobile, isMobile ? 1.0 : 0.0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        // === PASS 2A: ADDITIVE 3D STREAMING PARTICLES ===
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+        gl.useProgram(particleProg);
+        gl.bindBuffer(gl.ARRAY_BUFFER, particleBuf);
+        const pStride = 5 * 4;
+        if (uPart.aSeed >= 0) {
+          gl.enableVertexAttribArray(uPart.aSeed);
+          gl.vertexAttribPointer(uPart.aSeed, 3, gl.FLOAT, false, pStride, 0);
+        }
+        if (uPart.aSize >= 0) {
+          gl.enableVertexAttribArray(uPart.aSize);
+          gl.vertexAttribPointer(uPart.aSize, 1, gl.FLOAT, false, pStride, 3 * 4);
+        }
+        if (uPart.aHue >= 0) {
+          gl.enableVertexAttribArray(uPart.aHue);
+          gl.vertexAttribPointer(uPart.aHue, 1, gl.FLOAT, false, pStride, 4 * 4);
+        }
+
+        gl.uniform1f(uPart.uTime, elapsed);
+        gl.uniform2f(uPart.uResolution, fboW, fboH);
+        gl.uniform2f(uPart.uMouse, pointer.x, pointer.y);
+        gl.uniform1f(uPart.uWarp, smoothWarp);
+        gl.uniform1f(uPart.uWarpFlow, warpFlow);
+        gl.uniform1f(uPart.uIntro, intro);
+        gl.uniform1f(uPart.uDpr, dpr * fboScale);
+        gl.drawArrays(gl.POINTS, 0, particleCount);
+
+        if (uPart.aSeed >= 0) gl.disableVertexAttribArray(uPart.aSeed);
+        if (uPart.aSize >= 0) gl.disableVertexAttribArray(uPart.aSize);
+        if (uPart.aHue >= 0) gl.disableVertexAttribArray(uPart.aHue);
+
+        // === PASS 2B: ADDITIVE HYPERSPACE LIGHT STREAKS ===
+        gl.useProgram(streakProg);
+        gl.bindBuffer(gl.ARRAY_BUFFER, streakBuf);
+        const sStride = 6 * 4;
+        if (uStrk.aSeed >= 0) {
+          gl.enableVertexAttribArray(uStrk.aSeed);
+          gl.vertexAttribPointer(uStrk.aSeed, 3, gl.FLOAT, false, sStride, 0);
+        }
+        if (uStrk.aCorner >= 0) {
+          gl.enableVertexAttribArray(uStrk.aCorner);
+          gl.vertexAttribPointer(uStrk.aCorner, 2, gl.FLOAT, false, sStride, 3 * 4);
+        }
+        if (uStrk.aHue >= 0) {
+          gl.enableVertexAttribArray(uStrk.aHue);
+          gl.vertexAttribPointer(uStrk.aHue, 1, gl.FLOAT, false, sStride, 5 * 4);
+        }
+
+        gl.uniform1f(uStrk.uTime, elapsed);
+        gl.uniform2f(uStrk.uResolution, fboW, fboH);
+        gl.uniform2f(uStrk.uMouse, pointer.x, pointer.y);
+        gl.uniform1f(uStrk.uWarp, smoothWarp);
+        gl.uniform1f(uStrk.uWarpFlow, warpFlow);
+        gl.uniform1f(uStrk.uIntro, intro);
+        gl.drawArrays(gl.TRIANGLES, 0, streakCount * 6);
+
+        if (uStrk.aSeed >= 0) gl.disableVertexAttribArray(uStrk.aSeed);
+        if (uStrk.aCorner >= 0) gl.disableVertexAttribArray(uStrk.aCorner);
+        if (uStrk.aHue >= 0) gl.disableVertexAttribArray(uStrk.aHue);
+
+        // === PASS 3: FULLSCREEN CINEMATIC COMPOSITE ===
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, width, height);
+        gl.disable(gl.BLEND);
+
+        gl.useProgram(postProg);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.enableVertexAttribArray(uPost.aPos);
+        gl.vertexAttribPointer(uPost.aPos, 2, gl.FLOAT, false, 0, 0);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+        gl.uniform1i(uPost.uScene, 0);
+        gl.uniform1f(uPost.uTime, elapsed);
+        gl.uniform2f(uPost.uResolution, fboW, fboH);
+        gl.uniform1f(uPost.uWarp, smoothWarp);
+        gl.uniform2f(uPost.uMouseVel, pointer.vx * 0.25, pointer.vy * 0.25);
+        gl.uniform1f(uPost.uIsMobile, isMobile ? 1.0 : 0.0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        if (!firstFrameFired) {
+          firstFrameFired = true;
+          onReady?.();
+        }
+      };
+
+      const loop = (now: number) => {
+        if (disposed) return;
+        if (isVisible && isTabVisible) {
+          renderFrame(now);
+        } else {
+          prevTime = now;
+        }
+        if (!reducedMotion) {
+          rafId = window.requestAnimationFrame(loop);
+        }
+      };
+
+      renderFrame(performance.now());
+      if (!reducedMotion) {
+        rafId = window.requestAnimationFrame(loop);
+      }
+    };
+
+    // Poll KHR_parallel_shader_compile across animation frames so shader compilation never blocks main thread
+    const waitForCompile = () => {
+      if (disposed) return;
+      if (parallelExt) {
+        const allDone = entries.every(
+          (e) => gl.getProgramParameter(e.program, parallelExt.COMPLETION_STATUS_KHR) === true
+        );
+        if (!allDone) {
+          rafId = window.requestAnimationFrame(waitForCompile);
+          return;
+        }
+      }
+      startRenderLoop();
+    };
+
+    // Yield one frame after queueing shader compiles before checking completion / drawing first frame
+    rafId = window.requestAnimationFrame(waitForCompile);
+
     return () => {
       disposed = true;
       window.cancelAnimationFrame(rafId);
       io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", resize);
       canvas.removeEventListener("webglcontextlost", onContextLost);
