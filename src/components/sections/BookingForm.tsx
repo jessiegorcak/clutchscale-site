@@ -83,7 +83,7 @@ export function BookingForm() {
           Project brief locked in.
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-mist">
-          Your inquiry has been stored in our engineering pipeline. Jessie Gorcak and the ClutchScale architecture team will review your scope and follow up within one business day with a tailored technical roadmap.
+          Your inquiry has been stored in our engineering pipeline. The ClutchScale AI team will review your scope and follow up within one business day with a tailored technical roadmap.
         </p>
         <div className="mt-6 grid gap-3 rounded-xl border border-white/10 bg-[#050708] p-4 font-mono text-xs sm:grid-cols-2">
           <div>
