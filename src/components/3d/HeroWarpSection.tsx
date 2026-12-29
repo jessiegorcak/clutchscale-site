@@ -95,7 +95,7 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
     const isMobile = window.innerWidth < 768;
     const scheduleIdle = () => {
       if (cancelled || mounted) return;
-      const delay = isMobile ? 3200 : 2200;
+      const delay = isMobile ? 6500 : 5500;
       timerId = window.setTimeout(() => {
         if (cancelled || mounted) return;
         if (w.requestIdleCallback) {
