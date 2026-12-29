@@ -115,8 +115,8 @@ const PACKAGES = [
   },
   {
     name: "Full Autonomous Stack",
-    price: "CAD $13,990",
-    usd: "USD $9,760",
+    price: "CAD $12,000",
+    usd: "USD $8,370",
     cadence: "4–6 week delivery",
     desc: "Enterprise-grade 3D flagship, custom web app/portal backend, 24/7 AI voice agents, and HighLevel CRM.",
     featured: false,
