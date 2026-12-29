@@ -1,4 +1,5 @@
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -17,9 +18,18 @@ import {
 } from "lucide-react";
 import { HeroLightCanvasLazy as HeroLightCanvas } from "@/components/3d/HeroLightCanvasLazy";
 import { LiveWorkflowPanel } from "@/components/sections/LiveWorkflowPanel";
-import { FaqSection } from "@/components/sections/FaqSection";
-import { BookingForm } from "@/components/sections/BookingForm";
-import { PortfolioGallery } from "@/components/sections/PortfolioGallery";
+const PortfolioGallery = dynamic(
+  () => import("@/components/sections/PortfolioGallery").then((m) => m.PortfolioGallery),
+  { ssr: true }
+);
+const FaqSection = dynamic(
+  () => import("@/components/sections/FaqSection").then((m) => m.FaqSection),
+  { ssr: true }
+);
+const BookingForm = dynamic(
+  () => import("@/components/sections/BookingForm").then((m) => m.BookingForm),
+  { ssr: true }
+);
 
 const SERVICES = [
   {

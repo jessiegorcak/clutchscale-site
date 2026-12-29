@@ -9,9 +9,11 @@ const HeroLightCanvas = dynamic(
 );
 
 /**
- * Defers the decorative WebGL hero background until the browser is idle,
- * so the hero text (the LCP element) paints before Three.js is downloaded and initialised.
- * The hero background colour is identical before and after, so there is no layout shift.
+ * Defers the decorative WebGL hero background so the hero text (the LCP element)
+ * paints and hydrates with minimal main-thread blocking.
+ * - Desktop (>=768px): mounts on idle after window load.
+ * - Mobile (<768px): mounts on first pointerdown, touchstart, or scroll so Three.js
+ *   never blocks initial mobile hydration or TBT.
  */
 export function HeroLightCanvasLazy() {
   const [ready, setReady] = useState(false);
@@ -21,6 +23,19 @@ export function HeroLightCanvasLazy() {
     const go = () => {
       if (!cancelled) setReady(true);
     };
+
+    if (window.innerWidth < 768) {
+      window.addEventListener("pointerdown", go, { once: true, passive: true });
+      window.addEventListener("touchstart", go, { once: true, passive: true });
+      window.addEventListener("scroll", go, { once: true, passive: true });
+      return () => {
+        cancelled = true;
+        window.removeEventListener("pointerdown", go);
+        window.removeEventListener("touchstart", go);
+        window.removeEventListener("scroll", go);
+      };
+    }
+
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -29,7 +44,7 @@ export function HeroLightCanvasLazy() {
     let timeoutId: number | undefined;
     const schedule = () => {
       if (w.requestIdleCallback) idleId = w.requestIdleCallback(go, { timeout: 2500 });
-      else timeoutId = window.setTimeout(go, 1200);
+      else timeoutId = window.setTimeout(go, 1500);
     };
     if (document.readyState === "complete") schedule();
     else window.addEventListener("load", schedule, { once: true });
