@@ -137,13 +137,13 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-limeSignal/30 bg-[#0B1012]/85 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-limeSignal backdrop-blur-md">
                 <span className="h-1.5 w-1.5 rounded-full bg-limeSignal shadow-[0_0_10px_#C8FF2E]" />
                 North American 3D Web + AI Studio
               </div>
 
-              <h1 className="mt-6 font-display text-4xl font-bold leading-[1.03] tracking-tight text-chalk sm:text-6xl lg:text-[4.15rem]">
+              <h1 className="mt-6 font-display text-[2.2rem] font-bold leading-[1.06] tracking-tight text-chalk sm:text-6xl lg:text-[4.15rem]">
                 Engineered to lock in{" "}
                 <span className="font-serif font-normal italic text-limeSignal">scale.</span>
               </h1>
@@ -181,7 +181,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Live Workflow-Node Panel */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <LiveWorkflowPanel />
             </div>
           </div>

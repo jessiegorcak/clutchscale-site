@@ -96,7 +96,38 @@ export function LiveWorkflowPanel() {
         </div>
       </div>
 
-      <div className="relative mt-3 h-[248px] w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#050708]/85 sm:h-[268px]">
+      {/* Mobile 2x2 node grid (zero clipping on 390px screens) */}
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:hidden">
+        {NODES.map((node, idx) => {
+          const isSelected = node.id === selectedId;
+          const isPulsing = idx === activePulse;
+          return (
+            <button
+              key={node.id + "-m"}
+              type="button"
+              onClick={() => setSelectedId(node.id)}
+              className={
+                "rounded-xl border p-2.5 text-left transition-all " +
+                (isSelected
+                  ? "border-limeSignal/80 bg-[#111A1D]"
+                  : isPulsing
+                  ? "border-tealKinetic/60 bg-[#0D1518]"
+                  : "border-white/10 bg-[#050708]/95")
+              }
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="truncate font-display text-xs font-semibold text-chalk">{node.title}</span>
+                <span className={"h-1.5 w-1.5 shrink-0 rounded-full " + (isSelected || isPulsing ? "bg-limeSignal" : "bg-tealKinetic")} />
+              </div>
+              <div className="mt-0.5 truncate font-mono text-[9.5px] text-mist">{node.subtitle}</div>
+              <div className="mt-1 font-mono text-[10px] text-limeSignal">{node.metric}</div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Desktop/Tablet interactive SVG-connected node canvas */}
+      <div className="relative mt-3 hidden h-[268px] w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#050708]/85 sm:block">
         <div
           className="absolute inset-0 opacity-30"
           style={{
