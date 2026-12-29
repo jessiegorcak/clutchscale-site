@@ -5,17 +5,22 @@
  *   1. Drop a 1280px-wide WebP thumbnail in /public/work/portfolio/<id>.webp
  *   2. Optionally add muted hover loops at /public/work/portfolio/preview/<id>.mp4 and .webm
  *   3. Append one entry to PORTFOLIO_DEMOS below. Order = display order.
+ *      Set `sector` to one of PORTFOLIO_INDUSTRIES so the industry chips pick it up.
  * Set `flagship: true` on exactly one entry to make it the large hero card.
  */
 
-export const PORTFOLIO_CATEGORIES = [
+export const PORTFOLIO_INDUSTRIES = [
+  "Trucking & Logistics",
+  "Real Estate",
+  "Fitness",
+  "Home Services",
   "3D Commerce",
-  "Scroll Cinematics",
-  "Booking & Backend",
-  "Agency/Brand",
+  "Agency",
+  "Hospitality",
+  "Automotive",
 ] as const;
 
-export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number];
+export type PortfolioIndustry = (typeof PORTFOLIO_INDUSTRIES)[number];
 
 export interface PortfolioDemo {
   id: string;
@@ -27,7 +32,10 @@ export interface PortfolioDemo {
   preview?: { mp4: string; webm: string };
   summary: string;
   tags: string[];
-  categories: PortfolioCategory[];
+  /** Industry used by the filter chips. */
+  sector: PortfolioIndustry;
+  /** Capability labels shown above the card title. */
+  categories: string[];
   flagship?: boolean;
   badge?: string;
   specs?: [string, string][];
@@ -50,6 +58,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A 7-page luxury HVAC & plumbing flagship featuring a full-bleed twilight architectural hero, a 97-frame Apple-style scroll-scrubbed inverter heat pump cutaway, an interactive 5-zone Home Comfort Explorer, a dark topographic Metro Vancouver dispatch map, and live Stripe-backed online booking.",
     tags: ["97-Frame Scroll Cutaway", "Home Comfort Explorer", "Topographic Dispatch", "95/100 Mobile Lighthouse", "Live Booking & CRM"],
+    sector: "Home Services",
     categories: ["Scroll Cinematics", "Booking & Backend"],
     flagship: true,
     badge: "FLAGSHIP v4 PRODUCTION BUILD",
@@ -58,6 +67,48 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
       ["Lighthouse Score", "95 Mobile · 100 Desktop"],
       ["Conversion UX", "Live booking, rebates & 24/7 CRM"],
     ],
+  },
+  {
+    id: "northline-freight",
+    name: "Northline Freight — Cross-Border Logistics",
+    industry: "Trucking & Logistics · Vancouver",
+    url: "https://northline-web-production.up.railway.app",
+    thumbnail: "/work/portfolio/northline-freight.webp",
+    thumbnailAlt: "Northline Freight hero with a matte black semi on a mountain highway at dusk",
+    preview: preview("northline-freight"),
+    summary:
+      "A cross-border trucking flagship whose hero scrubs a matte black semi from dusk into night on a mountain highway, with a live corridor telemetry map of clickable shipments, a scroll-through 53-foot reefer cutaway, an instant quote calculator that captures leads, a compliance wall and a driver application form.",
+    tags: ["Dusk-to-Night Scroll Hero", "Live Corridor Map", "53' Reefer Cutaway", "Instant Quote Calculator"],
+    sector: "Trucking & Logistics",
+    categories: ["Scroll Cinematics", "Quote & Lead Capture"],
+  },
+  {
+    id: "halden-vale",
+    name: "Halden & Vale Residences — Coal Harbour Tower",
+    industry: "Luxury Real Estate · Vancouver",
+    url: "https://halden-vale-web-production.up.railway.app",
+    thumbnail: "/work/portfolio/halden-vale.webp",
+    thumbnailAlt: "Halden & Vale Residences golden-hour drone view of a glass tower on the Coal Harbour waterfront",
+    preview: preview("halden-vale"),
+    summary:
+      "A luxury tower site with a golden-hour drone fly-in that plays as you scroll, switchable morning and night scenes, a clickable tower whose floor tiers reveal prices and availability, a drag-to-look 360° penthouse tour, clickable floor plans, a BC mortgage and property transfer tax calculator and showing bookings with email confirmation.",
+    tags: ["Drone Fly-In Scroll", "Clickable Floor Tiers", "360° Penthouse Tour", "BC Mortgage Calculator"],
+    sector: "Real Estate",
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+  },
+  {
+    id: "forge-athletic",
+    name: "Forge Athletic Club — Private Performance Studio",
+    industry: "Fitness Studio · Coaching",
+    url: "https://forge-athletic-web-production.up.railway.app",
+    thumbnail: "/work/portfolio/forge-athletic.webp",
+    thumbnailAlt: "Forge Athletic Club hero with an athlete set for a deadlift in a dark, brass-lit gym",
+    preview: preview("forge-athletic"),
+    summary:
+      "A black-and-brass fitness studio site with a cinematic deadlift that plays as you scroll, a bronze anatomy model where clicking a muscle opens its program, a pan-around facility tour with clickable equipment, live class booking, a TDEE and macro calculator, coach profiles and membership checkout.",
+    tags: ["Cinematic Scroll Hero", "Clickable Anatomy Model", "Facility Tour", "Class Booking & Macros"],
+    sector: "Fitness",
+    categories: ["Scroll Cinematics", "Booking & Backend"],
   },
   {
     id: "atelier-veron-showroom",
@@ -70,6 +121,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A real-time 3D retail store with photo-scanned products on lit glass shelves, hover spotlights, click-to-inspect camera moves, finish and colourway swatches, five layout presets and a shopping bag with Stripe checkout.",
     tags: ["Photo-Scanned 3D Products", "Click-to-Inspect", "Colourway Swatches", "5 Layout Presets", "Bag & Stripe Checkout"],
+    sector: "3D Commerce",
     categories: ["3D Commerce"],
   },
   {
@@ -83,6 +135,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A cinematic fashion flagship with a campaign-film hero, a drag-to-rotate 360° product viewer with angle rail and loupe zoom, size selection and bag, plus an editorial lookbook with full-screen lightbox.",
     tags: ["Campaign Film Hero", "360° Product Viewer", "Loupe Zoom", "Size & Bag", "Lookbook Lightbox"],
+    sector: "3D Commerce",
     categories: ["3D Commerce", "Scroll Cinematics"],
   },
   {
@@ -96,6 +149,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A scroll-driven agency site where a gold wireframe loop explodes into tens of thousands of GPU particles, morphs into 3D forms, passes behind a frosted glass featured-work carousel and flies through a glowing core and tunnel.",
     tags: ["GPU Particle Morph", "Glass Card Carousel", "Camera Fly-Through", "Liquid Distortion"],
+    sector: "Agency",
     categories: ["Agency/Brand", "Scroll Cinematics"],
   },
   {
@@ -109,19 +163,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A restaurant site with scroll-rotated signature dishes, cursor-reactive 2.5D ingredient parallax, a signature-plate selector, a dough-to-oven exploded assembly slider and an overhead floor map for picking a table.",
     tags: ["Dish Rotation Scrub", "2.5D Parallax", "Exploded Assembly", "Overhead Table Map"],
-    categories: ["Scroll Cinematics", "Booking & Backend"],
-  },
-  {
-    id: "apex-exotic-motors",
-    name: "Apex Exotic Motors — Rental & Dealership",
-    industry: "Automotive · Exotic Cars",
-    url: "https://signature-3d-web-production.up.railway.app/cinematic/car-rental",
-    thumbnail: "/work/portfolio/apex-exotic-motors.webp",
-    thumbnailAlt: "Apex Exotic Motors showroom with supercars on a wet reflective floor",
-    preview: preview("apex-exotic-motors"),
-    summary:
-      "An exotic car rental and dealership site with a scroll-scrubbed showroom flyover, a supercar carousel, a pick-two head-to-head spec comparison, a finance calculator and 60-second pre-approval.",
-    tags: ["Showroom Flyover", "Exotic Carousel", "Pick-Two Compare", "Finance Calculator"],
+    sector: "Hospitality",
     categories: ["Scroll Cinematics", "Booking & Backend"],
   },
   {
@@ -135,6 +177,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A detailing studio site with a scroll-driven orbit of the ceramic finish, a before-and-after decontamination wipe, a 30-second booking panel and a studio lead dashboard showing automated SMS confirmations.",
     tags: ["Orbital Gloss Scrub", "Before/After Wipe", "30s Booking Panel", "SMS Lead Dashboard"],
+    sector: "Automotive",
     categories: ["Scroll Cinematics", "Booking & Backend"],
   },
   {
@@ -148,6 +191,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A luxury residence site that scrubs from hillside excavation through structure and glazing to the completed golden-hour home, then offers a floor picker with numbered room hotspots and a VIP first-look enquiry.",
     tags: ["Construction Timelapse", "Floor Picker", "Room Hotspots", "VIP Lead Enquiry"],
+    sector: "Real Estate",
     categories: ["Scroll Cinematics", "Booking & Backend"],
   },
   {
@@ -161,6 +205,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A supertall residence site that glides through golden clouds toward the tower, slices open an architectural dollhouse cross-section, and lets buyers pick any floor to inspect its layout and book a private viewing.",
     tags: ["Cloud Fly-In", "Dollhouse Cutaway", "Floor Selector", "Private Viewing Booking"],
+    sector: "Real Estate",
     categories: ["Scroll Cinematics", "Booking & Backend"],
   },
   {
@@ -174,6 +219,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A rooftop bathhouse site that rises above a steaming infinity pool and tilts into a top-down deck map, where guests tap a room, book it and receive a digital key card.",
     tags: ["Rise-and-Tilt Sequence", "Top-Down Room Map", "Side-Panel Booking", "Digital Key Card"],
+    sector: "Hospitality",
     categories: ["Scroll Cinematics", "Booking & Backend"],
   },
   {
@@ -187,6 +233,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       "A product launch page with a scroll-scrubbed orbit of an alpine hardshell, an interactive four-layer exploded membrane breakdown with material telemetry, and a real-time WebGL particle accent.",
     tags: ["Scroll Product Orbit", "4-Layer Exploded View", "WebGL Particle Accent", "Batch Pre-Order"],
+    sector: "3D Commerce",
     categories: ["3D Commerce", "Scroll Cinematics"],
   },
 ];

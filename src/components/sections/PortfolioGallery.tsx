@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import {
-  PORTFOLIO_CATEGORIES,
+  PORTFOLIO_INDUSTRIES,
   PORTFOLIO_DEMOS,
-  type PortfolioCategory,
+  type PortfolioIndustry,
   type PortfolioDemo,
 } from "@/data/portfolio";
 
-type Filter = "All" | PortfolioCategory;
-const FILTERS: Filter[] = ["All", ...PORTFOLIO_CATEGORIES];
+type Filter = "All" | PortfolioIndustry;
+const FILTERS: Filter[] = ["All", ...PORTFOLIO_INDUSTRIES];
 
 /** Poster image with a muted preview loop that loads only on hover / keyboard focus. */
 function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) {
@@ -123,7 +123,7 @@ function FlagshipCard({ demo }: { demo: PortfolioDemo }) {
   return (
     <article
       aria-labelledby={`demo-${demo.id}`}
-      className="group mt-10 overflow-hidden rounded-3xl border border-[#1F3036] bg-gradient-to-br from-[#0D161A] via-[#0B1012] to-[#06090B]"
+      className="group overflow-hidden rounded-3xl border border-[#1F3036] bg-gradient-to-br from-[#0D161A] via-[#0B1012] to-[#06090B]"
     >
       <div className="grid lg:grid-cols-12">
         <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
@@ -235,21 +235,27 @@ export function PortfolioGallery() {
   const [filter, setFilter] = useState<Filter>("All");
   const flagship = PORTFOLIO_DEMOS.find((d) => d.flagship) ?? PORTFOLIO_DEMOS[0];
   const rest = PORTFOLIO_DEMOS.filter((d) => d !== flagship);
-  const visible = filter === "All" ? rest : rest.filter((d) => d.categories.includes(filter));
-  const count = (f: Filter) => (f === "All" ? rest.length : rest.filter((d) => d.categories.includes(f)).length);
+  const showFlagship = filter === "All" || flagship.sector === filter;
+  const visible = filter === "All" ? rest : rest.filter((d) => d.sector === filter);
+  const count = (f: Filter) =>
+    f === "All" ? PORTFOLIO_DEMOS.length : PORTFOLIO_DEMOS.filter((d) => d.sector === f).length;
+  const industries = new Set(PORTFOLIO_DEMOS.map((d) => d.sector)).size;
 
   return (
     <>
-      <FlagshipCard demo={flagship} />
-
-      <div className="mt-14 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mt-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="font-mono text-xs uppercase tracking-widest text-mist">More live demos</div>
+          <div className="font-mono text-xs uppercase tracking-widest text-mist">Live demo gallery</div>
           <p className="mt-2 max-w-xl text-sm text-mist">
-            {PORTFOLIO_DEMOS.length} live builds across commerce, scroll cinematics, booking and brand. Filter by what you need.
+            {PORTFOLIO_DEMOS.length} live builds across {industries} industries, from trucking and real estate to
+            fitness, commerce and hospitality. Filter by industry, hover a card to preview it, and open any demo live.
           </p>
         </div>
-        <div role="group" aria-label="Filter demos by industry or capability" className="flex flex-wrap gap-2">
+        <div
+          role="group"
+          aria-label="Filter demos by industry"
+          className="flex flex-wrap gap-2 lg:max-w-2xl lg:justify-end"
+        >
           {FILTERS.map((f) => {
             const on = f === filter;
             return (
@@ -258,7 +264,7 @@ export function PortfolioGallery() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilter(f)}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-limeSignal ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-limeSignal ${
                   on
                     ? "border-limeSignal bg-limeSignal text-[#050708]"
                     : "border-white/15 bg-white/[0.03] text-chalk hover:border-limeSignal/50 hover:text-limeSignal"
@@ -272,16 +278,25 @@ export function PortfolioGallery() {
         </div>
       </div>
 
+      {showFlagship && (
+        <div className="mt-8">
+          <FlagshipCard demo={flagship} />
+        </div>
+      )}
+
       <p className="sr-only" aria-live="polite">
-        Showing {visible.length} {visible.length === 1 ? "demo" : "demos"}
+        Showing {visible.length + (showFlagship ? 1 : 0)}{" "}
+        {visible.length + (showFlagship ? 1 : 0) === 1 ? "demo" : "demos"}
         {filter === "All" ? "" : ` in ${filter}`}
       </p>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {visible.map((d) => (
-          <DemoCard key={d.id} demo={d} />
-        ))}
-      </div>
+      {visible.length > 0 && (
+        <div className={`grid gap-6 md:grid-cols-2 xl:grid-cols-3 ${showFlagship ? "mt-8" : "mt-8"}`}>
+          {visible.map((d) => (
+            <DemoCard key={d.id} demo={d} />
+          ))}
+        </div>
+      )}
     </>
   );
 }
