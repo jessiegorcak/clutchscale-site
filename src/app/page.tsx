@@ -85,8 +85,8 @@ const STEPS = [
 const PACKAGES = [
   {
     name: "Flagship 3D Web",
-    price: "CAD $3,990",
-    usd: "USD $2,780",
+    price: "CAD $3,000",
+    usd: "USD $2,090",
     cadence: "2–3 week delivery",
     desc: "For companies ready to replace a forgettable template with a category-defining 3D flagship website.",
     featured: false,
@@ -100,8 +100,8 @@ const PACKAGES = [
   },
   {
     name: "Growth Engine",
-    price: "CAD $6,490",
-    usd: "USD $4,530",
+    price: "CAD $5,500",
+    usd: "USD $3,840",
     cadence: "3–4 week delivery",
     desc: "Our most popular build: flagship 3D web paired with HighLevel CRM and autonomous lead-to-calendar workflows.",
     featured: true,
@@ -134,8 +134,8 @@ const ADDONS = [
   {
     group: "Websites & Apps",
     items: [
-      { name: "3D Brand Flagship", price: "CAD $6,290", usd: "USD $4,390", detail: "Multi-page, scroll-choreographed 3D site with CMS and custom motion." },
-      { name: "Web App & Backend", price: "CAD $10,490", usd: "USD $7,320", detail: "Next.js + Postgres/Convex, auth, client portal or ops dashboard, billing, APIs." },
+      { name: "3D Brand Flagship", price: "CAD $4,500", usd: "USD $3,140", detail: "Multi-page, scroll-choreographed 3D site with CMS and custom motion." },
+      { name: "Web App & Backend", price: "CAD $7,500", usd: "USD $5,230", detail: "Next.js + Postgres/Convex, auth, client portal or ops dashboard, billing, APIs." },
     ],
   },
   {
