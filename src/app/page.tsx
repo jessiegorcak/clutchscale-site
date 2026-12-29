@@ -87,7 +87,7 @@ const PACKAGES = [
     name: "Flagship 3D Web",
     price: "CAD $4,500",
     usd: "USD $3,140",
-    cadence: "Starting at · 2–3 week delivery",
+    cadence: "2–3 week delivery",
     desc: "For companies ready to replace a forgettable template with a category-defining 3D flagship website.",
     featured: false,
     features: [
@@ -102,7 +102,7 @@ const PACKAGES = [
     name: "Growth Engine",
     price: "CAD $7,500",
     usd: "USD $5,230",
-    cadence: "Starting at · 3–4 week delivery",
+    cadence: "3–4 week delivery",
     desc: "Our most popular build: flagship 3D web paired with HighLevel CRM and autonomous lead-to-calendar workflows.",
     featured: true,
     features: [
@@ -117,7 +117,7 @@ const PACKAGES = [
     name: "Full Autonomous Stack",
     price: "CAD $16,500",
     usd: "USD $11,510",
-    cadence: "Starting at · 4–6 week delivery",
+    cadence: "4–6 week delivery",
     desc: "Enterprise-grade 3D flagship, custom web app/portal backend, 24/7 AI voice agents, and HighLevel CRM.",
     featured: false,
     features: [
