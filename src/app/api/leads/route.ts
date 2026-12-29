@@ -14,6 +14,11 @@ const ALLOWED_SERVICES = new Set([
 ]);
 
 const ALLOWED_BUDGETS = new Set([
+  "CAD $4,500 – $7,500",
+  "CAD $7,500 – $12,500",
+  "CAD $12,500 – $25,000",
+  "CAD $25,000+",
+  // Legacy values kept so cached pages can still submit
   "$4,500 – $7,500",
   "$7,500 – $12,500",
   "$12,500 – $25,000",

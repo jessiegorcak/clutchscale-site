@@ -14,10 +14,10 @@ const SERVICES = [
 ];
 
 const BUDGETS = [
-  "$4,500 – $7,500",
-  "$7,500 – $12,500",
-  "$12,500 – $25,000",
-  "$25,000+",
+  "CAD $4,500 – $7,500",
+  "CAD $7,500 – $12,500",
+  "CAD $12,500 – $25,000",
+  "CAD $25,000+",
 ];
 
 export function BookingForm() {
@@ -26,7 +26,7 @@ export function BookingForm() {
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState("Full Autonomous Stack");
-  const [budget, setBudget] = useState("$7,500 – $12,500");
+  const [budget, setBudget] = useState("CAD $7,500 – $12,500");
   const [message, setMessage] = useState("");
   const [smsConsent, setSmsConsent] = useState(false);
 

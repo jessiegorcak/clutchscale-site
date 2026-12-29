@@ -85,7 +85,8 @@ const STEPS = [
 const PACKAGES = [
   {
     name: "Flagship 3D Web",
-    price: "$4,500",
+    price: "CAD $4,500",
+    usd: "USD $3,140",
     cadence: "Starting at · 2–3 week delivery",
     desc: "For companies ready to replace a forgettable template with a category-defining 3D flagship website.",
     featured: false,
@@ -99,7 +100,8 @@ const PACKAGES = [
   },
   {
     name: "Growth Engine",
-    price: "$7,500",
+    price: "CAD $7,500",
+    usd: "USD $5,230",
     cadence: "Starting at · 3–4 week delivery",
     desc: "Our most popular build: flagship 3D web paired with HighLevel CRM and autonomous lead-to-calendar workflows.",
     featured: true,
@@ -113,7 +115,8 @@ const PACKAGES = [
   },
   {
     name: "Full Autonomous Stack",
-    price: "$12,500",
+    price: "CAD $16,500",
+    usd: "USD $11,510",
     cadence: "Starting at · 4–6 week delivery",
     desc: "Enterprise-grade 3D flagship, custom web app/portal backend, 24/7 AI voice agents, and HighLevel CRM.",
     featured: false,
@@ -125,6 +128,50 @@ const PACKAGES = [
       "Priority SLA, full repo ownership & architecture handover",
     ],
   },
+];
+
+const ADDONS = [
+  {
+    group: "Websites & Apps",
+    items: [
+      { name: "3D Brand Flagship", price: "CAD $7,900", usd: "USD $5,510", detail: "Multi-page, scroll-choreographed 3D site with CMS and custom motion." },
+      { name: "Web App & Backend", price: "CAD $12,500", usd: "USD $8,720", detail: "Next.js + Postgres/Convex, auth, client portal or ops dashboard, billing, APIs." },
+    ],
+  },
+  {
+    group: "AI Receptionist",
+    items: [
+      { name: "Answer", price: "CAD $390/mo", usd: "USD $270/mo", detail: "Setup CAD $990 · 300 min/mo · 24/7 answering, FAQs, summaries." },
+      { name: "Book + Speed-to-Lead", price: "CAD $690/mo", usd: "USD $480/mo", detail: "Setup CAD $1,490 · 750 min/mo · booking, CRM sync, 60-second lead callback." },
+      { name: "Front Desk Pro", price: "CAD $1,290/mo", usd: "USD $900/mo", detail: "Setup CAD $2,290 · 1,500 min/mo · outbound follow-up, multi-location, bilingual." },
+    ],
+  },
+  {
+    group: "AI Automation",
+    items: [
+      { name: "Automation Starter", price: "CAD $2,400", usd: "USD $1,670", detail: "+ CAD $590/mo · 1–2 workflows, monitoring and tuning." },
+      { name: "Automation Pro", price: "CAD $4,900", usd: "USD $3,420", detail: "+ CAD $1,190/mo · up to 5 workflows, multi-agent backend, integrations." },
+    ],
+  },
+  {
+    group: "HighLevel CRM",
+    items: [
+      { name: "CRM Setup", price: "CAD $2,200", usd: "USD $1,530", detail: "Pipelines, calendars, workflows, attribution, A2P support, training." },
+      { name: "CRM Management", price: "CAD $450/mo", usd: "USD $310/mo", detail: "On your own HighLevel account. Hosted on ours: CAD $990/mo." },
+    ],
+  },
+];
+
+const PLANS = [
+  { name: "Care", price: "CAD $290/mo", usd: "USD $200/mo", detail: "Hosting, backups, security, updates, monitoring, 1 hr of edits." },
+  { name: "Growth", price: "CAD $890/mo", usd: "USD $620/mo", detail: "Care + new pages, conversion tests, automation tuning, monthly report." },
+  { name: "Scale Retainer", price: "CAD $1,490/mo", usd: "USD $1,040/mo", detail: "Growth + AI voice tuning, HighLevel campaigns, priority SLA." },
+];
+
+const BUNDLES = [
+  { name: "Launch Bundle", price: "CAD $4,990", usd: "USD $3,480", detail: "3D Launch Site + Receptionist Answer setup, then CAD $390/mo. Save CAD $500." },
+  { name: "Growth Bundle", price: "CAD $8,290", usd: "USD $5,780", detail: "Growth Engine + Receptionist Book setup, then CAD $690/mo. Save CAD $700." },
+  { name: "Autonomous Bundle", price: "CAD $18,900", usd: "USD $13,180", detail: "Full Autonomous Stack + 3 months of Scale Retainer. Save CAD $2,070." },
 ];
 
 export default function HomePage() {
@@ -461,6 +508,7 @@ export default function HomePage() {
                     <span className="font-mono text-xs text-mist">Starting at</span>
                     <span className="font-display text-4xl font-bold text-chalk">{pkg.price}</span>
                   </div>
+                  <div className="mt-1 font-mono text-[11px] text-mist">≈ {pkg.usd}</div>
                   <div className="mt-1 font-mono text-[11px] text-tealKinetic">{pkg.cadence}</div>
                   <p className="mt-4 text-sm leading-relaxed text-mist">{pkg.desc}</p>
 
@@ -490,26 +538,82 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tealKinetic/15 text-tealKinetic">
-                <Bot className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="font-display text-base font-bold text-chalk">
-                  Ongoing Scale Retainer — Starting at $1,500/mo
+          <p className="mt-6 text-center font-mono text-[11px] text-mist">
+            Prices in Canadian dollars (CAD) with approximate US dollar (USD) equivalents. Final scope confirmed in writing before kickoff.
+          </p>
+
+          {/* Additional offers */}
+          <div className="mt-16">
+            <h3 className="font-display text-2xl font-bold text-chalk sm:text-3xl">
+              AI, automation &amp; CRM, <span className="font-serif font-normal italic text-limeSignal">priced to compete.</span>
+            </h3>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+              {ADDONS.map((col) => (
+                <div key={col.group} className="rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6">
+                  <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">{col.group}</div>
+                  <ul className="mt-5 space-y-5">
+                    {col.items.map((it) => (
+                      <li key={it.name} className="border-t border-white/[0.08] pt-4 first:border-t-0 first:pt-0">
+                        <div className="text-sm font-semibold text-chalk">{it.name}</div>
+                        <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                          <span className="font-display text-xl font-bold text-chalk">{it.price}</span>
+                          <span className="font-mono text-[11px] text-mist">≈ {it.usd}</span>
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-mist">{it.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="text-xs text-mist">
-                  Continuous 3D landing pages, AI voice tuning, HighLevel campaign iterations, and priority engineering SLA.
-                </div>
-              </div>
+              ))}
             </div>
-            <Link
-              href="#contact"
-              className="shrink-0 font-mono text-xs text-limeSignal hover:underline"
-            >
-              Add to scope →
-            </Link>
+          </div>
+
+          {/* Monthly plans */}
+          <div className="mt-12">
+            <h3 className="font-display text-2xl font-bold text-chalk sm:text-3xl">
+              Care, growth &amp; <span className="font-serif font-normal italic text-limeSignal">scale plans.</span>
+            </h3>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {PLANS.map((pl) => (
+                <div key={pl.name} className="rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tealKinetic/15 text-tealKinetic">
+                      <Bot className="h-5 w-5" />
+                    </div>
+                    <div className="font-display text-base font-bold text-chalk">{pl.name}</div>
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-baseline gap-2">
+                    <span className="font-display text-2xl font-bold text-chalk">{pl.price}</span>
+                    <span className="font-mono text-[11px] text-mist">≈ {pl.usd}</span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-mist">{pl.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bundles */}
+          <div className="mt-12">
+            <h3 className="font-display text-2xl font-bold text-chalk sm:text-3xl">
+              Bundles that <span className="font-serif font-normal italic text-limeSignal">save more.</span>
+            </h3>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {BUNDLES.map((b) => (
+                <div key={b.name} className="flex flex-col justify-between rounded-2xl border border-limeSignal/25 bg-gradient-to-b from-[#101A17] to-[#0B1012] p-6">
+                  <div>
+                    <div className="font-display text-base font-bold text-chalk">{b.name}</div>
+                    <div className="mt-3 flex flex-wrap items-baseline gap-2">
+                      <span className="font-display text-2xl font-bold text-chalk">{b.price}</span>
+                      <span className="font-mono text-[11px] text-mist">≈ {b.usd}</span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-mist">{b.detail}</p>
+                  </div>
+                  <Link href="#contact" className="mt-5 font-mono text-xs text-limeSignal hover:underline">
+                    Add to scope →
+                  </Link>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
