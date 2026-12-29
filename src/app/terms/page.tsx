@@ -16,7 +16,7 @@ export default function TermsPage() {
         Terms of Service
       </h1>
       <p className="mt-4 text-sm text-mist">
-        These Terms of Service govern your use of the ClutchScale website operated by <strong className="text-chalk">1532516 B.C. LTD.</strong> (&ldquo;ClutchScale&rdquo;), Burnaby, British Columbia, Canada.
+        These Terms of Service govern your use of the ClutchScale website operated by <strong className="text-chalk">1532516 B.C. LTD.</strong> (&ldquo;ClutchScale&rdquo;), Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2.
       </p>
 
       <div className="mt-10 space-y-8 text-sm leading-relaxed text-mist">

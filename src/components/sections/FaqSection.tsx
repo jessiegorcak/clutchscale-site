@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: "Do you work with companies across both Canada and the United States?",
-    a: "Yes. ClutchScale operates from Burnaby, British Columbia (Metro Vancouver) under 1532516 B.C. LTD. and serves high-growth service, logistics, SaaS, and commercial brands across all of North America.",
+    a: "Yes. ClutchScale operates from Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2 (Metro Vancouver) under 1532516 B.C. LTD. and serves high-growth service, logistics, SaaS, and commercial brands across all of North America.",
   },
   {
     q: "Do you build simple websites, or only 3D flagship sites?",

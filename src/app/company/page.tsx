@@ -17,7 +17,7 @@ const DETAILS = [
   ["Date of Incorporation", "March 22, 2025"],
   ["D-U-N-S® Number", "243381047"],
   ["Director & Principal Officer", "Jessie Gorcak"],
-  ["Principal Place of Business", "Burnaby, British Columbia, Canada (Metro Vancouver)"],
+  ["Principal Place of Business", "Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2 (Metro Vancouver)"],
   ["Primary Domains", "clutchscale.com · clutchscale.ca"],
   ["Core Business Activities", "Custom 3D Web Engineering, Full-Stack Web & Mobile Applications, AI Workflow Automation, AI Voice Systems, and CRM Implementation"],
 ];

@@ -3,7 +3,7 @@
 ## Legal & Corporate Attribution
 - **Brand / Trade Name:** ClutchScale
 - **Legal Entity:** 1532516 B.C. LTD. (British Columbia, Canada; Incorporation No. BC1532516; D-U-N-S 243381047)
-- **Headquarters:** Burnaby, British Columbia, Canada (serving businesses across North America)
+- **Headquarters:** Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2 (serving businesses across North America)
 - **Required Footer Attribution:** ClutchScale is a trade name of 1532516 B.C. LTD.
 
 ## Chosen Tagline

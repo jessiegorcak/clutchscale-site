@@ -20,7 +20,7 @@ export function Footer() {
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0B1012] px-3 py-1 font-mono text-[11px] text-mist">
               <span className="h-1.5 w-1.5 rounded-full bg-limeSignal" />
-              Burnaby, BC · Serving Canada &amp; USA
+              West Vancouver, BC · Serving Canada &amp; USA
             </div>
           </div>
 
@@ -60,7 +60,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs text-steel sm:flex-row sm:items-center sm:justify-between">
           <p className="font-medium text-mist">
-            ClutchScale is a trade name of 1532516 B.C. LTD. · Burnaby, BC, Canada
+            ClutchScale is a trade name of 1532516 B.C. LTD. · Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2
           </p>
           <p className="font-mono text-[11px]">
             © {new Date().getFullYear()} 1532516 B.C. LTD. All rights reserved.

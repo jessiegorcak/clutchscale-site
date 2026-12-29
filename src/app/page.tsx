@@ -841,7 +841,7 @@ export default function HomePage() {
                 <span className="font-serif font-normal italic text-limeSignal">Metro Vancouver.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-mist">
-                ClutchScale was founded by Jessie Gorcak under <strong className="text-chalk">1532516 B.C. LTD.</strong> in Burnaby, British Columbia, with one clear mandate: give ambitious North American businesses access to the same cinema-grade 3D web craft and autonomous AI infrastructure usually reserved for multi-million-dollar enterprise budgets.
+                ClutchScale was founded by Jessie Gorcak under <strong className="text-chalk">1532516 B.C. LTD.</strong> in West Vancouver, British Columbia, with one clear mandate: give ambitious North American businesses access to the same cinema-grade 3D web craft and autonomous AI infrastructure usually reserved for multi-million-dollar enterprise budgets.
               </p>
               <p className="mt-4 text-base leading-relaxed text-mist">
                 We don&apos;t outsource your flagship brand to generic templates or leave you with disconnected tools. Every site, backend app, AI voice agent, and HighLevel pipeline is engineered to work as one cohesive growth engine.
@@ -850,7 +850,7 @@ export default function HomePage() {
 
             <div className="space-y-4 lg:col-span-5">
               {[
-                { icon: MapPin, title: "Burnaby, BC · North America", desc: "Headquartered in Metro Vancouver, deploying systems for Canadian and U.S. businesses." },
+                { icon: MapPin, title: "West Vancouver, BC · North America", desc: "Headquartered in Metro Vancouver, deploying systems for Canadian and U.S. businesses." },
                 { icon: Cpu, title: "AI-Native Stack", desc: "Next.js, Three.js WebGL, PostgreSQL/Convex, Twilio Realtime Voice, and HighLevel CRM." },
                 { icon: ShieldCheck, title: "Verified Corporate Entity", desc: "Operated by 1532516 B.C. LTD. (BC1532516 · D-U-N-S 243381047) with full compliance pages." },
               ].map((item) => {
@@ -914,7 +914,7 @@ export default function HomePage() {
                   <Globe className="h-4 w-4" />
                   <span>CLUTCHSCALE · 1532516 B.C. LTD.</span>
                 </div>
-                <div className="text-mist">Location: Burnaby, British Columbia, Canada</div>
+                <div className="text-mist">Address: Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2</div>
                 <div className="text-mist">Coverage: Canada &amp; United States (Remote &amp; Metro Vancouver)</div>
                 <div className="text-mist">
                   Corporate Verification:{" "}

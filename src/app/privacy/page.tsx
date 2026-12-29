@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p className="mt-4 text-sm text-mist">
-        ClutchScale is a trade name of <strong className="text-chalk">1532516 B.C. LTD.</strong>, a British Columbia corporation located in Burnaby, BC, Canada (&ldquo;ClutchScale&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;). This Privacy Policy explains how we collect, use, store, and safeguard personal information when you visit our website or submit an inquiry.
+        ClutchScale is a trade name of <strong className="text-chalk">1532516 B.C. LTD.</strong>, a British Columbia corporation located at Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2 (&ldquo;ClutchScale&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;). This Privacy Policy explains how we collect, use, store, and safeguard personal information when you visit our website or submit an inquiry.
       </p>
 
       <div className="mt-10 space-y-8 text-sm leading-relaxed text-mist">
