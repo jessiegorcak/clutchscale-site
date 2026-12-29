@@ -236,4 +236,18 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     sector: "3D Commerce",
     categories: ["3D Commerce", "Scroll Cinematics"],
   },
+  {
+    id: "kestrel-roasters",
+    name: "Kestrel Roasters — Multi-Shot Scroll Story",
+    industry: "Specialty Coffee · Vancouver",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/scroll-story",
+    thumbnail: "/work/portfolio/kestrel-roasters.webp",
+    thumbnailAlt: "Kestrel Roasters Scroll Story with a golden espresso extraction on a clean espresso bar and the chapter headline Golden Espresso Extraction",
+    preview: preview("kestrel-roasters"),
+    summary:
+      "A five-chapter origin-to-cup story for a specialty coffee roaster: the pinned screen scrubs through photoreal scenes as you scroll, from misty volcanic highlands and green beans meeting the roaster to first crack, a golden espresso extraction and a latte art finish, with chapter headlines timed to each scene, a chapter rail, and an end card that leads into the roast shop grid.",
+    tags: ["5-Beat Scroll Story", "Photoreal Scene Sequence", "Chapter Rail", "End-Card to Shop Grid"],
+    sector: "Hospitality",
+    categories: ["Scroll Cinematics"],
+  },
 ];
