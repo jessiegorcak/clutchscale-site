@@ -140,7 +140,7 @@ function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) 
   );
 }
 
-function CardActions({ demo, compact }: { demo: PortfolioDemo; compact?: boolean }) {
+function CardActions({ demo, compact, contactHref = '#contact' }: { demo: PortfolioDemo; compact?: boolean; contactHref?: string }) {
   const pad = compact ? "min-h-[44px] px-4 py-2.5 text-[13px]" : "min-h-[44px] px-6 py-3 text-sm";
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -155,7 +155,7 @@ function CardActions({ demo, compact }: { demo: PortfolioDemo; compact?: boolean
         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
       </a>
       <Link
-        href="#contact"
+        href={contactHref}
         aria-label={`Build Something Like This: ${demo.name}`}
         className={`btn-chrome-light inline-flex items-center gap-2 rounded-full font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heatMagenta ${compact ? "min-h-[44px] px-4 py-2.5 text-[13px]" : "min-h-[44px] px-5 py-3 text-sm"}`}
       >
@@ -180,7 +180,7 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
-function FlagshipCard({ demo }: { demo: PortfolioDemo }) {
+function FlagshipCard({ demo, contactHref }: { demo: PortfolioDemo; contactHref?: string }) {
   return (
     <article className="group overflow-hidden rounded-3xl border border-[#E4DCEB] bg-white shadow-[0_24px_70px_rgba(18,11,24,0.08)] transition-all duration-300 hover:border-heatMagenta/45 hover:shadow-[0_28px_80px_rgba(255,46,136,0.12)]">
       <div className="grid lg:grid-cols-12">
@@ -218,7 +218,7 @@ function FlagshipCard({ demo }: { demo: PortfolioDemo }) {
           </div>
 
           <div className="mt-7 border-t border-[#EFE9F3] pt-5">
-            <CardActions demo={demo} />
+            <CardActions demo={demo} contactHref={contactHref} />
           </div>
         </div>
       </div>
@@ -226,7 +226,7 @@ function FlagshipCard({ demo }: { demo: PortfolioDemo }) {
   );
 }
 
-function DemoCard({ demo }: { demo: PortfolioDemo }) {
+function DemoCard({ demo, contactHref }: { demo: PortfolioDemo; contactHref?: string }) {
   return (
     <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E6DFEB] bg-white shadow-[0_12px_36px_rgba(18,11,24,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-heatMagenta/45 hover:shadow-[0_20px_54px_rgba(255,46,136,0.11)]">
       <div>
@@ -255,13 +255,13 @@ function DemoCard({ demo }: { demo: PortfolioDemo }) {
       </div>
 
       <div className="border-t border-[#F0EAF4] px-5 py-4 sm:px-6">
-        <CardActions demo={demo} compact />
+        <CardActions demo={demo} compact contactHref={contactHref} />
       </div>
     </article>
   );
 }
 
-export function PortfolioGallery() {
+export function PortfolioGallery({ contactHref }: { contactHref?: string } = {}) {
   const [filter, setFilter] = useState<Filter>("All");
 
   const flagship = PORTFOLIO_DEMOS.find((d) => d.flagship) ?? PORTFOLIO_DEMOS[0];
@@ -314,7 +314,7 @@ export function PortfolioGallery() {
 
       {showFlagship && (
         <div className="mt-8">
-          <FlagshipCard demo={flagship} />
+          <FlagshipCard demo={flagship} contactHref={contactHref} />
         </div>
       )}
 
@@ -327,7 +327,7 @@ export function PortfolioGallery() {
       {visible.length > 0 && (
         <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((d) => (
-            <DemoCard key={d.id} demo={d} />
+            <DemoCard key={d.id} demo={d} contactHref={contactHref} />
           ))}
         </div>
       )}

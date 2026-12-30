@@ -40,6 +40,7 @@ export function Footer() {
               <ul className="mt-3 space-y-2 text-sm text-lilacMist">
                 <li><Link href="/#how-it-works" className="transition-colors hover:text-porcelainText">How It Works</Link></li>
                 <li><Link href="/#work" className="transition-colors hover:text-porcelainText">Portfolio</Link></li>
+                <li><Link href="/cinematic-hub" className="transition-colors hover:text-porcelainText">Cinematic Hub</Link></li>
                 <li><Link href="/#packages" className="transition-colors hover:text-porcelainText">Packages</Link></li>
                 <li><Link href="/#about" className="transition-colors hover:text-porcelainText">About</Link></li>
                 <li><Link href="/#contact" className="transition-colors hover:text-porcelainText">Book a Build</Link></li>

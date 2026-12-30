@@ -8,6 +8,7 @@ const LINKS = [
   { label: "Services", href: "/#services" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Work", href: "/#work" },
+  { label: "Cinematic Hub", href: "/cinematic-hub" },
   { label: "Packages", href: "/#packages" },
   { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
@@ -29,12 +30,12 @@ export function Navbar() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary Navigation">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary Navigation">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-lilacMist transition-colors hover:text-porcelainText"
+              className="whitespace-nowrap text-sm font-medium text-lilacMist transition-colors hover:text-porcelainText"
             >
               {l.label}
             </Link>
