@@ -11,7 +11,13 @@ import {
 } from "@/data/portfolio";
 
 type Filter = "All" | PortfolioIndustry;
-const FILTERS: Filter[] = ["All", ...PORTFOLIO_INDUSTRIES];
+const FILTERS: Filter[] = [
+  "All",
+  ...PORTFOLIO_INDUSTRIES.filter(
+    (industry) =>
+      industry !== "Home Services" || PORTFOLIO_DEMOS.some((demo) => demo.sector === industry),
+  ),
+];
 
 /** Poster image with muted preview loop: plays on hover (desktop) AND autoplays in view / on tap (mobile). */
 function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) {

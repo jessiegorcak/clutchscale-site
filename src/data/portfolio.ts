@@ -48,6 +48,27 @@ const preview = (id: string) => ({
 
 const ALL_PORTFOLIO_DEMOS: PortfolioDemo[] = [
   {
+    id: "cypress-residence",
+    name: "The Cypress Residence — Cinematic Property Walkthrough",
+    industry: "Luxury Real Estate · West Vancouver",
+    url: "https://signature-3d-web-production.up.railway.app/cinematic/property-walkthrough",
+    thumbnail: "/work/portfolio/cypress-residence-20261229.webp",
+    thumbnailAlt: "The Cypress Residence cinematic property walkthrough showing an aerial view of a modern cedar and glass home among evergreens",
+    preview: preview("cypress-residence-20261229"),
+    summary:
+      "A luxury real estate listing that opens with an aerial drone approach through the front pivot door into the foyer. Explore each room with drag-to-look views, navigate the walk-in floor plan, step out to the backyard pool terrace and request a private showing.",
+    tags: ["Aerial Drone Fly-In", "Room-by-Room Walkthrough", "Interactive Floor Plan", "Private Showing Requests"],
+    sector: "Real Estate",
+    categories: ["Scroll Cinematics", "Booking & Backend"],
+    flagship: true,
+    badge: "FEATURED CINEMATIC WALKTHROUGH",
+    specs: [
+      ["Arrival", "Aerial drone fly-in through the front door"],
+      ["Explore", "Interactive rooms and walk-in floor plan"],
+      ["Contact", "Private showing requests"],
+    ],
+  },
+  {
     id: "pacific-peak",
     name: "Pacific Peak — Photoreal Flagship & Scroll Cutaway",
     industry: "HVAC & Plumbing · Metro Vancouver",
@@ -101,11 +122,11 @@ const ALL_PORTFOLIO_DEMOS: PortfolioDemo[] = [
     name: "Forge Athletic Club — Private Performance Studio",
     industry: "Fitness Studio · Coaching",
     url: "https://forge-athletic-web-production.up.railway.app",
-    thumbnail: "/work/portfolio/forge-athletic.webp",
-    thumbnailAlt: "Forge Athletic Club hero with an athlete set for a deadlift in a dark, brass-lit gym",
-    preview: preview("forge-athletic"),
+    thumbnail: "/work/portfolio/forge-athletic-20261229.webp",
+    thumbnailAlt: "Forge Athletic Club homepage — Engineered for Forge, with an athlete lifting a barbell in a bright, sunlit studio",
+    preview: preview("forge-athletic-20261229"),
     summary:
-      "A black-and-brass fitness studio site with a cinematic deadlift that plays as you scroll, a bronze anatomy model where clicking a muscle opens its program, a pan-around facility tour with clickable equipment, live class booking, a TDEE and macro calculator, coach profiles and membership checkout.",
+      "A bright, sunlit fitness studio site with a cinematic deadlift that plays as you scroll, a bronze anatomy model where clicking a muscle opens its program, a pan-around facility tour with clickable equipment, live class booking, a TDEE and macro calculator, coach profiles and membership checkout.",
     tags: ["Cinematic Scroll Hero", "Clickable Anatomy Model", "Facility Tour", "Class Booking & Macros"],
     sector: "Fitness",
     categories: ["Scroll Cinematics", "Booking & Backend"],
@@ -257,6 +278,7 @@ const ALL_PORTFOLIO_DEMOS: PortfolioDemo[] = [
 export const RETIRED_PORTFOLIO_IDS: readonly string[] = [
   "atelier-veron-showroom",
   "aurelia-tower",
+  "pacific-peak",
 ];
 
 export const PORTFOLIO_DEMOS: PortfolioDemo[] = ALL_PORTFOLIO_DEMOS.filter(

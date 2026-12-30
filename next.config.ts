@@ -8,21 +8,22 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   async redirects() {
-    return [
-      "showroom",
-      "tower",
-    ].flatMap((slug) => [
-      {
-        source: "/cinematic/" + slug,
-        destination: "/cinematic-hub",
-        permanent: false,
-      },
-      {
-        source: "/cinematic-hub/" + slug,
-        destination: "/cinematic-hub",
-        permanent: false,
-      },
+    const cypress =
+      "https://signature-3d-web-production.up.railway.app/cinematic/property-walkthrough";
+    const toCypress = (source: string) => ({ source, destination: cypress, permanent: false });
+    const hvac = ["pacific-peak", "hvac", "hvac-demo"].flatMap((slug) => [
+      toCypress("/cinematic/" + slug),
+      toCypress("/cinematic/" + slug + "/:path*"),
+      toCypress("/demo/" + slug),
+      toCypress("/demo/" + slug + "/:path*"),
+      toCypress("/cinematic-hub/" + slug),
+      toCypress("/portfolio/" + slug),
     ]);
+    const retired = ["showroom", "tower"].flatMap((slug) => [
+      { source: "/cinematic/" + slug, destination: "/cinematic-hub", permanent: false },
+      { source: "/cinematic-hub/" + slug, destination: "/cinematic-hub", permanent: false },
+    ]);
+    return [...hvac, ...retired];
   },
   async headers() {
     return [
