@@ -1,3 +1,4 @@
+import { CinematicPolishLayer } from "@/components/CinematicPolishLayer";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${instrumentSerif.variable} ${jetbrainsMono.variable} ${plusJakarta.variable} ${spaceGrotesk.variable}`}>
       <body className="min-h-screen bg-ink font-sans text-porcelainText antialiased">
+        <CinematicPolishLayer />
         <Navbar />
         <main>{children}</main>
         <Footer />
