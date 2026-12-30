@@ -19,11 +19,15 @@ const nextConfig: NextConfig = {
       toCypress("/cinematic-hub/" + slug),
       toCypress("/portfolio/" + slug),
     ]);
-    const retired = ["showroom", "tower"].flatMap((slug) => [
+    const retired = ["showroom"].flatMap((slug) => [
       { source: "/cinematic/" + slug, destination: "/cinematic-hub", permanent: false },
       { source: "/cinematic-hub/" + slug, destination: "/cinematic-hub", permanent: false },
     ]);
-    return [...hvac, ...retired];
+    // Old links to a removed demo go to the Cinematic Hub.
+    const removed = ["/cinematic/tower", "/cinematic-hub/tower"].map(
+      (source) => ({ source, destination: "/cinematic-hub", permanent: false }),
+    );
+    return [...hvac, ...retired, ...removed];
   },
   async headers() {
     return [

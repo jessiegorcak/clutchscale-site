@@ -216,20 +216,6 @@ const ALL_PORTFOLIO_DEMOS: PortfolioDemo[] = [
     categories: ["Scroll Cinematics", "Booking & Backend"],
   },
   {
-    id: "aurelia-tower",
-    name: "Aurelia Tower — Supertall Residences",
-    industry: "Luxury Tower · Dubai",
-    url: "https://signature-3d-web-production.up.railway.app/cinematic/tower",
-    thumbnail: "/work/portfolio/aurelia-tower.webp",
-    thumbnailAlt: "Aurelia Tower rising through golden clouds above Dubai",
-    preview: preview("aurelia-tower"),
-    summary:
-      "A supertall residence site that glides through golden clouds toward the tower, slices open an architectural dollhouse cross-section, and lets buyers pick any floor to inspect its layout and book a private viewing.",
-    tags: ["Cloud Fly-In", "Dollhouse Cutaway", "Floor Selector", "Private Viewing Booking"],
-    sector: "Real Estate",
-    categories: ["Scroll Cinematics", "Booking & Backend"],
-  },
-  {
     id: "aether-rooftop-spa",
     name: "Aether Rooftop Bathhouse — Spa & Wellness",
     industry: "Spa & Wellness",
@@ -277,7 +263,6 @@ const ALL_PORTFOLIO_DEMOS: PortfolioDemo[] = [
 // Source data and preview assets remain available for restoration.
 export const RETIRED_PORTFOLIO_IDS: readonly string[] = [
   "atelier-veron-showroom",
-  "aurelia-tower",
   "pacific-peak",
 ];
 
