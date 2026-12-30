@@ -46,7 +46,7 @@ const preview = (id: string) => ({
   webm: `/work/portfolio/preview/${id}.webm`,
 });
 
-export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
+const ALL_PORTFOLIO_DEMOS: PortfolioDemo[] = [
   {
     id: "pacific-peak",
     name: "Pacific Peak — Photoreal Flagship & Scroll Cutaway",
@@ -251,3 +251,14 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     categories: ["Scroll Cinematics"],
   },
 ];
+
+// Retired from public listings. Remove an id here to restore the demo.
+// Source data and preview assets remain available for restoration.
+export const RETIRED_PORTFOLIO_IDS: readonly string[] = [
+  "atelier-veron-showroom",
+  "aurelia-tower",
+];
+
+export const PORTFOLIO_DEMOS: PortfolioDemo[] = ALL_PORTFOLIO_DEMOS.filter(
+  (demo) => !RETIRED_PORTFOLIO_IDS.includes(demo.id),
+);

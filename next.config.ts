@@ -7,6 +7,23 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   poweredByHeader: false,
+  async redirects() {
+    return [
+      "showroom",
+      "tower",
+    ].flatMap((slug) => [
+      {
+        source: "/cinematic/" + slug,
+        destination: "/cinematic-hub",
+        permanent: false,
+      },
+      {
+        source: "/cinematic-hub/" + slug,
+        destination: "/cinematic-hub",
+        permanent: false,
+      },
+    ]);
+  },
   async headers() {
     return [
       {
