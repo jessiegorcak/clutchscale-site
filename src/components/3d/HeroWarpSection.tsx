@@ -132,7 +132,9 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
   useEffect(() => {
     if (useLegacy || reducedMotion) return;
 
+    let rafId = 0;
     const updateScroll = () => {
+      rafId = 0;
       const outer = outerRef.current;
       if (!outer) return;
       const rect = outer.getBoundingClientRect();
@@ -145,12 +147,13 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
       const isDesktop = window.innerWidth >= 1024;
       if (contentRef.current) {
         if (isDesktop) {
-          const t = Math.max(0, Math.min(1, (raw - 0.16) / 0.56));
-          const ease = t * t * (3 - 2 * t);
-          const scale = 1 + ease * 0.075;
+          const t = Math.max(0, Math.min(1, (raw - 0.14) / 0.58));
+          const ease = t * t * t * (t * (t * 6 - 15) + 10);
+          const scale = 1 + ease * 0.085;
+          const liftY = -ease * 16;
           const opacity = 1 - ease;
-          const blur = ease * 3.5;
-          contentRef.current.style.transform = `scale(${scale.toFixed(4)})`;
+          const blur = ease * 3.2;
+          contentRef.current.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
           contentRef.current.style.opacity = opacity.toFixed(3);
           contentRef.current.style.filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : "none";
           contentRef.current.style.pointerEvents = opacity < 0.25 ? "none" : "auto";
@@ -168,12 +171,17 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
       }
     };
 
+    const scheduleScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
+    };
+
     updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
+    window.addEventListener("scroll", scheduleScroll, { passive: true });
+    window.addEventListener("resize", scheduleScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleScroll);
+      window.removeEventListener("resize", scheduleScroll);
     };
   }, [useLegacy, reducedMotion]);
 

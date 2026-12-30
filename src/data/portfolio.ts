@@ -231,8 +231,8 @@ const ALL_PORTFOLIO_DEMOS: PortfolioDemo[] = [
     thumbnailAlt: "Aegis Shell X1 matte alpine hardshell jacket in a clean white cyclorama technical studio",
     preview: preview("aegis-shell-x1"),
     summary:
-      "A product launch page with a scroll-scrubbed orbit of an alpine hardshell, an interactive four-layer exploded membrane breakdown with material telemetry, and a real-time WebGL particle accent.",
-    tags: ["Scroll Product Orbit", "4-Layer Exploded View", "WebGL Particle Accent", "Batch Pre-Order"],
+      "A product launch page with a scroll-scrubbed orbit of an alpine hardshell, an interactive four-layer exploded membrane breakdown with material telemetry, and a real-time ClutchMotion particle accent.",
+    tags: ["Scroll Product Orbit", "4-Layer Exploded View", "ClutchMotion Particle Accent", "Batch Pre-Order"],
     sector: "3D Commerce",
     categories: ["3D Commerce", "Scroll Cinematics"],
   },

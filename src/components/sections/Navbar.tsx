@@ -35,7 +35,7 @@ export function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className="whitespace-nowrap text-sm font-medium text-lilacMist transition-colors hover:text-porcelainText"
+              className="relative whitespace-nowrap py-1 text-sm font-medium text-lilacMist transition-colors duration-200 hover:text-porcelainText after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-clutch-heat after:transition-transform after:duration-300 hover:after:scale-x-100"
             >
               {l.label}
             </Link>
@@ -86,6 +86,7 @@ export function Navbar() {
           </div>
         </div>
       )}
+          <div className="scroll-progress-bar" aria-hidden="true" />
     </header>
   );
 }

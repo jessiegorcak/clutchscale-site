@@ -552,7 +552,7 @@ export default function HomePage() {
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <h4 className="font-display text-lg font-bold text-inkText">{t.name}</h4>
-                      <span className="rounded-full border border-heatMagentaDark/25 bg-heatMagenta/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-heatMagentaDark">
+                      <span className="rounded-full border border-[#8F1146]/25 bg-[#8F1146]/[0.08] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-heatMagentaDark">
                         {t.scope}
                       </span>
                     </div>

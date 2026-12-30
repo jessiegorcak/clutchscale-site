@@ -8,6 +8,7 @@
   --heat-violet: #7B5CFF;
   --ink-bg: #0A060E;
   --porcelain-bg: #FAF7F4;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -21,6 +22,20 @@ body {
   color: #FAF7F5;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
@@ -62,25 +77,45 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px rgba(255, 46, 136, 0.24));
+  filter: drop-shadow(0 0 28px rgba(255, 46, 136, 0.28));
 }
 
-/* Primary molten gradient CTA with chrome specular highlight */
+/* Primary molten gradient CTA with chrome specular highlight & sheen sweep */
 .btn-clutch-heat {
+  position: relative;
+  overflow: hidden;
   background-image: linear-gradient(110deg, #FF5A1F 0%, #FF2E88 52%, #7B5CFF 100%);
   color: #FFFFFF;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
     0 10px 32px rgba(255, 46, 136, 0.30);
-  transition: transform 200ms ease, filter 200ms ease, box-shadow 200ms ease;
+  transition: transform 240ms var(--ease-cinematic), filter 240ms var(--ease-cinematic), box-shadow 260ms var(--ease-cinematic);
+}
+
+.btn-clutch-heat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 26%, rgba(255, 255, 255, 0.26) 50%, transparent 74%);
+  transform: translateX(-130%);
+  transition: transform 650ms var(--ease-cinematic);
+  pointer-events: none;
 }
 
 .btn-clutch-heat:hover {
   filter: brightness(1.08);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 14px 40px rgba(255, 46, 136, 0.42);
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 16px 44px rgba(255, 46, 136, 0.44);
+}
+
+.btn-clutch-heat:hover::after {
+  transform: translateX(130%);
+}
+
+.btn-clutch-heat:active {
+  transform: translateY(0) scale(0.985);
 }
 
 /* Frosted chrome button on dark bands */
@@ -89,13 +124,19 @@ body {
   background: rgba(255, 255, 255, 0.06);
   color: #FAF7F5;
   backdrop-filter: blur(12px);
-  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+  transition: transform 220ms var(--ease-cinematic), border-color 220ms ease, background-color 220ms ease, color 220ms ease, box-shadow 240ms ease;
 }
 
 .btn-chrome-dark:hover {
-  border-color: rgba(255, 95, 162, 0.55);
-  background: rgba(255, 255, 255, 0.11);
+  transform: translateY(-1.5px);
+  border-color: rgba(255, 95, 162, 0.58);
+  background: rgba(255, 255, 255, 0.12);
   color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(255, 46, 136, 0.16);
+}
+
+.btn-chrome-dark:active {
+  transform: translateY(0) scale(0.985);
 }
 
 /* Crisp ink-outlined button on light bands */
@@ -103,13 +144,43 @@ body {
   border: 1px solid rgba(18, 11, 24, 0.16);
   background: #FFFFFF;
   color: #120B18;
-  transition: border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  transition: transform 220ms var(--ease-cinematic), border-color 220ms ease, color 220ms ease, box-shadow 240ms ease;
 }
 
 .btn-chrome-light:hover {
-  border-color: rgba(200, 34, 102, 0.55);
-  color: #C82266;
-  box-shadow: 0 6px 20px rgba(18, 11, 24, 0.06);
+  transform: translateY(-1.5px);
+  border-color: rgba(200, 34, 102, 0.58);
+  color: #B41A5B;
+  box-shadow: 0 10px 24px rgba(18, 11, 24, 0.08);
+}
+
+.btn-chrome-light:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Zero-JS CSS scroll-driven Clutch Heat progress hairline */
+.scroll-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  background-image: linear-gradient(90deg, #FF5A1F 0%, #FF2E88 52%, #7B5CFF 100%);
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes clutch-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .scroll-progress-bar {
+    animation: clutch-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
 }
 
 /* Subtle 35mm editorial film grain overlay (zero layout cost) */
@@ -143,5 +214,17 @@ html[data-look="legacy"] .text-chrome {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .scroll-progress-bar {
+    animation: none !important;
+    display: none;
+  }
+  .btn-clutch-heat::after {
+    display: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -129,7 +129,7 @@ function PreviewMedia({ demo, sizes }: { demo: PortfolioDemo; sizes?: string }) 
         <button
           type="button"
           onClick={toggleTouchPreview}
-          aria-label={active ? `Pause preview for ${demo.name}` : `Play preview for ${demo.name}`}
+          aria-label={active && ready ? `Live Preview for ${demo.name} — tap to pause` : `Tap Preview for ${demo.name}`}
           className="absolute bottom-2.5 right-2.5 z-10 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/25 bg-ink/80 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-md active:scale-95"
         >
           <span className={`h-2 w-2 rounded-full ${active && ready ? "bg-heatOrange animate-pulse" : "bg-white/60"}`} />
@@ -182,7 +182,7 @@ function Tags({ tags }: { tags: string[] }) {
 
 function FlagshipCard({ demo, contactHref }: { demo: PortfolioDemo; contactHref?: string }) {
   return (
-    <article className="group overflow-hidden rounded-3xl border border-[#E4DCEB] bg-white shadow-[0_24px_70px_rgba(18,11,24,0.08)] transition-all duration-300 hover:border-heatMagenta/45 hover:shadow-[0_28px_80px_rgba(255,46,136,0.12)]">
+    <article className="group overflow-hidden rounded-3xl border border-[#E4DCEB] bg-white shadow-[0_24px_70px_rgba(18,11,24,0.08)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-heatMagenta/45 hover:shadow-[0_32px_86px_rgba(255,46,136,0.14)]">
       <div className="grid lg:grid-cols-12">
         <div className="relative lg:col-span-7">
           <PreviewMedia demo={demo} sizes="(min-width: 1024px) 58vw, 100vw" />
