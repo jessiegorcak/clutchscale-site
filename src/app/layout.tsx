@@ -14,18 +14,17 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://clutchscale.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ClutchScale — 3D Web Engineering & AI Automation Agency",
+    default: "ClutchScale — We Come In Clutch. 3D Web & AI Studio",
     template: "%s | ClutchScale",
   },
   description:
-    "Engineered to lock in scale. Flagship 3D websites, full-stack web apps, autonomous AI voice agents, and HighLevel CRM systems for North American businesses.",
+    "We come in clutch. We get it all done. Cinema-grade 3D flagship websites, custom apps, 24/7 AI voice agents, and automated revenue pipelines for North American brands.",
   keywords: [
     "3D web design agency",
     "AI automation agency",
     "AI voice agents",
-    "HighLevel CRM systems",
-    "Next.js web apps",
     "ClutchScale",
+    "HighLevel CRM systems",
     "Vancouver web agency",
   ],
   authors: [{ name: "ClutchScale (1532516 B.C. LTD.)" }],
@@ -34,23 +33,23 @@ export const metadata: Metadata = {
     locale: "en_CA",
     url: SITE_URL,
     siteName: "ClutchScale",
-    title: "ClutchScale — Engineered to lock in scale.",
+    title: "ClutchScale — We come in clutch.",
     description:
-      "Flagship 3D websites, full-stack web apps, AI voice agents, and HighLevel CRM revenue systems built for North American companies.",
+      "Cinema-grade 3D flagship websites, custom apps, 24/7 AI voice agents, and automated revenue pipelines built under one roof.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ClutchScale — Engineered to lock in scale.",
+        alt: "ClutchScale — We come in clutch.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ClutchScale — Engineered to lock in scale.",
+    title: "ClutchScale — We come in clutch.",
     description:
-      "3D flagship websites, full-stack apps, AI voice agents, and HighLevel CRM systems.",
+      "3D flagship websites, custom apps, 24/7 AI voice agents, and automated revenue pipelines.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -64,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050708",
+  themeColor: "#0A060E",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,7 +71,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${instrumentSerif.variable} ${jetbrainsMono.variable} ${plusJakarta.variable} ${spaceGrotesk.variable}`}>
-      <body className="min-h-screen bg-obsidian font-sans text-chalk antialiased">
+      <body className="min-h-screen bg-ink font-sans text-porcelainText antialiased">
         <Navbar />
         <main>{children}</main>
         <Footer />

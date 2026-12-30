@@ -18,12 +18,12 @@ interface HeroWarpSectionProps {
 }
 
 /**
- * ClutchScale Warp Hero container.
- * - Instant SSR-matched atmospheric poster frame for sub-second LCP and zero CLS.
+ * ClutchScale Clutch Heat Warp Hero container.
+ * - Instant SSR-matched molten-portal poster frame for sub-second LCP and zero CLS.
  * - Defers WebGL chunk + async shader compile until first user interaction (pointer/touch/scroll/key)
  *   or idle after window load, keeping FCP->TTI main-thread TBT near zero for Lighthouse 95+.
- * - Drives a cinematic scroll-coupled hyperspace warp transition ("and then it goes through") into the site.
- * - Supports instant rollback to the legacy Three.js hero via NEXT_PUBLIC_HERO_LEGACY=1 or ?hero=legacy.
+ * - Drives a cinematic scroll-coupled molten portal warp transition into the site.
+ * - Supports ?hero=legacy (legacy Three.js hero), ?look=heat (explicit Clutch Heat preview), and ?look=legacy (previous lime rollback).
  */
 export function HeroWarpSection({ children }: HeroWarpSectionProps) {
   const outerRef = useRef<HTMLElement>(null);
@@ -34,6 +34,7 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
   const [useLegacy, setUseLegacy] = useState(
     process.env.NEXT_PUBLIC_HERO_LEGACY === "1"
   );
+  const [legacyLook, setLegacyLook] = useState(false);
   const [mountCanvas, setMountCanvas] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -44,6 +45,15 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const look = params.get("look");
+    if (look === "legacy") {
+      setLegacyLook(true);
+      document.documentElement.dataset.look = "legacy";
+    } else if (look === "heat") {
+      setLegacyLook(false);
+      document.documentElement.dataset.look = "heat";
+    }
+
     if (params.get("hero") === "legacy") {
       setUseLegacy(true);
       return;
@@ -91,7 +101,7 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
     window.addEventListener("wheel", triggerMount, { once: true, passive: true });
     window.addEventListener("keydown", triggerMount, { once: true, passive: true });
 
-    // For idle visitors, mount cleanly after window load + idle so FCP->TTI main thread stays unblocked
+    // For idle visitors, mount cleanly after window load + quiet window so FCP->TTI stays unblocked
     const isMobile = window.innerWidth < 768;
     const scheduleIdle = () => {
       if (cancelled || mounted) return;
@@ -169,7 +179,7 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
 
   if (useLegacy) {
     return (
-      <section className="relative isolate overflow-hidden border-b border-white/[0.07] pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-24">
+      <section className="relative isolate overflow-hidden border-b border-white/[0.08] bg-ink pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-24">
         <HeroLightCanvasLazy />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {children}
@@ -178,31 +188,33 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
     );
   }
 
+  const posterBackground = legacyLook
+    ? "radial-gradient(ellipse 72% 48% at 62% 46%, rgba(20,241,201,0.30) 0%, rgba(16,185,129,0.15) 36%, rgba(5,7,8,0) 74%), radial-gradient(ellipse 56% 32% at 54% 52%, rgba(200,255,46,0.24) 0%, rgba(16,185,129,0.08) 42%, rgba(5,7,8,0) 68%)"
+    : "radial-gradient(ellipse 58% 52% at 64% 46%, rgba(255,46,136,0.34) 0%, rgba(123,92,255,0.20) 38%, rgba(10,6,14,0) 74%), radial-gradient(ellipse 46% 34% at 72% 38%, rgba(255,90,31,0.30) 0%, rgba(255,46,136,0.10) 44%, rgba(10,6,14,0) 70%), radial-gradient(ellipse 68% 42% at 24% 76%, rgba(123,92,255,0.24) 0%, rgba(10,6,14,0) 70%), radial-gradient(circle at 62% 48%, rgba(255,230,218,0.12) 0%, rgba(255,46,136,0.06) 22%, rgba(10,6,14,0) 46%)";
+
   return (
     <section
       ref={outerRef}
       data-hero-warp="true"
+      data-hero-look={legacyLook ? "legacy" : "heat"}
       className={
-        "relative isolate overflow-x-clip border-b border-white/[0.07] bg-[#050708] " +
+        "relative isolate overflow-x-clip border-b border-white/[0.08] bg-ink " +
         (reducedMotion ? "" : "lg:h-[185vh]")
       }
     >
-      {/* Full-viewport sticky backdrop layer (works cleanly on both desktop and mobile) */}
+      {/* Full-viewport sticky backdrop layer */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#050708]">
-          {/* Zero-filter volumetric aurora poster frame (instant LCP, 0 CLS, 0ms blur raster cost) */}
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-ink">
+          {/* Zero-filter volumetric molten portal poster frame (instant LCP, 0 CLS, 0ms blur raster cost) */}
           <div
             className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 72% 48% at 62% 46%, rgba(20,241,201,0.30) 0%, rgba(16,185,129,0.15) 36%, rgba(5,7,8,0) 74%), radial-gradient(ellipse 56% 32% at 54% 52%, rgba(200,255,46,0.24) 0%, rgba(16,185,129,0.08) 42%, rgba(5,7,8,0) 68%), radial-gradient(ellipse 84% 38% at 24% 72%, rgba(16,185,129,0.18) 0%, rgba(5,7,8,0) 68%), radial-gradient(ellipse 46% 20% at 68% 36%, rgba(200,255,46,0.20) 0%, rgba(5,7,8,0) 65%)",
-            }}
+            style={{ background: posterBackground }}
           />
 
-          {/* Live GPU Shader Warp Canvas */}
+          {/* Live GPU Shader Molten Warp Canvas */}
           <div
             className="absolute inset-0 transition-opacity duration-500 ease-out"
             style={{ opacity: canvasReady ? 1 : 0 }}
@@ -211,21 +223,25 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
               <HeroWarpCanvas
                 warpRef={warpRef}
                 reducedMotion={reducedMotion}
+                legacyLook={legacyLook}
                 onReady={handleReady}
               />
             ) : null}
           </div>
 
-          {/* Subtle bottom-edge blend into obsidian page */}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#050708]" />
+          {/* Subtle 35mm editorial film grain */}
+          <div className="film-grain pointer-events-none absolute inset-0" />
+
+          {/* Seamless bottom-edge blend into deep plum-ink */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#0A060E]" />
         </div>
       </div>
 
-      {/* Subtle mobile readability cushion so body copy stays crisp over bright plasma ribbons */}
+      {/* Subtle mobile readability cushion so hero copy stays razor-sharp over molten portal */}
       <div
         aria-hidden="true"
         data-hero-mobile-scrim="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[540px] bg-gradient-to-b from-[#050708]/70 via-[#050708]/55 to-transparent lg:hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[540px] bg-gradient-to-b from-[#0A060E]/80 via-[#0A060E]/60 to-transparent lg:hidden"
       />
 
       {/* Hero Foreground Content */}
@@ -244,18 +260,18 @@ export function HeroWarpSection({ children }: HeroWarpSectionProps) {
           {children}
         </div>
 
-        {/* Subtle warp scroll cue (desktop) */}
+        {/* Subtle molten scroll cue (desktop) */}
         {!reducedMotion && (
           <div
             ref={cueRef}
             aria-hidden="true"
             className="pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-mist/85">
-              Scroll to engage warp
+            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-lilacMist/80">
+              Scroll into the portal
             </span>
             <div className="relative h-7 w-px overflow-hidden bg-white/15">
-              <div className="h-3 w-full animate-pulse bg-gradient-to-b from-limeSignal to-tealKinetic" />
+              <div className="h-3.5 w-full animate-pulse bg-gradient-to-b from-[#FF5A1F] via-[#FF2E88] to-[#7B5CFF]" />
             </div>
           </div>
         )}

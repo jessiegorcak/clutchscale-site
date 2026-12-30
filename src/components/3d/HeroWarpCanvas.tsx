@@ -14,6 +14,7 @@ import {
 export interface HeroWarpCanvasProps {
   warpRef: React.MutableRefObject<number>;
   reducedMotion: boolean;
+  legacyLook?: boolean;
   onReady?: () => void;
 }
 
@@ -40,7 +41,7 @@ function createProgramAsync(
   return { program, vs, fs };
 }
 
-export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanvasProps) {
+export function HeroWarpCanvas({ warpRef, reducedMotion, legacyLook = false, onReady }: HeroWarpCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -237,6 +238,7 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
         uWarpFlow: gl.getUniformLocation(nebulaProg, "uWarpFlow"),
         uIntro: gl.getUniformLocation(nebulaProg, "uIntro"),
         uIsMobile: gl.getUniformLocation(nebulaProg, "uIsMobile"),
+        uLegacy: gl.getUniformLocation(nebulaProg, "uLegacy"),
       };
 
       const uPart = {
@@ -250,6 +252,7 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
         uWarpFlow: gl.getUniformLocation(particleProg, "uWarpFlow"),
         uIntro: gl.getUniformLocation(particleProg, "uIntro"),
         uDpr: gl.getUniformLocation(particleProg, "uDpr"),
+        uLegacy: gl.getUniformLocation(particleProg, "uLegacy"),
       };
 
       const uStrk = {
@@ -262,6 +265,7 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
         uWarp: gl.getUniformLocation(streakProg, "uWarp"),
         uWarpFlow: gl.getUniformLocation(streakProg, "uWarpFlow"),
         uIntro: gl.getUniformLocation(streakProg, "uIntro"),
+        uLegacy: gl.getUniformLocation(streakProg, "uLegacy"),
       };
 
       const uPost = {
@@ -272,6 +276,7 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
         uWarp: gl.getUniformLocation(postProg, "uWarp"),
         uMouseVel: gl.getUniformLocation(postProg, "uMouseVel"),
         uIsMobile: gl.getUniformLocation(postProg, "uIsMobile"),
+        uLegacy: gl.getUniformLocation(postProg, "uLegacy"),
       };
 
       const startTime = performance.now();
@@ -316,7 +321,9 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
         gl.uniform1f(uNeb.uWarp, smoothWarp);
         gl.uniform1f(uNeb.uWarpFlow, warpFlow);
         gl.uniform1f(uNeb.uIntro, intro);
+        const legacyVal = legacyLook ? 1.0 : 0.0;
         gl.uniform1f(uNeb.uIsMobile, isMobile ? 1.0 : 0.0);
+        gl.uniform1f(uNeb.uLegacy, legacyVal);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
 
         // === PASS 2A: ADDITIVE 3D STREAMING PARTICLES ===
@@ -346,6 +353,7 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
         gl.uniform1f(uPart.uWarpFlow, warpFlow);
         gl.uniform1f(uPart.uIntro, intro);
         gl.uniform1f(uPart.uDpr, dpr * fboScale);
+        gl.uniform1f(uPart.uLegacy, legacyVal);
         gl.drawArrays(gl.POINTS, 0, particleCount);
 
         if (uPart.aSeed >= 0) gl.disableVertexAttribArray(uPart.aSeed);
@@ -375,6 +383,7 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
         gl.uniform1f(uStrk.uWarp, smoothWarp);
         gl.uniform1f(uStrk.uWarpFlow, warpFlow);
         gl.uniform1f(uStrk.uIntro, intro);
+        gl.uniform1f(uStrk.uLegacy, legacyVal);
         gl.drawArrays(gl.TRIANGLES, 0, streakCount * 6);
 
         if (uStrk.aSeed >= 0) gl.disableVertexAttribArray(uStrk.aSeed);
@@ -399,6 +408,7 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
         gl.uniform1f(uPost.uWarp, smoothWarp);
         gl.uniform2f(uPost.uMouseVel, pointer.vx * 0.25, pointer.vy * 0.25);
         gl.uniform1f(uPost.uIsMobile, isMobile ? 1.0 : 0.0);
+        gl.uniform1f(uPost.uLegacy, legacyVal);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
 
         if (!firstFrameFired) {
@@ -461,7 +471,7 @@ export function HeroWarpCanvas({ warpRef, reducedMotion, onReady }: HeroWarpCanv
       gl.deleteProgram(streakProg);
       gl.deleteProgram(postProg);
     };
-  }, [reducedMotion, warpRef, onReady]);
+  }, [reducedMotion, legacyLook, warpRef, onReady]);
 
   return (
     <canvas

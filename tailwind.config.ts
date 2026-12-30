@@ -9,6 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Clutch Heat signature palette
+        ink: "#0A060E",
+        inkBand: "#100916",
+        inkCard: "#140D1C",
+        porcelain: "#FAF7F4",
+        pearl: "#F2EEF6",
+        heatOrange: "#FF5A1F",
+        heatOrangeLight: "#FF7A45",
+        heatOrangeDark: "#C93B08",
+        heatMagenta: "#FF2E88",
+        heatMagentaLight: "#FF5FA2",
+        heatMagentaDark: "#C82266",
+        heatViolet: "#7B5CFF",
+        heatVioletLight: "#A78BFA",
+        porcelainText: "#FAF7F5",
+        lilacMist: "#C4B8CC",
+        plumMuted: "#8E8099",
+        inkText: "#120B18",
+        inkBody: "#4A3F55",
+        inkSubtle: "#685C75",
+
+        // Retained for ?hero=legacy and ?look=legacy rollback compatibility
         obsidian: "#050708",
         carbon: "#0B1012",
         graphite: "#162024",

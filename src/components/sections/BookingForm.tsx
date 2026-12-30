@@ -74,25 +74,25 @@ export function BookingForm() {
     return (
       <div
         data-testid="lead-confirmation"
-        className="rounded-2xl border border-limeSignal/40 bg-[#0B1012] p-8 shadow-[0_0_50px_rgba(200,255,46,0.08)]"
+        className="rounded-2xl border border-heatMagenta/45 bg-inkCard p-8 shadow-[0_0_60px_rgba(255,46,136,0.14)]"
       >
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-limeSignal/15 text-limeSignal">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-heatMagenta/15 text-heatOrangeLight">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="mt-5 font-display text-2xl font-bold text-chalk">
+        <h3 className="mt-5 font-display text-2xl font-bold text-porcelainText">
           Project brief locked in.
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-mist">
-          Your inquiry has been stored in our engineering pipeline. The ClutchScale AI team will review your scope and follow up within one business day with a tailored technical roadmap.
+        <p className="mt-2 text-sm leading-relaxed text-lilacMist">
+          Your inquiry is straight in our studio pipeline. We&apos;ll review your scope and reply within one business day with a concrete technical plan and fixed milestone quote.
         </p>
-        <div className="mt-6 grid gap-3 rounded-xl border border-white/10 bg-[#050708] p-4 font-mono text-xs sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 rounded-xl border border-white/10 bg-ink p-4 font-mono text-xs sm:grid-cols-2">
           <div>
-            <span className="text-steel">REFERENCE ID</span>
-            <div className="mt-1 text-limeSignal" data-testid="lead-ref-id">{confirmation.id}</div>
+            <span className="text-plumMuted">REFERENCE ID</span>
+            <div className="mt-1 text-heatOrangeLight" data-testid="lead-ref-id">{confirmation.id}</div>
           </div>
           <div>
-            <span className="text-steel">SCOPE SELECTED</span>
-            <div className="mt-1 text-chalk">{service} ({budget})</div>
+            <span className="text-plumMuted">SCOPE SELECTED</span>
+            <div className="mt-1 text-porcelainText">{service} ({budget})</div>
           </div>
         </div>
         <button
@@ -106,7 +106,7 @@ export function BookingForm() {
             setMessage("");
             setSmsConsent(false);
           }}
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold text-chalk transition hover:border-limeSignal/60 hover:text-limeSignal"
+          className="btn-chrome-dark mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
         >
           Submit another inquiry
         </button>
@@ -117,11 +117,11 @@ export function BookingForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-[#1E2C32] bg-[#0B1012]/90 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:p-8"
+      className="rounded-2xl border border-white/[0.12] bg-inkCard/95 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="block font-mono text-[11px] uppercase tracking-wider text-mist">
+          <label htmlFor="fullName" className="block font-mono text-[11px] uppercase tracking-wider text-lilacMist">
             Full Name *
           </label>
           <input
@@ -132,12 +132,12 @@ export function BookingForm() {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Alex Rivera"
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#050708] px-3.5 py-2.5 text-sm text-chalk placeholder:text-steel focus:border-limeSignal/70 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-ink px-3.5 py-2.5 text-sm text-porcelainText placeholder:text-plumMuted focus:border-heatMagenta focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block font-mono text-[11px] uppercase tracking-wider text-mist">
+          <label htmlFor="email" className="block font-mono text-[11px] uppercase tracking-wider text-lilacMist">
             Work Email *
           </label>
           <input
@@ -148,12 +148,12 @@ export function BookingForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="alex@company.com"
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#050708] px-3.5 py-2.5 text-sm text-chalk placeholder:text-steel focus:border-limeSignal/70 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-ink px-3.5 py-2.5 text-sm text-porcelainText placeholder:text-plumMuted focus:border-heatMagenta focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="company" className="block font-mono text-[11px] uppercase tracking-wider text-mist">
+          <label htmlFor="company" className="block font-mono text-[11px] uppercase tracking-wider text-lilacMist">
             Company / Brand
           </label>
           <input
@@ -163,12 +163,12 @@ export function BookingForm() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Northstar Logistics"
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#050708] px-3.5 py-2.5 text-sm text-chalk placeholder:text-steel focus:border-limeSignal/70 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-ink px-3.5 py-2.5 text-sm text-porcelainText placeholder:text-plumMuted focus:border-heatMagenta focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="phone" className="block font-mono text-[11px] uppercase tracking-wider text-mist">
+          <label htmlFor="phone" className="block font-mono text-[11px] uppercase tracking-wider text-lilacMist">
             Phone (Optional)
           </label>
           <input
@@ -178,12 +178,12 @@ export function BookingForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+1 (604) 555-0192"
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#050708] px-3.5 py-2.5 text-sm text-chalk placeholder:text-steel focus:border-limeSignal/70 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-ink px-3.5 py-2.5 text-sm text-porcelainText placeholder:text-plumMuted focus:border-heatMagenta focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="service" className="block font-mono text-[11px] uppercase tracking-wider text-mist">
+          <label htmlFor="service" className="block font-mono text-[11px] uppercase tracking-wider text-lilacMist">
             Primary Focus *
           </label>
           <select
@@ -191,7 +191,7 @@ export function BookingForm() {
             name="service"
             value={service}
             onChange={(e) => setService(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#050708] px-3.5 py-2.5 text-sm text-chalk focus:border-limeSignal/70 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-ink px-3.5 py-2.5 text-sm text-porcelainText focus:border-heatMagenta focus:outline-none"
           >
             {SERVICES.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -200,7 +200,7 @@ export function BookingForm() {
         </div>
 
         <div>
-          <label htmlFor="budget" className="block font-mono text-[11px] uppercase tracking-wider text-mist">
+          <label htmlFor="budget" className="block font-mono text-[11px] uppercase tracking-wider text-lilacMist">
             Estimated Investment *
           </label>
           <select
@@ -208,7 +208,7 @@ export function BookingForm() {
             name="budget"
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#050708] px-3.5 py-2.5 text-sm text-chalk focus:border-limeSignal/70 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-ink px-3.5 py-2.5 text-sm text-porcelainText focus:border-heatMagenta focus:outline-none"
           >
             {BUDGETS.map((b) => (
               <option key={b} value={b}>{b}</option>
@@ -218,7 +218,7 @@ export function BookingForm() {
       </div>
 
       <div className="mt-4">
-        <label htmlFor="message" className="block font-mono text-[11px] uppercase tracking-wider text-mist">
+        <label htmlFor="message" className="block font-mono text-[11px] uppercase tracking-wider text-lilacMist">
           Project Goals &amp; Timeline *
         </label>
         <textarea
@@ -229,28 +229,28 @@ export function BookingForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us what you want to launch, automate, or replace—and your target timeline."
-          className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#050708] px-3.5 py-2.5 text-sm text-chalk placeholder:text-steel focus:border-limeSignal/70 focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-white/15 bg-ink px-3.5 py-2.5 text-sm text-porcelainText placeholder:text-plumMuted focus:border-heatMagenta focus:outline-none"
         />
       </div>
 
       {/* Twilio A2P 10DLC / Toll-Free compliant optional SMS opt-in */}
-      <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#050708]/80 p-3.5">
-        <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-mist">
+      <div className="mt-4 rounded-xl border border-white/[0.08] bg-ink/85 p-3.5">
+        <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-lilacMist">
           <input
             id="smsConsent"
             name="smsConsent"
             type="checkbox"
             checked={smsConsent}
             onChange={(e) => setSmsConsent(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-[#0B1012] accent-[#C8FF2E]"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-inkCard accent-[#FF2E88]"
           />
           <span>
-            <strong className="text-chalk">Optional SMS Updates:</strong> I agree to receive SMS project updates, discovery call confirmations, and appointment reminders from ClutchScale (a trade name of 1532516 B.C. LTD.). Consent is not a condition of purchase. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. View our{" "}
-            <Link href="/privacy#sms-consent" className="text-limeSignal underline underline-offset-2">
+            <strong className="text-porcelainText">Optional SMS Updates:</strong> I agree to receive SMS project updates, discovery call confirmations, and appointment reminders from ClutchScale (a trade name of 1532516 B.C. LTD.). Consent is not a condition of purchase. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. View our{" "}
+            <Link href="/privacy#sms-consent" className="text-heatOrangeLight underline underline-offset-2">
               Privacy Policy
             </Link>{" "}
             and{" "}
-            <Link href="/terms" className="text-limeSignal underline underline-offset-2">
+            <Link href="/terms" className="text-heatOrangeLight underline underline-offset-2">
               Terms
             </Link>.
           </span>
@@ -264,14 +264,14 @@ export function BookingForm() {
       )}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex items-center gap-2 text-xs text-steel">
-          <ShieldCheck className="h-4 w-4 text-tealKinetic" />
+        <div className="inline-flex items-center gap-2 text-xs text-plumMuted">
+          <ShieldCheck className="h-4 w-4 text-heatVioletLight" />
           Direct to architecture team · Zero third-party resale
         </div>
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-limeSignal px-6 py-3 text-sm font-semibold text-[#050708] transition hover:brightness-110 disabled:opacity-60"
+          className="btn-clutch-heat inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold disabled:opacity-60"
         >
           {submitting ? (
             <>

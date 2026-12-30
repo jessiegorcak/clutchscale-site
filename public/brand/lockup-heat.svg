@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 128" width="540" height="128" fill="none">
+  <defs>
+    <linearGradient id="ch-grad" x1="16" y1="22" x2="112" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="52%" stop-color="#FF2E88"/>
+      <stop offset="100%" stop-color="#7B5CFF"/>
+    </linearGradient>
+    <linearGradient id="ch-chrome" x1="48" y1="48" x2="108" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#FFD4E5"/>
+      <stop offset="100%" stop-color="#C8B6FF"/>
+    </linearGradient>
+    <linearGradient id="ch-word" x1="330" y1="30" x2="520" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A45"/>
+      <stop offset="52%" stop-color="#FF3D96"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="#140D1C" stroke="url(#ch-grad)" stroke-opacity="0.55" stroke-width="2.5" />
+    <path d="M88 30H54C36.327 30 22 44.327 22 62V66C22 83.673 36.327 98 54 98H74L84 84H54C44.059 84 36 75.941 36 66V62C36 52.059 44.059 44 54 44H80L88 30Z" fill="url(#ch-grad)"/>
+    <path d="M52 54H88C97.941 54 106 62.059 106 72V74C106 87.255 95.255 98 82 98H78L86 84C89.314 84 92 81.314 92 78V74C92 70.686 89.314 68 86 68H58L52 54Z" fill="url(#ch-chrome)"/>
+    <circle cx="64" cy="64" r="6.5" fill="#FF5A1F"/>
+  </g>
+  <text x="148" y="83" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-2.2" fill="#FAF7F5">Clutch<tspan fill="url(#ch-word)">Scale</tspan></text>
+</svg>

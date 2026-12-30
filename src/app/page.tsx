@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { HeroWarpSection } from "@/components/3d/HeroWarpSection";
 import { LiveWorkflowPanel } from "@/components/sections/LiveWorkflowPanel";
+
 const PortfolioGallery = dynamic(
   () => import("@/components/sections/PortfolioGallery").then((m) => m.PortfolioGallery),
   { ssr: true }
@@ -34,61 +35,81 @@ const BookingForm = dynamic(
 const SERVICES = [
   {
     icon: Box,
-    tag: "01 / WEBGL + THREE.JS",
+    tag: "01 / CLUTCHMOTION 3D",
     title: "3D Flagship Websites",
-    desc: "Cinema-grade interactive 3D landing pages and brand flagships engineered to command instant authority and convert cold traffic—with adaptive mobile tiers and sub-second LCP.",
-    bullets: ["Custom GLSL shaders & 3D scenes", "Adaptive mobile & reduced-motion fallbacks", "Conversion-first copy & UX architecture"],
+    desc: "Cinema-grade interactive 3D landing pages and brand flagships engineered to stop the scroll and convert cold traffic—with adaptive mobile tiers and instant load speed.",
+    bullets: [
+      "Proprietary ClutchMotion 3D & scroll choreography",
+      "Adaptive mobile & reduced-motion support",
+      "Conversion-first copy & editorial UX",
+    ],
   },
   {
     icon: Database,
-    tag: "02 / FULL-STACK ENGINEERING",
+    tag: "02 / CLUTCHCORE APPS",
     title: "Web Apps & Backends",
-    desc: "Production Next.js applications with PostgreSQL or Convex backends, role-based portals, real-time dashboards, billing, and custom API integrations built to scale cleanly.",
-    bullets: ["Next.js + Postgres / Convex", "Client portals & internal ops dashboards", "Zero-downtime CI/CD & observability"],
+    desc: "Production web applications, client portals, real-time dashboards, billing, and custom API integrations built to scale without bottlenecks.",
+    bullets: [
+      "Custom full-stack portals & ops dashboards",
+      "Secure auth, payments & real-time data",
+      "Zero-downtime releases & live telemetry",
+    ],
   },
   {
     icon: Workflow,
-    tag: "03 / AUTONOMOUS OPS",
+    tag: "03 / CLUTCHFLOW OPS",
     title: "AI Automation",
-    desc: "Multi-step agentic workflows that eliminate manual handoffs across lead intake, quoting, onboarding, billing, and reporting so your team focuses on closing.",
-    bullets: ["Event-driven webhooks & agent chains", "Instant lead enrichment & routing", "Audit trails & error-proof retries"],
+    desc: "Autonomous workflows that eliminate manual bottlenecks across lead intake, quoting, onboarding, billing, and reporting so your team stays locked on closing.",
+    bullets: [
+      "Event-driven AI agent pipelines",
+      "Instant lead enrichment & smart routing",
+      "Full audit trails & automatic retries",
+    ],
   },
   {
     icon: PhoneCall,
-    tag: "04 / REALTIME VOICE",
+    tag: "04 / CLUTCHVOICE AI",
     title: "AI Voice Agents",
-    desc: "24/7 natural-voice inbound and outbound AI agents over Twilio that answer in under 2 seconds, qualify prospects, handle objections, and book directly onto your calendar.",
-    bullets: ["Sub-300ms conversational latency", "Missed-call recovery & speed-to-lead", "Full call recordings & CRM transcripts"],
+    desc: "24/7 natural-voice inbound and outbound AI agents that pick up in under 2 seconds, qualify prospects, handle objections, and book straight onto your calendar.",
+    bullets: [
+      "Sub-300ms conversational pacing",
+      "Missed-call recovery & speed-to-lead",
+      "Full call recordings & CRM transcripts",
+    ],
   },
   {
     icon: Layers,
-    tag: "05 / REVENUE CRM",
+    tag: "05 / CLUTCHCRM REVENUE",
     title: "HighLevel CRM Systems",
-    desc: "End-to-end HighLevel architecture—custom pipelines, A2P-compliant SMS/email follow-up, reputation engines, and multi-channel attribution wired directly to your site.",
-    bullets: ["Custom GHL snapshots & pipelines", "Compliant SMS + email nurture sequences", "Live ROI & attribution dashboards"],
+    desc: "End-to-end CRM architecture—custom pipelines, compliant SMS/email follow-up, reputation engines, and multi-channel attribution wired straight to your site.",
+    bullets: [
+      "Custom pipelines & automated nurture",
+      "Compliant SMS + email follow-up",
+      "Live ROI & attribution dashboards",
+    ],
   },
 ];
 
 const STEPS = [
   {
     num: "01",
-    title: "Architecture & 3D Direction",
-    desc: "We map your revenue bottlenecks, design the visual and 3D direction, and lock in a clear technical blueprint before a single line of code is shipped.",
+    title: "Direction & Blueprint",
+    desc: "We pinpoint your revenue bottlenecks, lock in a signature visual direction, and map the complete technical blueprint before a single build sprint starts.",
   },
   {
     num: "02",
-    title: "Full-Stack & 3D Engineering",
-    desc: "We build your 3D flagship frontend, backend database, and custom app flows on modern Next.js infrastructure with staged previews every week.",
+    title: "3D & Full-Stack Build",
+    desc: "We ship your flagship 3D site, custom backend, and interactive flows with live preview links every week so you see momentum in real time.",
   },
   {
     num: "03",
-    title: "Voice, AI & HighLevel Wiring",
-    desc: "We connect Twilio AI voice agents, HighLevel CRM pipelines, and autonomous handoffs so every web lead and phone call routes cleanly with zero drop-off.",
+    title: "Voice, AI & CRM Wiring",
+    desc: "We connect ClutchVoice AI, ClutchFlow automations, and your CRM pipelines so every visitor and phone call converts with zero drop-off.",
   },
   {
     num: "04",
-    title: "Launch, Telemetry & Scale",
-    desc: "We run real-device QA, Lighthouse optimization, and live stress tests—then hand over full ownership with 30-day hypercare and optional ongoing scale support.",
+    title: "Launch & Scale",
+    desc: "We run real-device QA, speed tuning, and live stress tests—then hand over 100% ownership with 30-day hypercare and optional ongoing scale support.",
   },
 ];
 
@@ -101,10 +122,10 @@ const PACKAGES = [
     desc: "For companies ready to replace a forgettable template with a category-defining 3D flagship website.",
     featured: false,
     features: [
-      "Custom interactive 3D WebGL hero & motion system",
+      "Custom interactive ClutchMotion 3D hero & motion system",
       "Conversion-engineered copy, layout & mobile optimization",
-      "Postgres lead capture + SEO, sitemap & OG brand assets",
-      "Reduced-motion fallback & 90+ performance tuning",
+      "Lead capture database + SEO, sitemap & brand assets",
+      "Reduced-motion support & 95+ speed tuning",
       "30-day post-launch hypercare",
     ],
   },
@@ -119,7 +140,7 @@ const PACKAGES = [
       "Everything in Flagship 3D Web",
       "Full HighLevel CRM pipeline, attribution & nurture setup",
       "Autonomous AI lead routing & instant follow-up workflows",
-      "A2P-compliant SMS/email sequences & missed-call text-back",
+      "Compliant SMS/email sequences & missed-call text-back",
       "Live KPI dashboard + team handoff training",
     ],
   },
@@ -133,7 +154,7 @@ const PACKAGES = [
     features: [
       "Everything in Growth Engine",
       "Custom full-stack web app, client portal, or ops dashboard",
-      "24/7 Twilio AI Voice Agent (inbound + speed-to-lead)",
+      "24/7 ClutchVoice AI Agent (inbound + speed-to-lead)",
       "Multi-agent backend automation & custom API integrations",
       "Priority SLA, full repo ownership & architecture handover",
     ],
@@ -145,7 +166,7 @@ const ADDONS = [
     group: "Websites & Apps",
     items: [
       { name: "3D Brand Flagship", price: "CAD $4,500", usd: "USD $3,140", detail: "Multi-page, scroll-choreographed 3D site with CMS and custom motion." },
-      { name: "Web App & Backend", price: "CAD $7,500", usd: "USD $5,230", detail: "Next.js + Postgres/Convex, auth, client portal or ops dashboard, billing, APIs." },
+      { name: "Web App & Backend", price: "CAD $7,500", usd: "USD $5,230", detail: "Full-stack ClutchCore app, auth, client portal or ops dashboard, billing, APIs." },
     ],
   },
   {
@@ -275,90 +296,98 @@ const HANDLED_PLANS = [
 export default function HomePage() {
   return (
     <div className="relative">
-      {/* HERO SECTION */}
+      {/* HERO SECTION — DEEP PLUM-INK + MOLTEN HEAT-SHIMMER PORTAL */}
       <HeroWarpSection>
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            {/* Left Copy */}
-            <div className="min-w-0 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-limeSignal/30 bg-[#0B1012]/85 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-limeSignal backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-limeSignal shadow-[0_0_10px_#C8FF2E]" />
-                North American 3D Web + AI Studio
-              </div>
-
-              <h1 className="mt-6 font-display text-[2.2rem] font-bold leading-[1.06] tracking-tight text-chalk sm:text-6xl lg:text-[4.15rem]">
-                Engineered to lock in{" "}
-                <span className="font-serif font-normal italic text-limeSignal">scale.</span>
-              </h1>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-mist sm:text-lg">
-                We build cinema-grade 3D websites, full-stack web apps, autonomous AI voice agents, and HighLevel CRM engines—wired together so your brand commands the market and the handoffs run themselves.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-limeSignal px-6 py-3.5 text-sm font-semibold text-[#050708] shadow-[0_0_32px_rgba(200,255,46,0.28)] transition hover:brightness-110"
-                >
-                  Start a Project
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="#work"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B1012]/80 px-6 py-3.5 text-sm font-semibold text-chalk backdrop-blur-md transition hover:border-limeSignal/50 hover:text-limeSignal"
-                >
-                  Explore Live Work
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-steel">
-                <span className="text-mist">3D WebGL</span>
-                <span>·</span>
-                <span className="text-mist">Full-Stack Apps</span>
-                <span>·</span>
-                <span className="text-mist">AI Voice Agents</span>
-                <span>·</span>
-                <span className="text-mist">HighLevel CRM</span>
-              </div>
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left Copy */}
+          <div className="min-w-0 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-inkCard/80 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-porcelainText backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-heatOrange shadow-[0_0_10px_#FF5A1F]" />
+              ClutchScale Studio · North America
             </div>
 
-            {/* Right Live Workflow-Node Panel */}
-            <div className="min-w-0 lg:col-span-6">
-              <LiveWorkflowPanel />
+            <h1 className="mt-6 font-display text-[2.65rem] font-bold leading-[1.01] tracking-[-0.03em] text-porcelainText sm:text-6xl lg:text-[4.6rem]">
+              We come in{" "}
+              <span className="text-chrome font-serif font-normal italic">clutch.</span>
+            </h1>
+
+            <p className="mt-4 font-display text-lg font-semibold tracking-tight text-porcelainText/95 sm:text-xl">
+              Sites that stop the scroll. AI that closes the deal. We get it all done.
+            </p>
+
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-lilacMist sm:text-[1.05rem]">
+              Cinema-grade 3D flagship websites, custom apps, 24/7 AI voice agents, and automated revenue pipelines—built under one roof so your brand shows up like a category leader and never lets a lead slip.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="#contact"
+                className="btn-clutch-heat inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide"
+              >
+                Start Your Build
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="#work"
+                className="btn-chrome-dark inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold"
+              >
+                See Live Work
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] text-plumMuted">
+              <span className="text-lilacMist">ClutchMotion 3D</span>
+              <span>·</span>
+              <span className="text-lilacMist">ClutchCore Apps</span>
+              <span>·</span>
+              <span className="text-lilacMist">ClutchVoice AI</span>
+              <span>·</span>
+              <span className="text-lilacMist">ClutchCRM</span>
             </div>
           </div>
+
+          {/* Right Live Workflow-Node Panel */}
+          <div className="min-w-0 lg:col-span-6">
+            <LiveWorkflowPanel />
+          </div>
+        </div>
       </HeroWarpSection>
 
-      {/* METRICS / AUTHORITY STRIP */}
-      <section className="border-b border-white/[0.07] bg-[#070A0C]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4 lg:px-8">
+      {/* METRICS / AUTHORITY STRIP — DEEP INK */}
+      <section className="border-b border-white/[0.08] bg-inkBand">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-9 sm:px-6 md:grid-cols-4 lg:px-8">
           {[
-            { val: "< 300ms", label: "AI Voice Response Target" },
-            { val: "60 FPS", label: "Adaptive 3D WebGL Engine" },
+            { val: "< 300ms", label: "ClutchVoice AI Response Target" },
+            { val: "60 FPS", label: "Adaptive ClutchMotion 3D" },
             { val: "24 / 7", label: "Autonomous Lead & CRM Sync" },
             { val: "100%", label: "Client Code & Data Ownership" },
           ].map((m) => (
-            <div key={m.label} className="border-l border-limeSignal/30 pl-4">
-              <div className="font-display text-2xl font-bold text-chalk sm:text-3xl">{m.val}</div>
-              <div className="mt-1 font-mono text-[11px] text-mist">{m.label}</div>
+            <div key={m.label} className="relative pl-4">
+              <span
+                aria-hidden="true"
+                className="bg-clutch-heat absolute inset-y-0 left-0 w-[2px] rounded-full"
+              />
+              <div className="text-chrome font-display text-2xl font-bold sm:text-3xl">{m.val}</div>
+              <div className="mt-1 font-mono text-[11px] text-lilacMist">{m.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* SERVICES SECTION */}
-      <section id="services" className="scroll-mt-20 py-20 sm:py-28">
+      {/* 01 / SERVICES SECTION — CLEAN WARM WHITE (PORCELAIN) */}
+      <section id="services" className="scroll-mt-20 bg-porcelain py-20 text-inkText sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+            <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-heatMagentaDark">
               01 / Capabilities
             </div>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
-              Built to outperform{" "}
-              <span className="font-serif font-normal italic text-limeSignal">enterprise firms.</span>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-inkText sm:text-5xl">
+              Built to outshine{" "}
+              <span className="text-clutch-heat-light font-serif font-normal italic">billion-dollar brands.</span>
             </h2>
-            <p className="mt-4 text-base text-mist">
-              Every discipline under one roof—so your 3D website, backend application, AI voice agent, and HighLevel CRM operate as a single revenue machine.
+            <p className="mt-4 text-base leading-relaxed text-inkBody">
+              Every discipline under one roof—so your 3D flagship, custom app, AI voice agent, and revenue CRM hit as one unstoppable system.
             </p>
           </div>
 
@@ -369,29 +398,29 @@ export default function HomePage() {
                 <div
                   key={svc.title}
                   className={
-                    "group relative flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-limeSignal/45 hover:shadow-[0_18px_50px_rgba(200,255,46,0.08)] " +
+                    "group relative flex flex-col justify-between rounded-2xl border border-[#E6DFEB] bg-white p-6 shadow-[0_10px_34px_rgba(18,11,24,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-heatMagenta/45 hover:shadow-[0_22px_54px_rgba(255,46,136,0.10)] " +
                     (idx === 0 ? "lg:col-span-2" : "")
                   }
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10.5px] uppercase tracking-wider text-tealKinetic">
+                      <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-heatOrangeDark">
                         {svc.tag}
                       </span>
-                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#050708] text-limeSignal transition group-hover:border-limeSignal/50">
+                      <div className="bg-clutch-heat inline-flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-[0_6px_18px_rgba(255,46,136,0.28)]">
                         <Icon className="h-5 w-5" />
                       </div>
                     </div>
-                    <h3 className="mt-5 font-display text-xl font-bold text-chalk sm:text-2xl">
+                    <h3 className="mt-5 font-display text-xl font-bold text-inkText sm:text-2xl">
                       {svc.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-mist">{svc.desc}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-inkBody">{svc.desc}</p>
                   </div>
 
-                  <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-4">
+                  <ul className="mt-6 space-y-2 border-t border-[#EFE9F3] pt-4">
                     {svc.bullets.map((b) => (
-                      <li key={b} className="flex items-center gap-2 text-xs text-chalk/90">
-                        <Check className="h-3.5 w-3.5 shrink-0 text-limeSignal" />
+                      <li key={b} className="flex items-center gap-2 text-xs font-medium text-inkText">
+                        <Check className="h-3.5 w-3.5 shrink-0 text-heatMagentaDark" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -403,32 +432,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* HOW IT WORKS SECTION */}
+      {/* 02 / HOW IT WORKS SECTION — DEEP PLUM-INK */}
       <section
         id="how-it-works"
-        className="scroll-mt-20 border-y border-white/[0.07] bg-[#070A0C] py-20 sm:py-28"
+        className="scroll-mt-20 border-y border-white/[0.08] bg-[#0D0814] py-20 text-porcelainText sm:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-heatOrangeLight">
                 02 / How It Works
               </div>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
-                The handoffs run{" "}
-                <span className="font-serif font-normal italic text-limeSignal">themselves.</span>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-porcelainText sm:text-5xl">
+                You bring the vision. We{" "}
+                <span className="text-chrome font-serif font-normal italic">get it all done.</span>
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-mist">
-                Most agencies hand you a pretty static site and wish you luck. ClutchScale engineers the entire conversion loop—from first 3D scroll to AI voice qualification to booked calendar event inside HighLevel.
+              <p className="mt-4 text-base leading-relaxed text-lilacMist">
+                Most agencies hand you a pretty static site and disappear. ClutchScale builds the entire revenue engine—from first 3D scroll to instant AI voice qualification to a booked deal on your calendar.
               </p>
 
-              <div className="mt-8 rounded-2xl border border-limeSignal/20 bg-[#0B1012] p-5">
-                <div className="flex items-center gap-2 font-mono text-xs text-limeSignal">
+              <div className="mt-8 rounded-2xl border border-heatMagenta/30 bg-inkCard p-5 shadow-[0_14px_40px_rgba(255,46,136,0.10)]">
+                <div className="flex items-center gap-2 font-mono text-xs text-heatOrangeLight">
                   <Zap className="h-4 w-4" />
                   ZERO-DROP PIPELINE GUARANTEE
                 </div>
-                <p className="mt-2 text-sm text-mist">
-                  Every lead submission, inbound call, and SMS reply is logged to your database and CRM with live latency monitoring and fallback routing.
+                <p className="mt-2 text-sm text-lilacMist">
+                  Every lead submission, inbound call, and SMS reply is logged to your database and CRM with live latency monitoring and automatic fallback routing.
                 </p>
               </div>
             </div>
@@ -437,11 +466,11 @@ export default function HomePage() {
               {STEPS.map((step) => (
                 <div
                   key={step.num}
-                  className="rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6"
+                  className="rounded-2xl border border-white/[0.10] bg-inkCard p-6 transition hover:border-heatMagenta/45"
                 >
-                  <div className="font-mono text-xs font-medium text-limeSignal">STEP {step.num}</div>
-                  <h3 className="mt-3 font-display text-lg font-bold text-chalk">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-mist">{step.desc}</p>
+                  <div className="font-mono text-xs font-semibold text-heatMagentaLight">STEP {step.num}</div>
+                  <h3 className="mt-3 font-display text-lg font-bold text-porcelainText">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-lilacMist">{step.desc}</p>
                 </div>
               ))}
             </div>
@@ -449,22 +478,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WORK / PORTFOLIO SECTION */}
-      <section id="work" className="scroll-mt-20 py-20 sm:py-28">
+      {/* 03 / WORK / PORTFOLIO SECTION — CLEAN WARM WHITE (PORCELAIN) */}
+      <section id="work" className="scroll-mt-20 bg-porcelain py-20 text-inkText sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+              <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-heatMagentaDark">
                 03 / Featured Work
               </div>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-inkText sm:text-5xl">
                 Proof in{" "}
-                <span className="font-serif font-normal italic text-limeSignal">production.</span>
+                <span className="text-clutch-heat-light font-serif font-normal italic">production.</span>
               </h2>
             </div>
             <Link
               href="#contact"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-limeSignal hover:underline"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-heatMagentaDark hover:underline"
             >
               Request a private walkthrough <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -474,41 +503,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PACKAGES SECTION */}
+      {/* 04 / PACKAGES SECTION — SOFT CHROME PEARL WITH DRAMATIC INK FEATURED CARDS */}
       <section
         id="packages"
-        className="scroll-mt-20 border-y border-white/[0.07] bg-[#070A0C] py-20 sm:py-28"
+        className="scroll-mt-20 border-y border-[#E6DFEB] bg-pearl py-20 text-inkText sm:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+            <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-heatMagentaDark">
               04 / Packages
             </div>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
-              Transparent tiers,{" "}
-              <span className="font-serif font-normal italic text-limeSignal">built to scale.</span>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-inkText sm:text-5xl">
+              Clear tiers,{" "}
+              <span className="text-clutch-heat-light font-serif font-normal italic">zero agency fluff.</span>
             </h2>
-            <p className="mt-4 text-base text-mist">
-              Every project is scoped cleanly with milestone pricing, full source-code ownership, and zero agency bloat.
+            <p className="mt-4 text-base text-inkBody">
+              Every project is scoped cleanly with milestone pricing, 100% source-code ownership, and zero bloat.
             </p>
           </div>
 
           {/* Simple websites */}
-          <div id="simple-websites" className="mt-12 scroll-mt-24 rounded-3xl border border-limeSignal/25 bg-gradient-to-b from-[#101A17] to-[#0B1012] p-6 sm:p-8 lg:p-10">
+          <div id="simple-websites" className="mt-12 scroll-mt-24 rounded-3xl border border-[#E2D9EA] bg-white p-6 shadow-[0_16px_50px_rgba(18,11,24,0.05)] sm:p-8 lg:p-10">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
-                <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">Simple Websites · CAD $500 – $2,000</div>
-                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-chalk sm:text-4xl">
+                <div className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-heatOrangeDark">
+                  Simple Websites · CAD $500 – $2,000
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-inkText sm:text-4xl">
                   Need a simple website?{" "}
-                  <span className="font-serif font-normal italic text-limeSignal">We&apos;ve got you.</span>
+                  <span className="text-clutch-heat-light font-serif font-normal italic">We&apos;ve got you.</span>
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-mist">
+                <p className="mt-4 text-base leading-relaxed text-inkBody">
                   Not every business needs 3D. If you just want a clean, professional website that brings in calls, our simple builds run from CAD $500 to $2,000 depending on how many pages and features you need. Fixed prices, no surprises.
                 </p>
               </div>
               <Link
                 href="#contact"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-limeSignal px-6 py-3 text-sm font-semibold text-[#050708] transition hover:brightness-110"
+                className="btn-clutch-heat inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
               >
                 Get a Simple Site Quote
                 <ArrowRight className="h-4 w-4" />
@@ -517,44 +548,48 @@ export default function HomePage() {
 
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {SIMPLE_SITES.map((t) => (
-                <div key={t.name} className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6">
+                <div key={t.name} className="flex flex-col justify-between rounded-2xl border border-[#E6DFEB] bg-porcelain p-6">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <h4 className="font-display text-lg font-bold text-chalk">{t.name}</h4>
-                      <span className="rounded-full border border-limeSignal/30 px-2.5 py-0.5 font-mono text-[10px] uppercase text-limeSignal">{t.scope}</span>
+                      <h4 className="font-display text-lg font-bold text-inkText">{t.name}</h4>
+                      <span className="rounded-full border border-heatMagentaDark/25 bg-heatMagenta/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-heatMagentaDark">
+                        {t.scope}
+                      </span>
                     </div>
                     <div className="mt-4 flex items-baseline gap-2">
-                      <span className="font-mono text-xs text-mist">From</span>
-                      <span className="font-display text-3xl font-bold text-chalk">{t.price}</span>
+                      <span className="font-mono text-xs text-inkSubtle">From</span>
+                      <span className="font-display text-3xl font-bold text-inkText">{t.price}</span>
                     </div>
-                    <div className="mt-1 font-mono text-[11px] text-mist">≈ {t.usd} · {t.cadence}</div>
-                    <p className="mt-3 text-sm leading-relaxed text-mist">{t.desc}</p>
-                    <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4">
+                    <div className="mt-1 font-mono text-[11px] text-inkSubtle">≈ {t.usd} · {t.cadence}</div>
+                    <p className="mt-3 text-sm leading-relaxed text-inkBody">{t.desc}</p>
+                    <ul className="mt-5 space-y-2.5 border-t border-[#E6DFEB] pt-4">
                       {t.features.map((ft) => (
-                        <li key={ft} className="flex items-start gap-2.5 text-sm text-chalk/90">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
+                        <li key={ft} className="flex items-start gap-2.5 text-sm text-inkText">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-heatMagentaDark" />
                           <span>{ft}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <Link href="#contact" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-chalk transition hover:border-limeSignal/60 hover:text-limeSignal">
+                  <Link href="#contact" className="btn-chrome-light mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold">
                     Start My Simple Site
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-sm text-mist">
-              Pair any simple site with a <a href="#handled-for-you" className="text-limeSignal underline underline-offset-2">Handled For You care plan</a> from CAD $49/mo, and we&apos;ll look after everything behind the scenes.
+            <p className="mt-5 text-sm text-inkBody">
+              Pair any simple site with a <a href="#handled-for-you" className="font-semibold text-heatMagentaDark underline underline-offset-2">Handled For You care plan</a> from CAD $49/mo, and we&apos;ll look after everything behind the scenes.
             </p>
           </div>
 
           {/* Premium 3D & full-stack tiers */}
           <div className="mt-16 max-w-2xl">
-            <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">Premium 3D &amp; Full-Stack Builds</div>
-            <h3 className="mt-3 font-display text-2xl font-bold text-chalk sm:text-3xl">
-              Flagship builds, <span className="font-serif font-normal italic text-limeSignal">now more accessible.</span>
+            <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-heatOrangeDark">
+              Premium 3D &amp; Full-Stack Builds
+            </div>
+            <h3 className="mt-3 font-display text-2xl font-bold text-inkText sm:text-3xl">
+              Flagship builds, <span className="text-clutch-heat-light font-serif font-normal italic">now more accessible.</span>
             </h3>
           </div>
 
@@ -565,31 +600,41 @@ export default function HomePage() {
                 className={
                   "relative flex flex-col justify-between rounded-2xl border p-7 transition " +
                   (pkg.featured
-                    ? "border-limeSignal/70 bg-gradient-to-b from-[#101A17] to-[#0B1012] shadow-[0_0_60px_rgba(200,255,46,0.10)]"
-                    : "border-white/[0.08] bg-[#0B1012]")
+                    ? "border-heatMagenta/60 bg-ink text-porcelainText shadow-[0_24px_70px_rgba(255,46,136,0.22)]"
+                    : "border-[#E6DFEB] bg-white text-inkText shadow-[0_10px_30px_rgba(18,11,24,0.04)]")
                 }
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display text-xl font-bold text-chalk">{pkg.name}</h3>
+                    <h3 className={"font-display text-xl font-bold " + (pkg.featured ? "text-porcelainText" : "text-inkText")}>
+                      {pkg.name}
+                    </h3>
                     {pkg.featured && (
-                      <span className="rounded-full bg-limeSignal px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#050708]">
+                      <span className="bg-clutch-heat rounded-full px-3 py-0.5 font-mono text-[10px] font-semibold uppercase text-white">
                         Most Popular
                       </span>
                     )}
                   </div>
                   <div className="mt-5 flex items-baseline gap-2">
-                    <span className="font-mono text-xs text-mist">Starting at</span>
-                    <span className="font-display text-4xl font-bold text-chalk">{pkg.price}</span>
+                    <span className={"font-mono text-xs " + (pkg.featured ? "text-lilacMist" : "text-inkSubtle")}>Starting at</span>
+                    <span className={"font-display text-4xl font-bold " + (pkg.featured ? "text-chrome" : "text-inkText")}>
+                      {pkg.price}
+                    </span>
                   </div>
-                  <div className="mt-1 font-mono text-[11px] text-mist">≈ {pkg.usd}</div>
-                  <div className="mt-1 font-mono text-[11px] text-tealKinetic">{pkg.cadence}</div>
-                  <p className="mt-4 text-sm leading-relaxed text-mist">{pkg.desc}</p>
+                  <div className={"mt-1 font-mono text-[11px] " + (pkg.featured ? "text-lilacMist" : "text-inkSubtle")}>
+                    ≈ {pkg.usd}
+                  </div>
+                  <div className={"mt-1 font-mono text-[11px] font-semibold " + (pkg.featured ? "text-heatOrangeLight" : "text-heatMagentaDark")}>
+                    {pkg.cadence}
+                  </div>
+                  <p className={"mt-4 text-sm leading-relaxed " + (pkg.featured ? "text-lilacMist" : "text-inkBody")}>
+                    {pkg.desc}
+                  </p>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
+                  <ul className={"mt-6 space-y-2.5 border-t pt-5 " + (pkg.featured ? "border-white/10" : "border-[#EFE9F3]")}>
                     {pkg.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-sm text-chalk/90">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
+                      <li key={f} className={"flex items-start gap-2.5 text-sm " + (pkg.featured ? "text-porcelainText/95" : "text-inkText")}>
+                        <Check className={"mt-0.5 h-4 w-4 shrink-0 " + (pkg.featured ? "text-heatOrangeLight" : "text-heatMagentaDark")} />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -600,9 +645,7 @@ export default function HomePage() {
                   href="#contact"
                   className={
                     "mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition " +
-                    (pkg.featured
-                      ? "bg-limeSignal text-[#050708] hover:brightness-110"
-                      : "border border-white/15 bg-white/[0.03] text-chalk hover:border-limeSignal/60 hover:text-limeSignal")
+                    (pkg.featured ? "btn-clutch-heat" : "btn-chrome-light")
                   }
                 >
                   Scope This Build
@@ -612,28 +655,28 @@ export default function HomePage() {
             ))}
           </div>
 
-          <p className="mt-6 text-center font-mono text-[11px] text-mist">
+          <p className="mt-6 text-center font-mono text-[11px] text-inkSubtle">
             Prices in Canadian dollars (CAD) with approximate US dollar (USD) equivalents. Final scope confirmed in writing before kickoff.
           </p>
 
           {/* Additional offers */}
           <div className="mt-16">
-            <h3 className="font-display text-2xl font-bold text-chalk sm:text-3xl">
-              AI, automation &amp; CRM, <span className="font-serif font-normal italic text-limeSignal">priced to compete.</span>
+            <h3 className="font-display text-2xl font-bold text-inkText sm:text-3xl">
+              AI, automation &amp; CRM, <span className="text-clutch-heat-light font-serif font-normal italic">priced to compete.</span>
             </h3>
             <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {ADDONS.map((col) => (
-                <div key={col.group} className="rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6">
-                  <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">{col.group}</div>
+                <div key={col.group} className="rounded-2xl border border-[#E6DFEB] bg-white p-6 shadow-[0_8px_28px_rgba(18,11,24,0.04)]">
+                  <div className="font-mono text-xs font-semibold uppercase tracking-widest text-heatMagentaDark">{col.group}</div>
                   <ul className="mt-5 space-y-5">
                     {col.items.map((it) => (
-                      <li key={it.name} className="border-t border-white/[0.08] pt-4 first:border-t-0 first:pt-0">
-                        <div className="text-sm font-semibold text-chalk">{it.name}</div>
+                      <li key={it.name} className="border-t border-[#EFE9F3] pt-4 first:border-t-0 first:pt-0">
+                        <div className="text-sm font-semibold text-inkText">{it.name}</div>
                         <div className="mt-1 flex flex-wrap items-baseline gap-2">
-                          <span className="font-display text-xl font-bold text-chalk">{it.price}</span>
-                          <span className="font-mono text-[11px] text-mist">≈ {it.usd}</span>
+                          <span className="font-display text-xl font-bold text-inkText">{it.price}</span>
+                          <span className="font-mono text-[11px] text-inkSubtle">≈ {it.usd}</span>
                         </div>
-                        <p className="mt-1.5 text-xs leading-relaxed text-mist">{it.detail}</p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-inkBody">{it.detail}</p>
                       </li>
                     ))}
                   </ul>
@@ -645,12 +688,14 @@ export default function HomePage() {
           {/* Handled for you care plans */}
           <div id="handled-for-you" className="mt-16 scroll-mt-24">
             <div className="max-w-2xl">
-              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">Handled For You · From CAD $49/mo</div>
-              <h3 className="mt-3 font-display text-2xl font-bold text-chalk sm:text-3xl">
+              <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-heatOrangeDark">
+                Handled For You · From CAD $49/mo
+              </div>
+              <h3 className="mt-3 font-display text-2xl font-bold text-inkText sm:text-3xl">
                 You run your business,{" "}
-                <span className="font-serif font-normal italic text-limeSignal">we handle the tech.</span>
+                <span className="text-clutch-heat-light font-serif font-normal italic">we handle the tech.</span>
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-mist">
+              <p className="mt-4 text-base leading-relaxed text-inkBody">
                 Not comfortable with computers? You don&apos;t have to be. We take care of your hosting, updates, backups, security, email and domain, and we make changes for you whenever you need them. Just call or email us, and it&apos;s done. Month to month, cancel anytime, and no jargon.
               </p>
             </div>
@@ -661,37 +706,39 @@ export default function HomePage() {
                   className={
                     "flex flex-col justify-between rounded-2xl border p-6 " +
                     (pl.featured
-                      ? "border-limeSignal/70 bg-gradient-to-b from-[#101A17] to-[#0B1012] shadow-[0_0_60px_rgba(200,255,46,0.10)]"
-                      : "border-white/[0.08] bg-[#0B1012]")
+                      ? "border-heatMagenta/60 bg-ink text-porcelainText shadow-[0_22px_60px_rgba(255,46,136,0.18)]"
+                      : "border-[#E6DFEB] bg-white text-inkText shadow-[0_8px_28px_rgba(18,11,24,0.04)]")
                   }
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tealKinetic/15 text-tealKinetic">
+                        <div className={"inline-flex h-10 w-10 items-center justify-center rounded-xl " + (pl.featured ? "bg-heatMagenta/20 text-heatOrangeLight" : "bg-pearl text-heatMagentaDark")}>
                           <ShieldCheck className="h-5 w-5" />
                         </div>
-                        <div className="font-display text-base font-bold text-chalk">{pl.name}</div>
+                        <div className={"font-display text-base font-bold " + (pl.featured ? "text-porcelainText" : "text-inkText")}>
+                          {pl.name}
+                        </div>
                       </div>
                       {pl.featured && (
-                        <span className="rounded-full bg-limeSignal px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#050708]">Popular</span>
+                        <span className="bg-clutch-heat rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-white">Popular</span>
                       )}
                     </div>
                     <div className="mt-4 flex flex-wrap items-baseline gap-2">
-                      <span className="font-display text-3xl font-bold text-chalk">{pl.price}</span>
-                      <span className="font-mono text-[11px] text-mist">≈ {pl.usd}</span>
+                      <span className={"font-display text-3xl font-bold " + (pl.featured ? "text-chrome" : "text-inkText")}>{pl.price}</span>
+                      <span className={"font-mono text-[11px] " + (pl.featured ? "text-lilacMist" : "text-inkSubtle")}>≈ {pl.usd}</span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-mist">{pl.desc}</p>
-                    <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4">
+                    <p className={"mt-2 text-sm leading-relaxed " + (pl.featured ? "text-lilacMist" : "text-inkBody")}>{pl.desc}</p>
+                    <ul className={"mt-5 space-y-2.5 border-t pt-4 " + (pl.featured ? "border-white/10" : "border-[#EFE9F3]")}>
                       {pl.features.map((ft) => (
-                        <li key={ft} className="flex items-start gap-2.5 text-sm text-chalk/90">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
+                        <li key={ft} className={"flex items-start gap-2.5 text-sm " + (pl.featured ? "text-porcelainText/95" : "text-inkText")}>
+                          <Check className={"mt-0.5 h-4 w-4 shrink-0 " + (pl.featured ? "text-heatOrangeLight" : "text-heatMagentaDark")} />
                           <span>{ft}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <Link href="#contact" className="mt-6 font-mono text-xs text-limeSignal hover:underline">
+                  <Link href="#contact" className={"mt-6 font-mono text-xs font-semibold hover:underline " + (pl.featured ? "text-heatOrangeLight" : "text-heatMagentaDark")}>
                     Let us handle it →
                   </Link>
                 </div>
@@ -701,23 +748,23 @@ export default function HomePage() {
 
           {/* Monthly plans */}
           <div className="mt-12">
-            <h3 className="font-display text-2xl font-bold text-chalk sm:text-3xl">
-              Growth care &amp; <span className="font-serif font-normal italic text-limeSignal">scale plans.</span>
+            <h3 className="font-display text-2xl font-bold text-inkText sm:text-3xl">
+              Growth care &amp; <span className="text-clutch-heat-light font-serif font-normal italic">scale plans.</span>
             </h3>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {PLANS.map((pl) => (
-                <div key={pl.name} className="rounded-2xl border border-white/[0.08] bg-[#0B1012] p-6">
+                <div key={pl.name} className="rounded-2xl border border-[#E6DFEB] bg-white p-6 shadow-[0_8px_28px_rgba(18,11,24,0.04)]">
                   <div className="flex items-center gap-3">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tealKinetic/15 text-tealKinetic">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-pearl text-heatMagentaDark">
                       <Bot className="h-5 w-5" />
                     </div>
-                    <div className="font-display text-base font-bold text-chalk">{pl.name}</div>
+                    <div className="font-display text-base font-bold text-inkText">{pl.name}</div>
                   </div>
                   <div className="mt-4 flex flex-wrap items-baseline gap-2">
-                    <span className="font-display text-2xl font-bold text-chalk">{pl.price}</span>
-                    <span className="font-mono text-[11px] text-mist">≈ {pl.usd}</span>
+                    <span className="font-display text-2xl font-bold text-inkText">{pl.price}</span>
+                    <span className="font-mono text-[11px] text-inkSubtle">≈ {pl.usd}</span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-mist">{pl.detail}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-inkBody">{pl.detail}</p>
                 </div>
               ))}
             </div>
@@ -725,21 +772,21 @@ export default function HomePage() {
 
           {/* Bundles */}
           <div className="mt-12">
-            <h3 className="font-display text-2xl font-bold text-chalk sm:text-3xl">
-              Bundles that <span className="font-serif font-normal italic text-limeSignal">save more.</span>
+            <h3 className="font-display text-2xl font-bold text-inkText sm:text-3xl">
+              Bundles that <span className="text-clutch-heat-light font-serif font-normal italic">save more.</span>
             </h3>
             <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {BUNDLES.map((b) => (
-                <div key={b.name} className="flex flex-col justify-between rounded-2xl border border-limeSignal/25 bg-gradient-to-b from-[#101A17] to-[#0B1012] p-6">
+                <div key={b.name} className="flex flex-col justify-between rounded-2xl border border-heatMagenta/25 bg-white p-6 shadow-[0_10px_30px_rgba(255,46,136,0.06)]">
                   <div>
-                    <div className="font-display text-base font-bold text-chalk">{b.name}</div>
+                    <div className="font-display text-base font-bold text-inkText">{b.name}</div>
                     <div className="mt-3 flex flex-wrap items-baseline gap-2">
-                      <span className="font-display text-2xl font-bold text-chalk">{b.price}</span>
-                      <span className="font-mono text-[11px] text-mist">≈ {b.usd}</span>
+                      <span className="font-display text-2xl font-bold text-inkText">{b.price}</span>
+                      <span className="font-mono text-[11px] text-inkSubtle">≈ {b.usd}</span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-mist">{b.detail}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-inkBody">{b.detail}</p>
                   </div>
-                  <Link href="#contact" className="mt-5 font-mono text-xs text-limeSignal hover:underline">
+                  <Link href="#contact" className="mt-5 font-mono text-xs font-semibold text-heatMagentaDark hover:underline">
                     Add to scope →
                   </Link>
                 </div>
@@ -749,41 +796,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ABOUT SECTION */}
-      <section id="about" className="scroll-mt-20 py-20 sm:py-28">
+      {/* 05 / ABOUT SECTION — DEEP PLUM-INK */}
+      <section id="about" className="scroll-mt-20 bg-ink py-20 text-porcelainText sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-heatOrangeLight">
                 05 / About ClutchScale
               </div>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
-                Operator-led engineering from{" "}
-                <span className="font-serif font-normal italic text-limeSignal">Metro Vancouver.</span>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-porcelainText sm:text-5xl">
+                Operator-led studio out of{" "}
+                <span className="text-chrome font-serif font-normal italic">West Vancouver.</span>
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-mist">
-                ClutchScale was founded by Jessie Gorcak under <strong className="text-chalk">1532516 B.C. LTD.</strong> in West Vancouver, British Columbia, with one clear mandate: give ambitious North American businesses access to the same cinema-grade 3D web craft and autonomous AI infrastructure usually reserved for multi-million-dollar enterprise budgets.
+              <p className="mt-5 text-base leading-relaxed text-lilacMist">
+                ClutchScale was founded by Jessie Gorcak under <strong className="text-porcelainText">1532516 B.C. LTD.</strong> in West Vancouver, British Columbia, with one mandate: give ambitious North American businesses the same cinema-grade 3D craft and autonomous AI firepower usually reserved for multi-million-dollar enterprise budgets.
               </p>
-              <p className="mt-4 text-base leading-relaxed text-mist">
-                We don&apos;t outsource your flagship brand to generic templates or leave you with disconnected tools. Every site, backend app, AI voice agent, and HighLevel pipeline is engineered to work as one cohesive growth engine.
+              <p className="mt-4 text-base leading-relaxed text-lilacMist">
+                We don&apos;t outsource your flagship brand to generic templates or leave you juggling disconnected tools. When the stakes are high, we come in clutch—shipping your site, custom app, AI voice agent, and revenue CRM as one cohesive machine.
               </p>
             </div>
 
             <div className="space-y-4 lg:col-span-5">
               {[
                 { icon: MapPin, title: "West Vancouver, BC · North America", desc: "Headquartered in Metro Vancouver, deploying systems for Canadian and U.S. businesses." },
-                { icon: Cpu, title: "AI-Native Stack", desc: "Next.js, Three.js WebGL, PostgreSQL/Convex, Twilio Realtime Voice, and HighLevel CRM." },
+                { icon: Cpu, title: "Proprietary AI-Native Stack", desc: "ClutchMotion 3D, ClutchCore Apps, ClutchVoice AI, ClutchFlow Automation, and ClutchCRM." },
                 { icon: ShieldCheck, title: "Verified Corporate Entity", desc: "Operated by 1532516 B.C. LTD. (BC1532516 · D-U-N-S 243381047) with full compliance pages." },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="flex gap-4 rounded-2xl border border-white/[0.08] bg-[#0B1012] p-5">
-                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-limeSignal/10 text-limeSignal">
+                  <div key={item.title} className="flex gap-4 rounded-2xl border border-white/[0.10] bg-inkCard p-5">
+                    <div className="bg-clutch-heat inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-chalk">{item.title}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-mist">{item.desc}</p>
+                      <h3 className="font-display text-base font-bold text-porcelainText">{item.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-lilacMist">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -793,19 +840,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ SECTION */}
+      {/* 06 / FAQ SECTION — CLEAN WARM WHITE (PORCELAIN) */}
       <section
         id="faq"
-        className="scroll-mt-20 border-t border-white/[0.07] bg-[#070A0C] py-20 sm:py-28"
+        className="scroll-mt-20 border-t border-[#E6DFEB] bg-porcelain py-20 text-inkText sm:py-28"
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+            <div className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-heatMagentaDark">
               06 / FAQ
             </div>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-inkText sm:text-5xl">
               Straight{" "}
-              <span className="font-serif font-normal italic text-limeSignal">answers.</span>
+              <span className="text-clutch-heat-light font-serif font-normal italic">answers.</span>
             </h2>
           </div>
           <div className="mt-10">
@@ -814,32 +861,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CONTACT / BOOKING SECTION */}
-      <section id="contact" className="scroll-mt-20 border-t border-white/[0.07] py-20 sm:py-28">
+      {/* 07 / CONTACT / BOOKING SECTION — DEEP PLUM-INK */}
+      <section id="contact" className="scroll-mt-20 border-t border-white/[0.08] bg-[#0D0814] py-20 text-porcelainText sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <div className="font-mono text-xs uppercase tracking-widest text-limeSignal">
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-heatOrangeLight">
                 07 / Book a Build
               </div>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-chalk sm:text-5xl">
-                Ready to lock in{" "}
-                <span className="font-serif font-normal italic text-limeSignal">scale?</span>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-porcelainText sm:text-5xl">
+                Ready to come in{" "}
+                <span className="text-chrome font-serif font-normal italic">clutch?</span>
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-mist">
-                Share your goals and target timeline. Your brief goes straight into our engineering database—we&apos;ll reply within one business day with a concrete technical plan and fixed milestone quote.
+              <p className="mt-4 text-base leading-relaxed text-lilacMist">
+                Share your goals and target timeline. Your brief goes straight into our engineering pipeline—we&apos;ll reply within one business day with a concrete technical plan and fixed milestone quote.
               </p>
 
-              <div className="mt-8 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0B1012] p-5 font-mono text-xs">
-                <div className="flex items-center gap-2 text-limeSignal">
+              <div className="mt-8 space-y-3 rounded-2xl border border-white/[0.10] bg-inkCard p-5 font-mono text-xs">
+                <div className="flex items-center gap-2 text-heatOrangeLight">
                   <Globe className="h-4 w-4" />
                   <span>CLUTCHSCALE · 1532516 B.C. LTD.</span>
                 </div>
-                <div className="text-mist">Address: Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2</div>
-                <div className="text-mist">Coverage: Canada &amp; United States (Remote &amp; Metro Vancouver)</div>
-                <div className="text-mist">
+                <div className="text-lilacMist">Address: Suite 200 – 100 Park Royal South, West Vancouver, BC V7T 1A2</div>
+                <div className="text-lilacMist">Coverage: Canada &amp; United States (Remote &amp; Metro Vancouver)</div>
+                <div className="text-lilacMist">
                   Corporate Verification:{" "}
-                  <Link href="/company" className="text-tealKinetic underline underline-offset-2">
+                  <Link href="/company" className="text-heatMagentaLight underline underline-offset-2">
                     /company
                   </Link>
                 </div>

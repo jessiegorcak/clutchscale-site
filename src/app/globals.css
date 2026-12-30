@@ -2,22 +2,142 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --heat-orange: #FF5A1F;
+  --heat-magenta: #FF2E88;
+  --heat-violet: #7B5CFF;
+  --ink-bg: #0A060E;
+  --porcelain-bg: #FAF7F4;
+}
+
 html {
   scroll-behavior: smooth;
-  background-color: #050708;
-  color: #F4F7F6;
+  background-color: #0A060E;
+  color: #FAF7F5;
 }
 
 body {
-  background-color: #050708;
-  color: #F4F7F6;
+  background-color: #0A060E;
+  color: #FAF7F5;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
+  background-color: #FF2E88;
+  color: #FFFFFF;
+}
+
+/* Signature Clutch Heat molten gradient */
+.bg-clutch-heat {
+  background-image: linear-gradient(110deg, #FF5A1F 0%, #FF2E88 52%, #7B5CFF 100%);
+}
+
+/* Molten display gradient on dark ink backgrounds */
+.text-clutch-heat {
+  background-image: linear-gradient(110deg, #FF7A45 0%, #FF3D96 52%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* High-contrast molten gradient for light porcelain/pearl backgrounds (WCAG AA+) */
+.text-clutch-heat-light {
+  background-image: linear-gradient(110deg, #C93B08 0%, #C82266 54%, #6439F5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Iridescent holographic chrome display typography */
+.text-chrome {
+  background-image: linear-gradient(
+    112deg,
+    #FFFFFF 0%,
+    #FFE4D6 22%,
+    #FF9AC8 48%,
+    #D6C6FF 74%,
+    #FFFFFF 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(255, 46, 136, 0.24));
+}
+
+/* Primary molten gradient CTA with chrome specular highlight */
+.btn-clutch-heat {
+  background-image: linear-gradient(110deg, #FF5A1F 0%, #FF2E88 52%, #7B5CFF 100%);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 10px 32px rgba(255, 46, 136, 0.30);
+  transition: transform 200ms ease, filter 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-clutch-heat:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 40px rgba(255, 46, 136, 0.42);
+}
+
+/* Frosted chrome button on dark bands */
+.btn-chrome-dark {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FAF7F5;
+  backdrop-filter: blur(12px);
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.btn-chrome-dark:hover {
+  border-color: rgba(255, 95, 162, 0.55);
+  background: rgba(255, 255, 255, 0.11);
+  color: #FFFFFF;
+}
+
+/* Crisp ink-outlined button on light bands */
+.btn-chrome-light {
+  border: 1px solid rgba(18, 11, 24, 0.16);
+  background: #FFFFFF;
+  color: #120B18;
+  transition: border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-chrome-light:hover {
+  border-color: rgba(200, 34, 102, 0.55);
+  color: #C82266;
+  box-shadow: 0 6px 20px rgba(18, 11, 24, 0.06);
+}
+
+/* Subtle 35mm editorial film grain overlay (zero layout cost) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
+
+/* Optional ?look=legacy rollback flag styling */
+html[data-look="legacy"] {
+  background-color: #050708;
+  color: #F4F7F6;
+}
+
+html[data-look="legacy"] .btn-clutch-heat {
+  background-image: none;
   background-color: #C8FF2E;
   color: #050708;
+  box-shadow: 0 0 32px rgba(200, 255, 46, 0.28);
+}
+
+html[data-look="legacy"] .text-clutch-heat,
+html[data-look="legacy"] .text-chrome {
+  background-image: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #C8FF2E;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

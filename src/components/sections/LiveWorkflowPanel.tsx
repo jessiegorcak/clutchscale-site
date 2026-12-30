@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Activity, CheckCircle2, Clock, Cpu, PhoneCall, Sparkles, Workflow } from "lucide-react";
+import { Activity, CheckCircle2, Clock, Sparkles, Workflow } from "lucide-react";
 
 interface FlowNode {
   id: string;
@@ -17,27 +17,27 @@ const NODES: FlowNode[] = [
   {
     id: "capture",
     title: "3D Site Lead",
-    subtitle: "webhook · web",
+    subtitle: "ClutchMotion · web",
     metric: "94 ms",
-    detail: "Interactive WebGL landing page qualifies intent, captures UTM attribution, and fires instant webhook.",
+    detail: "Interactive 3D flagship qualifies intent on arrival, captures attribution, and triggers instant routing.",
     x: "3%",
     y: "34%",
   },
   {
     id: "voice",
-    title: "AI Voice Agent",
-    subtitle: "twilio · sub-300ms",
+    title: "ClutchVoice AI",
+    subtitle: "realtime · sub-300ms",
     metric: "210 ms",
-    detail: "Natural-voice AI agent calls or answers in under 2 seconds, qualifies budget & timeline, and logs transcript.",
+    detail: "Natural-voice AI answers or calls back in under 2 seconds, qualifies budget & timeline, and logs the transcript.",
     x: "37%",
     y: "11%",
   },
   {
     id: "crm",
-    title: "HighLevel CRM",
-    subtitle: "ghl · pipeline",
+    title: "ClutchCRM Sync",
+    subtitle: "pipeline · follow-up",
     metric: "86 ms",
-    detail: "Creates opportunity in HighLevel, assigns pipeline stage, and triggers compliant SMS/email follow-up.",
+    detail: "Creates the deal in your pipeline, assigns ownership, and fires compliant SMS & email follow-up automatically.",
     x: "37%",
     y: "59%",
   },
@@ -46,16 +46,16 @@ const NODES: FlowNode[] = [
     title: "Call Booked",
     subtitle: "confirmed · live",
     metric: "100% synced",
-    detail: "Prospect lands directly on your calendar with full AI summary, call recording, and deal value attached.",
+    detail: "Prospect lands directly on your calendar with full AI brief, call recording, and deal value attached.",
     x: "71%",
     y: "34%",
   },
 ];
 
 const INITIAL_RUNS = [
-  { time: "09:41:02", name: "3d.lead -> voice.qualified -> ghl.booked", duration: "128 ms" },
+  { time: "09:41:02", name: "3d.lead -> voice.qualified -> deal.booked", duration: "128 ms" },
   { time: "09:38:51", name: "inbound.voice -> calendar.confirmed", duration: "214 ms" },
-  { time: "09:34:19", name: "ghl.pipeline -> client_portal.provisioned", duration: "96 ms" },
+  { time: "09:34:19", name: "pipeline.won -> client_portal.live", duration: "96 ms" },
 ];
 
 export function LiveWorkflowPanel() {
@@ -70,9 +70,9 @@ export function LiveWorkflowPanel() {
       const ts = now.toTimeString().slice(0, 8);
       const sec = now.getSeconds();
       const templates = [
-        { name: "3d.lead -> voice.qualified -> ghl.booked", duration: String(108 + (sec % 45)) + " ms" },
+        { name: "3d.lead -> voice.qualified -> deal.booked", duration: String(108 + (sec % 45)) + " ms" },
         { name: "inbound.voice -> calendar.confirmed", duration: String(185 + (sec % 60)) + " ms" },
-        { name: "ghl.missed_call -> sms.rebooked", duration: String(82 + (sec % 30)) + " ms" },
+        { name: "missed_call -> instant_sms.rebooked", duration: String(82 + (sec % 30)) + " ms" },
       ];
       const next = templates[sec % templates.length];
       setRuns((prev) => [{ time: ts, ...next }, ...prev.slice(0, 2)]);
@@ -83,20 +83,20 @@ export function LiveWorkflowPanel() {
   const selected = NODES.find((n) => n.id === selectedId) ?? NODES[0];
 
   return (
-    <div className="relative rounded-2xl border border-[#1E2C32] bg-[#0B1012]/88 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-5">
+    <div className="relative rounded-2xl border border-white/[0.12] bg-inkCard/90 p-4 shadow-[0_28px_90px_rgba(0,0,0,0.68),0_0_60px_rgba(255,46,136,0.12)] backdrop-blur-xl sm:p-5">
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2 font-mono text-[11px] text-mist">
-          <Workflow className="h-3.5 w-3.5 text-limeSignal" />
-          <span className="text-chalk">Revenue Handoff Engine</span>
-          <span className="hidden text-steel sm:inline">· 4 nodes / 2 branches</span>
+        <div className="flex items-center gap-2 font-mono text-[11px] text-lilacMist">
+          <Workflow className="h-3.5 w-3.5 text-heatOrangeLight" />
+          <span className="font-semibold text-porcelainText">ClutchFlow Revenue Engine</span>
+          <span className="hidden text-plumMuted sm:inline">· 4 live stages</span>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-limeSignal/30 bg-limeSignal/10 px-2.5 py-0.5 font-mono text-[10px] text-limeSignal">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-limeSignal" />
-          running
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-heatMagenta/35 bg-heatMagenta/15 px-2.5 py-0.5 font-mono text-[10px] text-heatMagentaLight">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-heatOrange" />
+          live
         </div>
       </div>
 
-      {/* Mobile 2x2 node grid (zero clipping on 390px screens) */}
+      {/* Mobile 2x2 node grid */}
       <div className="mt-3 grid grid-cols-2 gap-2 sm:hidden">
         {NODES.map((node, idx) => {
           const isSelected = node.id === selectedId;
@@ -109,40 +109,50 @@ export function LiveWorkflowPanel() {
               className={
                 "rounded-xl border p-2.5 text-left transition-all " +
                 (isSelected
-                  ? "border-limeSignal/80 bg-[#111A1D]"
+                  ? "border-heatMagenta/80 bg-[#21132D]"
                   : isPulsing
-                  ? "border-tealKinetic/60 bg-[#0D1518]"
-                  : "border-white/10 bg-[#050708]/95")
+                  ? "border-heatOrange/60 bg-[#1B1026]"
+                  : "border-white/10 bg-[#0A060E]/90")
               }
             >
               <div className="flex items-center justify-between gap-1">
-                <span className="truncate font-display text-xs font-semibold text-chalk">{node.title}</span>
-                <span className={"h-1.5 w-1.5 shrink-0 rounded-full " + (isSelected || isPulsing ? "bg-limeSignal" : "bg-tealKinetic")} />
+                <span className="truncate font-display text-xs font-semibold text-porcelainText">{node.title}</span>
+                <span className={"h-1.5 w-1.5 shrink-0 rounded-full " + (isSelected || isPulsing ? "bg-heatOrange" : "bg-heatVioletLight")} />
               </div>
-              <div className="mt-0.5 truncate font-mono text-[9.5px] text-mist">{node.subtitle}</div>
-              <div className="mt-1 font-mono text-[10px] text-limeSignal">{node.metric}</div>
+              <div className="mt-0.5 truncate font-mono text-[9.5px] text-lilacMist">{node.subtitle}</div>
+              <div className="mt-1 font-mono text-[10px] text-heatOrangeLight">{node.metric}</div>
             </button>
           );
         })}
       </div>
 
       {/* Desktop/Tablet interactive SVG-connected node canvas */}
-      <div className="relative mt-3 hidden h-[268px] w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#050708]/85 sm:block">
+      <div className="relative mt-3 hidden h-[268px] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-ink/90 sm:block">
         <div
-          className="absolute inset-0 opacity-30"
+          className="absolute inset-0 opacity-25"
           style={{
-            backgroundImage: "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(rgba(255,214,232,0.28) 1px, transparent 1px)",
             backgroundSize: "18px 18px",
           }}
         />
 
         <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 600 268" preserveAspectRatio="none">
-          <path d="M 164 128 C 198 128, 198 66, 224 66" stroke="rgba(200,255,46,0.58)" strokeWidth="1.8" fill="none" />
-          <path d="M 164 128 C 198 128, 198 194, 224 194" stroke="rgba(20,241,201,0.52)" strokeWidth="1.8" fill="none" />
-          <path d="M 380 66 C 408 66, 408 128, 428 128" stroke="rgba(200,255,46,0.58)" strokeWidth="1.8" fill="none" />
-          <path d="M 380 194 C 408 194, 408 128, 428 128" stroke="rgba(20,241,201,0.52)" strokeWidth="1.8" fill="none" />
-          <text x="186" y="92" fill="#C8FF2E" fontSize="10" fontFamily="monospace">voice</text>
-          <text x="188" y="176" fill="#14F1C9" fontSize="10" fontFamily="monospace">crm</text>
+          <defs>
+            <linearGradient id="flow-warm" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#FF2E88" stopOpacity="0.85" />
+            </linearGradient>
+            <linearGradient id="flow-cool" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#FF2E88" stopOpacity="0.80" />
+              <stop offset="100%" stopColor="#7B5CFF" stopOpacity="0.85" />
+            </linearGradient>
+          </defs>
+          <path d="M 164 128 C 198 128, 198 66, 224 66" stroke="url(#flow-warm)" strokeWidth="1.9" fill="none" />
+          <path d="M 164 128 C 198 128, 198 194, 224 194" stroke="url(#flow-cool)" strokeWidth="1.9" fill="none" />
+          <path d="M 380 66 C 408 66, 408 128, 428 128" stroke="url(#flow-warm)" strokeWidth="1.9" fill="none" />
+          <path d="M 380 194 C 408 194, 408 128, 428 128" stroke="url(#flow-cool)" strokeWidth="1.9" fill="none" />
+          <text x="184" y="90" fill="#FF7A45" fontSize="10" fontFamily="monospace">voice</text>
+          <text x="186" y="176" fill="#A78BFA" fontSize="10" fontFamily="monospace">crm</text>
         </svg>
 
         {NODES.map((node, idx) => {
@@ -155,70 +165,68 @@ export function LiveWorkflowPanel() {
               onClick={() => setSelectedId(node.id)}
               style={{ left: node.x, top: node.y }}
               className={
-                "absolute w-[26.5%] min-w-[96px] rounded-xl border p-2 text-left transition-all duration-200 sm:p-2.5 " +
+                "group absolute w-[26.5%] rounded-xl border p-2.5 text-left transition-all duration-300 " +
                 (isSelected
-                  ? "border-limeSignal/80 bg-[#111A1D] shadow-[0_0_24px_rgba(200,255,46,0.16)]"
+                  ? "border-heatMagenta/80 bg-[#22132E] shadow-[0_0_26px_rgba(255,46,136,0.24)]"
                   : isPulsing
-                  ? "border-tealKinetic/60 bg-[#0D1518]"
-                  : "border-white/10 bg-[#0B1012]/95 hover:border-white/25")
+                  ? "border-heatOrange/60 bg-[#1B1026]"
+                  : "border-white/10 bg-[#110A18]/95 hover:border-white/25")
               }
             >
               <div className="flex items-center justify-between gap-1">
-                <span className="truncate font-display text-[10.5px] font-semibold text-chalk sm:text-xs">
-                  {node.title}
-                </span>
+                <span className="truncate font-display text-xs font-semibold text-porcelainText">{node.title}</span>
                 <span
                   className={
                     "h-1.5 w-1.5 shrink-0 rounded-full " +
-                    (isSelected || isPulsing ? "bg-limeSignal shadow-[0_0_8px_#C8FF2E]" : "bg-tealKinetic")
+                    (isSelected || isPulsing ? "bg-heatOrange shadow-[0_0_8px_#FF5A1F]" : "bg-heatVioletLight")
                   }
                 />
               </div>
-              <div className="mt-0.5 truncate font-mono text-[9px] text-mist">{node.subtitle}</div>
-              <div className="mt-1 font-mono text-[9.5px] text-limeSignal">{node.metric}</div>
+              <div className="mt-0.5 truncate font-mono text-[9.5px] text-lilacMist">{node.subtitle}</div>
+              <div className="mt-1.5 flex items-center justify-between font-mono text-[10px]">
+                <span className="text-heatOrangeLight">{node.metric}</span>
+                <CheckCircle2 className="h-3 w-3 text-heatMagentaLight" />
+              </div>
             </button>
           );
         })}
       </div>
 
-      <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2.5 text-xs">
-        {selected.id === "voice" ? (
-          <PhoneCall className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
-        ) : selected.id === "capture" ? (
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
-        ) : selected.id === "crm" ? (
-          <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-tealKinetic" />
-        ) : (
-          <Activity className="mt-0.5 h-4 w-4 shrink-0 text-limeSignal" />
-        )}
-        <div>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-limeSignal">
+      {/* Selected Node Inspector */}
+      <div className="mt-3 rounded-xl border border-white/[0.08] bg-ink/85 p-3">
+        <div className="flex items-center justify-between font-mono text-[11px]">
+          <span className="inline-flex items-center gap-1.5 text-heatOrangeLight">
+            <Sparkles className="h-3.5 w-3.5" />
             {selected.title}
           </span>
-          <p className="mt-0.5 text-[11.5px] leading-relaxed text-mist">{selected.detail}</p>
+          <span className="text-plumMuted">tap any stage to inspect</span>
         </div>
+        <p className="mt-1.5 text-xs leading-relaxed text-lilacMist">{selected.detail}</p>
       </div>
 
-      <div className="mt-3 space-y-1.5 font-mono text-[11px]">
-        <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-steel">
-          <span>last runs</span>
+      {/* Live Execution Log */}
+      <div className="mt-3 rounded-xl border border-white/[0.08] bg-ink/80 px-3 py-2.5 font-mono text-[10.5px]">
+        <div className="mb-1.5 flex items-center justify-between text-plumMuted">
+          <span className="inline-flex items-center gap-1.5">
+            <Activity className="h-3 w-3 text-heatMagentaLight" />
+            LIVE PIPELINE STREAM
+          </span>
           <span className="inline-flex items-center gap-1">
-            <Clock className="h-3 w-3" /> live telemetry
+            <Clock className="h-3 w-3" />
+            real-time
           </span>
         </div>
-        {runs.map((run, idx) => (
-          <div
-            key={run.time + "-" + idx}
-            className="flex items-center justify-between gap-2 rounded-lg bg-white/[0.03] px-2.5 py-1.5"
-          >
-            <div className="flex min-w-0 items-center gap-2">
-              <CheckCircle2 className="h-3 w-3 shrink-0 text-limeSignal" />
-              <span className="shrink-0 text-steel">{run.time}</span>
-              <span className="truncate text-chalk">{run.name}</span>
+        <div className="space-y-1">
+          {runs.map((r, i) => (
+            <div key={r.time + i} className="flex items-center justify-between gap-2 text-lilacMist">
+              <span className="truncate">
+                <span className="text-plumMuted">{r.time}</span>{" "}
+                <span className={i === 0 ? "text-porcelainText" : "text-lilacMist/80"}>{r.name}</span>
+              </span>
+              <span className={i === 0 ? "shrink-0 text-heatOrangeLight" : "shrink-0 text-plumMuted"}>{r.duration}</span>
             </div>
-            <span className="shrink-0 text-limeSignal">{run.duration}</span>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
